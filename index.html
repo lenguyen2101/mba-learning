@@ -248,14 +248,50 @@ td.res{font-weight:700;color:var(--credit)}
 /* labelled calculation step */
 .step{
   display:flex;gap:10px;align-items:baseline;margin:10px 0;
-  font-size:15px;line-height:1.7;
+  font-size:15px;line-height:1.7;min-width:0;
 }
+/* flex children must be allowed to shrink below content width, else wide
+   formulas force the row wider than the viewport instead of scrolling */
+.step>div{min-width:0;flex:1 1 auto}
 .step .n{
   flex-shrink:0;font-family:var(--mono);font-size:12px;font-weight:700;
   background:var(--ink);color:var(--paper);padding:2px 9px;line-height:1.6;
 }
+.ktx-block{max-width:100%}
 .wnote{font-size:14.5px;color:var(--ink-soft);margin-top:10px}
 .wnote b{color:var(--debit)}
+
+/* ===== Vietnamese teaching callout ===== */
+.giang{
+  background:var(--credit-soft);border:1.5px solid var(--credit);
+  border-left:5px solid var(--credit);box-shadow:var(--shadow);
+  padding:14px 18px 16px;margin:14px 0 20px;
+}
+.giang>.glabel{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--credit);display:block;margin-bottom:8px;
+}
+.giang p{font-size:15.5px;line-height:1.75;margin-bottom:8px}
+.giang p:last-child{margin-bottom:0}
+.giang ol,.giang ul{padding-left:20px;margin:8px 0}
+.giang li{font-size:15.5px;line-height:1.7;margin-bottom:6px}
+.giang .key{background:var(--gold-soft);border:1px solid var(--gold);padding:1px 7px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ===== Mobile: keep wide tables & formulas from stretching the page ===== */
+/* Long inline formulas scroll instead of overflowing the viewport. */
+.ktx:not(.ktx-block){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media(max-width:720px){
+  details .body table,.worked table{
+    display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  }
+  .worked{padding:14px 14px 16px}
+  details .body{padding:18px 16px}
+}
+@media(max-width:640px){
+  .ktx-block{font-size:.9em;padding:10px 12px}
+  .step{gap:8px}
+  table th,table td{padding:9px 11px}
+}
 
 /* Buttons */
 .btn{
@@ -557,6 +593,16 @@ td.res{font-weight:700;color:var(--credit)}
   <details open>
     <summary><span class="obj">C2·3</span> Cost-plus pricing — Absorption vs Variable costing approach</summary>
     <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Cost-plus: Absorption vs Variable</span>
+        <p><b>Ý tưởng cốt lõi:</b> giá bán = <span class="key">giá vốn (cost base)</span> + <span class="key">phần cộng thêm (markup)</span>. Nguyên tắc bất biến: <b>chi phí nào KHÔNG nằm trong cost base thì markup phải gánh</b>. Hai cách chỉ khác nhau ở chỗ "vẽ đường ranh" cost base nằm đâu.</p>
+        <ul>
+          <li><b>Absorption (theo chức năng):</b> cost base = <b>chi phí sản xuất / đơn vị</b> = DM + DL + MOH (cả biến phí lẫn định phí sản xuất). Đã gộp hết chi phí sản xuất nên markup chỉ còn phải bù <b>chi phí bán hàng &amp; quản lý (S&amp;A) + lợi nhuận mong muốn</b>.</li>
+          <li><b>Variable (theo cách ứng xử chi phí):</b> cost base = <b>toàn bộ biến phí / đơn vị</b> (kể cả biến phí S&amp;A). Markup phải bù <b>toàn bộ định phí + lợi nhuận mong muốn</b>.</li>
+        </ul>
+        <p><b>Lợi nhuận mong muốn</b> suy từ ROI: <i>Lợi nhuận = ROI × Vốn đầu tư</i>. <b>Markup %</b> = (chi phí chưa được gánh + lợi nhuận) ÷ tổng cost base.</p>
+        <p><b>⚠️ Lưu ý thi:</b> với <b>một</b> sản phẩm, hai cách cho <b>cùng một giá bán</b> nhưng <b>markup % khác nhau</b>. Với <b>nhiều</b> sản phẩm, giá từng SP có thể khác — chỉ <b>tổng doanh thu</b> bằng nhau. Dòng "doanh thu" trong đề thường là <b>bẫy</b>: doanh thu không bao giờ đi vào cost base.</p>
+      </div>
       <h3>The one mental model to rule them all</h3>
       <p><b>Whatever cost is EXCLUDED from the base must be covered by the markup.</b></p>
       <span class="ktx ktx-block">\text{Markup \%}=\dfrac{\text{uncovered costs}+\text{desired profit}}{\text{total cost base}}</span>
@@ -627,6 +673,13 @@ td.res{font-weight:700;color:var(--credit)}
   <details open>
     <summary><span class="obj">C2·4</span> Pricing using target costing (+ life cycle &amp; kaizen)</summary>
     <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Định giá theo Target Costing</span>
+        <p><b>Tư duy NGƯỢC với cost-plus.</b> Dùng cho doanh nghiệp <span class="key">price taker</span> (chấp nhận giá thị trường). Thay vì đi từ chi phí đẩy ra giá, ta bắt đầu từ <b>giá thị trường</b> rồi trừ ngược để ra chi phí được phép có.</p>
+        <p><b>Chuỗi logic:</b> Đặc tính SP → <b>Giá mục tiêu</b> (thị trường) → <b>Lợi nhuận mục tiêu</b> → <b>Chi phí mục tiêu</b>. Suy ra: <i>Chi phí mục tiêu = Giá mục tiêu − Lợi nhuận mục tiêu</i>.</p>
+        <p><b>Khi chi phí hiện tại &gt; chi phí mục tiêu</b> → phải cắt giảm: thiết kế lại sản phẩm / quy trình, cải tiến công nghệ &amp; quản lý. Không cắt được biến phí thì nhắm vào <b>định phí</b>; không cắt được S&amp;A thì nhắm vào <b>chi phí sản xuất</b>.</p>
+        <p><b>Theo giai đoạn:</b> lúc <b>lập kế hoạch SP</b> dùng target costing; lúc <b>sản xuất</b> dùng <b>Kaizen costing</b> (cải tiến nhỏ liên tục); cả vòng đời phủ bởi <b>life cycle costing</b>.</p>
+      </div>
       <h3>The chain &amp; the flowchart</h3>
       <p><b>Product specification → Target price → Target profit → Target cost</b>. So: <span class="ktx">\text{Target cost}=\text{Target price}-\text{Target profit}</span>. If the design doesn't meet target cost → major product/process design changes; then estimate <b>life cycle cost</b>; if acceptable → put into production.</p>
       <ul>
@@ -745,6 +798,19 @@ td.res{font-weight:700;color:var(--credit)}
   <details open>
     <summary><span class="obj">C3·2-4</span> The 4-step ABC process &amp; allocation rates</summary>
     <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Phương pháp ABC (Activity-Based Costing)</span>
+        <p><b>Bản chất:</b> phân bổ chi phí theo <span class="key">quan hệ nhân–quả</span> thông qua các <b>hoạt động</b>, thay vì dùng một tiêu thức khối lượng duy nhất (giờ công / giờ máy) như phương pháp truyền thống. Nhờ đó chi phí sản phẩm chính xác hơn.</p>
+        <p><b>4 bước thực hiện:</b></p>
+        <ol>
+          <li><b>Nhận diện</b> hoạt động, nhóm chi phí hoạt động (<i>cost pool</i>) và tiêu thức phân bổ (<i>cost driver</i>).</li>
+          <li><b>Phân bổ giai đoạn 1:</b> chi phí nguồn lực → các cost pool (theo tỷ lệ sử dụng).</li>
+          <li><b>Tính đơn giá phân bổ:</b> <i>Rate = TỔNG chi phí pool ÷ TỔNG khối lượng driver</i>.</li>
+          <li><b>Phân bổ giai đoạn 2:</b> chi phí hoạt động → đối tượng (SP, đơn hàng, khách hàng) = <i>Rate × mức sử dụng driver RIÊNG của đối tượng</i>.</li>
+        </ol>
+        <p>🧠 <b>Mẹo nhớ:</b> <span class="key">"Tính rate bằng TỔNG, áp rate bằng RIÊNG"</span>. Chi phí NVL trực tiếp, nhân công trực tiếp &amp; bao bì được <b>tính thẳng</b>, không qua pool.</p>
+        <p><b>⚠️ Kết quả điển hình:</b> SP <b>khối lượng thấp / phức tạp</b> bị truyền thống phân bổ <b>THIẾU</b>; SP <b>khối lượng cao / đơn giản</b> bị phân bổ <b>THỪA</b>. ABC sửa lại điều này — và <b>không</b> phải lúc nào cũng cho chi phí cao hơn.</p>
+      </div>
       <h3>The 4 steps</h3>
       <ul>
         <li><b>Step 1 — Identify</b> activities, activity cost pools &amp; activity cost drivers.</li>
