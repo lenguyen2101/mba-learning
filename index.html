@@ -82,6 +82,16 @@ body{
 #topbar nav{display:flex;gap:6px;margin:0;flex:1;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
 #topbar nav::-webkit-scrollbar{display:none}
 #topbar nav button{padding:8px 13px;font-size:13px;white-space:nowrap}
+#tabSelect{display:none}
+@media(max-width:640px){
+  #topbar nav{display:none}
+  #tabSelect{
+    display:block;flex:1;min-width:0;cursor:pointer;
+    font-family:var(--mono);font-size:14px;font-weight:600;
+    padding:9px 12px;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);
+  }
+  #tabSelect:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+}
 #profileWrap{position:relative;margin-left:auto;flex-shrink:0}
 #profileBtn{
   font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
@@ -397,6 +407,13 @@ td.res{font-weight:700;color:var(--credit)}
     <button role="tab" aria-selected="false" data-tab="sort">⚡ Rapid Sort</button>
     <button role="tab" aria-selected="false" data-tab="boss">👔 Boss Exam</button>
   </nav>
+  <select id="tabSelect" aria-label="Chọn phần">
+    <option value="learn">📖 Learn</option>
+    <option value="flash">🃏 Flashcards</option>
+    <option value="quiz">✏️ Quiz Rounds</option>
+    <option value="sort">⚡ Rapid Sort</option>
+    <option value="boss">👔 Boss Exam</option>
+  </select>
   <div id="profileWrap">
     <button id="profileBtn" aria-expanded="false" aria-controls="profileDrop">👤 Intern · 0 XP</button>
     <div id="profileDrop" role="dialog" aria-label="Your ledger">
@@ -1561,7 +1578,12 @@ document.querySelectorAll("nav [data-tab]").forEach(btn=>{
     btn.setAttribute("aria-selected","true");
     document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
     $("panel-"+btn.dataset.tab).classList.add("active");
+    $("tabSelect").value=btn.dataset.tab;
   });
+});
+$("tabSelect").addEventListener("change",e=>{
+  const btn=document.querySelector('nav [data-tab="'+e.target.value+'"]');
+  if(btn)btn.click();
 });
 
 /* ============ FLASHCARDS ============ */
