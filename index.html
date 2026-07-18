@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <style>
 :root{
   --paper:#FBF8EF;
@@ -214,6 +216,46 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
 th,td{border:1px solid var(--rule);padding:11px 14px;text-align:left;vertical-align:top;line-height:1.6}
 th{background:var(--paper-deep);font-family:var(--mono);font-size:13px;letter-spacing:.06em}
 td:first-child{font-weight:600;width:26%}
+
+/* ===== Worked examples (calculation-heavy sections) ===== */
+.worked{
+  background:var(--gold-soft);border:1.5px solid var(--gold);
+  border-left:5px solid var(--gold);box-shadow:var(--shadow);
+  padding:16px 20px 18px;margin:16px 0 20px;
+}
+.worked>.wlabel{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:4px;
+}
+.worked>.wtitle{font-family:var(--serif);font-size:18px;font-weight:700;margin:0 0 12px}
+.worked table{background:var(--card);margin:10px 0}
+.worked td:first-child{width:auto}
+/* right-aligned numeric cells */
+table td.num,table th.num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
+table th.num{text-align:right}
+td.res,th.res{background:var(--credit-soft)}
+td.res{font-weight:700;color:var(--credit)}
+.worked table tr.total td{border-top:2px solid var(--ink);font-weight:700}
+
+/* formula blocks (KaTeX display) */
+.ktx-block{
+  display:block;margin:12px 0;padding:12px 16px;overflow-x:auto;
+  background:var(--paper-deep);border:1px solid var(--rule);border-left:3px solid var(--credit);
+}
+.ktx{font-size:1.02em}
+.katex{color:var(--ink)}
+.katex-display{margin:0}
+/* labelled calculation step */
+.step{
+  display:flex;gap:10px;align-items:baseline;margin:10px 0;
+  font-size:15px;line-height:1.7;
+}
+.step .n{
+  flex-shrink:0;font-family:var(--mono);font-size:12px;font-weight:700;
+  background:var(--ink);color:var(--paper);padding:2px 9px;line-height:1.6;
+}
+.wnote{font-size:14.5px;color:var(--ink-soft);margin-top:10px}
+.wnote b{color:var(--debit)}
 
 /* Buttons */
 .btn{
@@ -516,21 +558,57 @@ td:first-child{font-weight:600;width:26%}
     <summary><span class="obj">C2·3</span> Cost-plus pricing — Absorption vs Variable costing approach</summary>
     <div class="body">
       <h3>The one mental model to rule them all</h3>
-      <p><b>Whatever cost is EXCLUDED from the base must be covered by the markup.</b> Always: <i>Markup % = (uncovered costs + desired profit) ÷ total cost base</i>. Then <i>Selling price/unit = Cost base/unit + Cost base/unit × Markup %</i>.</p>
+      <p><b>Whatever cost is EXCLUDED from the base must be covered by the markup.</b></p>
+      <span class="ktx ktx-block">\text{Markup \%}=\dfrac{\text{uncovered costs}+\text{desired profit}}{\text{total cost base}}</span>
+      <span class="ktx ktx-block">\text{Selling price/unit}=\text{Cost base/unit}+\text{Cost base/unit}\times\text{Markup \%}</span>
       <table>
         <tr><th></th><th>Absorption approach</th><th>Variable approach</th></tr>
         <tr><td>Cost classification</td><td>By <b>function</b></td><td>By <b>behavior</b></td></tr>
         <tr><td>Cost base/unit</td><td><b>Production cost/unit</b> = DM + DL + MOH (variable <i>and</i> fixed)</td><td><b>All variable costs/unit</b> = var. DM + DL + var. MOH + <b>var. S&amp;A</b></td></tr>
         <tr><td>Markup must cover</td><td><b>S&amp;A expenses + desired profit</b></td><td><b>Total FIXED costs + desired profit</b></td></tr>
       </table>
-      <p><b>Desired profit</b> from ROI: <i>Desired profit = Desired ROI × Average investment</i>.</p>
-      <h3>Example 1 anchor (Company AZ — memorize the numbers)</h3>
-      <ul>
-        <li>Data: DM 1,000 · DL 700 · var. MOH 200 · var. S&amp;A 100 (per unit); Fixed MOH 600,000 · Fixed S&amp;A 400,000 per year; 1,000 units; investment $4,000,000; desired ROI 15% → desired profit = <b>600,000</b>.</li>
-        <li><b>Absorption:</b> base = 1,000 + 700 + 200 + 600,000/1,000 = <b>2,500</b>. Markup % = (S&amp;A 500,000 + 600,000) ÷ 2,500,000 = <b>44%</b>. Price = 2,500 + 1,100 = <b>3,600</b>.</li>
-        <li><b>Variable:</b> base = 1,000 + 700 + 200 + 100 = <b>2,000</b>. Markup % = (FC 1,000,000 + 600,000) ÷ 2,000,000 = <b>80%</b>. Price = 2,000 + 1,600 = <b>3,600</b>.</li>
-        <li><b>Lesson:</b> for a single product, both approaches give the <b>same selling price</b> with <b>different markup %</b>. With <b>many products</b>, unit prices may differ between approaches — only <b>total revenue</b> is equal.</li>
-      </ul>
+      <p><b>Desired profit</b> from ROI:</p>
+      <span class="ktx ktx-block">\text{Desired profit}=\text{Desired ROI}\times\text{Average investment}</span>
+
+      <div class="worked">
+        <span class="wlabel">Worked example</span>
+        <div class="wtitle">Example 1 — Company AZ (single product)</div>
+
+        <table>
+          <tr><th>Per-unit data</th><th class="num">$/unit</th><th>Annual / other data</th><th class="num">Value</th></tr>
+          <tr><td>Direct materials (DM)</td><td class="num">1,000</td><td>Fixed MOH / year</td><td class="num">600,000</td></tr>
+          <tr><td>Direct labour (DL)</td><td class="num">700</td><td>Fixed S&amp;A / year</td><td class="num">400,000</td></tr>
+          <tr><td>Variable MOH</td><td class="num">200</td><td>Units / year</td><td class="num">1,000</td></tr>
+          <tr><td>Variable S&amp;A</td><td class="num">100</td><td>Investment</td><td class="num">4,000,000</td></tr>
+          <tr><td></td><td class="num"></td><td>Desired ROI</td><td class="num">15%</td></tr>
+        </table>
+
+        <div class="step"><span class="n">Profit</span><div>
+          <span class="ktx ktx-block">\text{Desired profit}=15\%\times 4{,}000{,}000=600{,}000</span>
+        </div></div>
+
+        <table>
+          <tr><th></th><th class="num">Absorption</th><th class="num">Variable</th></tr>
+          <tr><td>Cost base / unit</td><td class="num">2,500</td><td class="num">2,000</td></tr>
+          <tr><td>Markup must cover</td><td class="num">S&amp;A 500,000 + profit 600,000</td><td class="num">FC 1,000,000 + profit 600,000</td></tr>
+          <tr><td>Markup %</td><td class="num res">44%</td><td class="num res">80%</td></tr>
+          <tr class="total"><td>Selling price / unit</td><td class="num res">3,600</td><td class="num res">3,600</td></tr>
+        </table>
+
+        <div class="step"><span class="n">Absorption</span><div>base = production cost only; markup covers S&amp;A + profit
+          <span class="ktx ktx-block">\text{Base}=1{,}000+700+200+\dfrac{600{,}000}{1{,}000}=2{,}500</span>
+          <span class="ktx ktx-block">\text{Markup \%}=\dfrac{500{,}000+600{,}000}{2{,}500\times1{,}000}=\dfrac{1{,}100{,}000}{2{,}500{,}000}=44\%</span>
+          <span class="ktx ktx-block">\text{Price}=2{,}500+2{,}500\times44\%=3{,}600</span>
+        </div></div>
+
+        <div class="step"><span class="n">Variable</span><div>base = all variable costs; markup covers total fixed cost + profit
+          <span class="ktx ktx-block">\text{Base}=1{,}000+700+200+100=2{,}000</span>
+          <span class="ktx ktx-block">\text{Markup \%}=\dfrac{1{,}000{,}000+600{,}000}{2{,}000\times1{,}000}=\dfrac{1{,}600{,}000}{2{,}000{,}000}=80\%</span>
+          <span class="ktx ktx-block">\text{Price}=2{,}000+2{,}000\times80\%=3{,}600</span>
+        </div></div>
+
+        <p class="wnote"><b>Lesson:</b> for a single product, both approaches give the <b>same selling price</b> (3,600) with a <b>different markup %</b>. With many products, unit prices may differ between approaches — only <b>total revenue</b> is equal.</p>
+      </div>
       <h3>Multi-product case (Example 3 pattern)</h3>
       <ul>
         <li><b>Absorption base</b> = variable <i>mfg</i> cost + segment fixed <i>mfg</i> cost → markup covers variable non-mfg + segment fixed non-mfg + common FC + target profit.</li>
@@ -550,7 +628,7 @@ td:first-child{font-weight:600;width:26%}
     <summary><span class="obj">C2·4</span> Pricing using target costing (+ life cycle &amp; kaizen)</summary>
     <div class="body">
       <h3>The chain &amp; the flowchart</h3>
-      <p><b>Product specification → Target price → Target profit → Target cost</b>. So: <i>Target cost = Target price − Target profit</i>. If the design doesn't meet target cost → major product/process design changes; then estimate <b>life cycle cost</b>; if acceptable → put into production.</p>
+      <p><b>Product specification → Target price → Target profit → Target cost</b>. So: <span class="ktx">\text{Target cost}=\text{Target price}-\text{Target profit}</span>. If the design doesn't meet target cost → major product/process design changes; then estimate <b>life cycle cost</b>; if acceptable → put into production.</p>
       <ul>
         <li><b>Product planning phase → Target costing.</b></li>
         <li><b>Manufacturing phase → Kaizen costing</b> (continuous small improvements).</li>
@@ -561,14 +639,41 @@ td:first-child{font-weight:600;width:26%}
         <li>Few companies have full authority over prices → cost-based subjective pricing is risky → target costing is <b>market-oriented</b>, reduces pricing risk, increases opportunities.</li>
         <li>The firm recognizes <b>market-imposed cost constraints from the very beginning</b> → searches for cost savings in design, technology &amp; management; identifies the right time to improve or discontinue activities.</li>
       </ul>
-      <h3>Example 4 anchor (Company P — price taker, market price $80)</h3>
-      <ul>
-        <li>VC/unit = 20+17+5+8 = <b>50</b>; FC = 380,000; 20,000 units; investment 1,600,000; desired ROI 20% → desired profit = <b>320,000</b>.</li>
-        <li>1) Variable-approach target price: markup % = (380,000+320,000)/1,000,000 = <b>70%</b> → price = <b>85 &gt; 80</b> → cannot sell at target price.</li>
-        <li>2) Sell at market 80: markup = 30/unit → markup % = <b>60%</b>; profit = 600,000 − 380,000 = 220,000 → ROI = <b>13.75%</b> &lt; 20%.</li>
-        <li>3) Target cost/unit = 80 − 320,000/20,000 = <b>64</b>; current full cost = 50 + 19 = 69 → must <b>save 5/unit</b> (100,000 total).</li>
-        <li>4) Can't save VC → save <b>fixed costs 100,000</b>. 5) Can't save S&amp;A → target <b>production</b> cost = (1,280,000 − 260,000)/20,000 = <b>51/unit</b>.</li>
-      </ul>
+      <div class="worked">
+        <span class="wlabel">Worked example</span>
+        <div class="wtitle">Example 4 — Company P (price taker, market price $80)</div>
+
+        <table>
+          <tr><th>Data</th><th class="num">Value</th></tr>
+          <tr><td>Variable cost / unit</td><td class="num">20 + 17 + 5 + 8 = 50</td></tr>
+          <tr><td>Fixed cost / year</td><td class="num">380,000</td></tr>
+          <tr><td>Units / year</td><td class="num">20,000</td></tr>
+          <tr><td>Investment</td><td class="num">1,600,000</td></tr>
+          <tr><td>Desired ROI</td><td class="num">20%</td></tr>
+          <tr><td>Market price</td><td class="num">80</td></tr>
+          <tr class="total"><td>Desired profit</td><td class="num res">320,000</td></tr>
+        </table>
+
+        <div class="step"><span class="n">1</span><div>Variable-approach target price — too high:
+          <span class="ktx ktx-block">\text{Markup \%}=\dfrac{380{,}000+320{,}000}{50\times20{,}000}=\dfrac{700{,}000}{1{,}000{,}000}=70\%</span>
+          <span class="ktx ktx-block">\text{Price}=50+50\times70\%=85&gt;80\ \Rightarrow\ \text{cannot sell at target price}</span>
+        </div></div>
+
+        <div class="step"><span class="n">2</span><div>If forced to sell at market 80 — ROI falls short:
+          <span class="ktx ktx-block">\text{Markup}=80-50=30\ \Rightarrow\ \text{Markup \%}=\dfrac{30}{50}=60\%</span>
+          <span class="ktx ktx-block">\text{Profit}=30\times20{,}000-380{,}000=220{,}000</span>
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{220{,}000}{1{,}600{,}000}=13.75\%&lt;20\%</span>
+        </div></div>
+
+        <div class="step"><span class="n">3</span><div>Target cost per unit &amp; required saving:
+          <span class="ktx ktx-block">\text{Target cost/unit}=80-\dfrac{320{,}000}{20{,}000}=64</span>
+          <span class="ktx ktx-block">\text{Current full cost}=50+\dfrac{380{,}000}{20{,}000}=69\ \Rightarrow\ \text{save }5\text{/unit }(100{,}000)</span>
+        </div></div>
+
+        <div class="step"><span class="n">4–5</span><div>Can't cut VC → cut <b>fixed costs 100,000</b>; can't cut S&amp;A → target <b>production</b> cost:
+          <span class="ktx ktx-block">\text{Target production cost/unit}=\dfrac{1{,}280{,}000-260{,}000}{20{,}000}=51</span>
+        </div></div>
+      </div>
       <p class="muted">Example 5 pattern: target cost is allocated to product attributes by the <b>value structure %</b> (what customers pay for), then compared with the firm's <b>cost structure</b> to find what to save.</p>
     </div>
   </details>
@@ -644,8 +749,8 @@ td:first-child{font-weight:600;width:26%}
       <ul>
         <li><b>Step 1 — Identify</b> activities, activity cost pools &amp; activity cost drivers.</li>
         <li><b>Step 2 — Stage-one allocation:</b> allocate <b>resource costs → activity cost pools</b> (by usage rates, e.g. machinery depreciation 3,500,000 × 20% used by order processing = 700,000).</li>
-        <li><b>Step 3 — Calculate activity cost-driver rates:</b> <i>Rate = TOTAL pool cost ÷ TOTAL driver volume</i>.</li>
-        <li><b>Step 4 — Stage-two allocation:</b> allocate <b>activity costs → cost objects</b> (products, orders, customers): <i>Allocated cost = rate × the object's OWN driver usage</i>.</li>
+        <li><b>Step 3 — Calculate activity cost-driver rates:</b> <span class="ktx">\text{Rate}=\text{TOTAL pool cost}\div\text{TOTAL driver volume}</span>.</li>
+        <li><b>Step 4 — Stage-two allocation:</b> allocate <b>activity costs → cost objects</b> (products, orders, customers): <span class="ktx">\text{Allocated cost}=\text{rate}\times\text{object's OWN driver usage}</span>.</li>
       </ul>
       <p>🧠 Mnemonic: <b>"Tính rate bằng TỔNG, áp rate bằng RIÊNG"</b> — compute rates with totals, apply rates with each object's own figures. Direct materials, direct labor &amp; packaging are <b>traced directly</b>, never through pools.</p>
       <h3>ABC for financial reporting — a DIFFERENT flavor (trap!)</h3>
@@ -653,14 +758,34 @@ td:first-child{font-weight:600;width:26%}
         <li>Includes <b>ALL manufacturing costs</b> — even organization-level activity costs and unused-resource costs.</li>
         <li><b>Excludes non-manufacturing costs.</b> (Opposite spirit of management-ABC on both counts!)</li>
       </ul>
-      <h3>Product X / Y anchor (memorize the pattern)</h3>
-      <ul>
-        <li>Traditional: MOH rate = 1,800,000 ÷ 400,000 DLH = <b>$4.5/DLH</b> → X (2 DLH): 9.00 → cost 71.00 · Y (1 DLH): 4.50 → cost 44.50.</li>
-        <li>ABC rates: labor support 900,000/400,000 = 2.25/DLH · setups 600,000/500 = 1,200/setup · assembly mgmt 300,000/300 = 1,000/component → X: MOH 11.30 → cost <b>73.30</b> · Y: 3.35 → cost <b>43.35</b>.</li>
-        <li><b>Direction:</b> traditional <b>UNDER-costed X</b> (low-volume, many setups/components) and <b>OVER-costed Y</b> (high-volume, simple). ABC corrects this — ABC does <b>not</b> always give higher costs.</li>
-      </ul>
+      <div class="worked">
+        <span class="wlabel">Worked example</span>
+        <div class="wtitle">Product X / Y — traditional vs ABC</div>
+
+        <div class="step"><span class="n">Traditional</span><div>single volume base (DLH):
+          <span class="ktx ktx-block">\text{MOH rate}=\dfrac{1{,}800{,}000}{400{,}000\ \text{DLH}}=4.5\text{/DLH}</span>
+          <span class="ktx ktx-block">X:\ 2\ \text{DLH}\times4.5=9.00\Rightarrow\text{cost }71.00\qquad Y:\ 1\ \text{DLH}\times4.5=4.50\Rightarrow\text{cost }44.50</span>
+        </div></div>
+
+        <table>
+          <tr><th>ABC activity pool</th><th class="num">Pool cost</th><th class="num">Driver volume</th><th class="num">Rate</th></tr>
+          <tr><td>Labor support</td><td class="num">900,000</td><td class="num">400,000 DLH</td><td class="num res">2.25 / DLH</td></tr>
+          <tr><td>Setups</td><td class="num">600,000</td><td class="num">500 setups</td><td class="num res">1,200 / setup</td></tr>
+          <tr><td>Assembly mgmt</td><td class="num">300,000</td><td class="num">300 components</td><td class="num res">1,000 / component</td></tr>
+          <tr class="total"><td>Total MOH</td><td class="num">1,800,000</td><td class="num"></td><td class="num"></td></tr>
+        </table>
+
+        <table>
+          <tr><th>Product cost / unit</th><th class="num">Traditional</th><th class="num">ABC</th></tr>
+          <tr><td>Product X (low-vol, complex)</td><td class="num">71.00</td><td class="num res">73.30</td></tr>
+          <tr><td>Product Y (high-vol, simple)</td><td class="num">44.50</td><td class="num res">43.35</td></tr>
+        </table>
+
+        <p class="wnote"><b>Direction:</b> traditional <b>UNDER-costed X</b> (low-volume, many setups/components) and <b>OVER-costed Y</b> (high-volume, simple). ABC corrects this — ABC does <b>not</b> always give higher costs.</p>
+      </div>
       <h3>ABC-based CVP</h3>
-      <p>Profit = Revenue − unit-level − batch-level − product-sustaining − organization-sustaining activity costs. <b>Breakeven output = (batch + product-sustaining + organization-sustaining costs) ÷ (price − unit-level activity cost per unit)</b>.</p>
+      <span class="ktx ktx-block">\text{Profit}=\text{Revenue}-\text{unit-level}-\text{batch-level}-\text{product-sustaining}-\text{organization-sustaining}</span>
+      <span class="ktx ktx-block">\text{Breakeven output}=\dfrac{\text{batch}+\text{product-sustaining}+\text{organization-sustaining}}{\text{price}-\text{unit-level cost/unit}}</span>
     </div>
   </details>
 
@@ -674,7 +799,13 @@ td:first-child{font-weight:600;width:26%}
         <li>Classify customer costs by level: unit · batch · customer · distribution-channel · organization-sustaining. CPA = customer revenue − cost to serve (order processing, dealer visits, normal/urgent delivery, storage awaiting delivery…).</li>
       </ul>
       <h3>ABC for supplier selection</h3>
-      <p>Don't judge by <b>purchase price</b> alone — add activity costs (quality failures, late deliveries) per part. Anchor: Supplier 1's Z1 looks cheaper ($10 vs $12) but after failure/late-delivery costs its total is <b>14.75 vs 12.20</b> → choose Supplier 2.</p>
+      <p>Don't judge by <b>purchase price</b> alone — add activity costs (quality failures, late deliveries) per part.</p>
+      <table>
+        <tr><th>Part Z1</th><th class="num">Supplier 1</th><th class="num">Supplier 2</th></tr>
+        <tr><td>Purchase price</td><td class="num">10.00</td><td class="num">12.00</td></tr>
+        <tr class="total"><td>Total cost incl. activity costs</td><td class="num">14.75</td><td class="num res">12.20</td></tr>
+      </table>
+      <p class="wnote">Cheaper price ≠ cheaper part → <b>choose Supplier 2</b>.</p>
       <h3>Advantages (5) &amp; Limitations (6)</h3>
       <ul>
         <li><b>Advantages:</b> more accurate product costs · more accurate CVP analysis · supports value creation · supports strategic decisions · supports continuous improvement.</li>
@@ -685,7 +816,11 @@ td:first-child{font-weight:600;width:26%}
       <ul>
         <li><b>Value-added (VA):</b> increases value for customers or is necessary to increase operating capacity.</li>
         <li><b>Non-value-added (NVA):</b> adds no value from the customer's view — eliminating it doesn't hurt the product or operations. Classic NVA: <b>scheduling, moving, waiting, checking/inspection, redoing, storage</b>.</li>
-        <li><b>Formulas:</b> <i>VA cost = SQ × SP</i> · <i>NVA cost = (AQ − SQ) × SP</i>, where SQ = standard (value-adding) quantity, AQ = actual quantity, SP = standard price. Anchor: buying materials SQ 20,000h, AQ 24,000h, SP 20 → VA 400,000; NVA 80,000. Activities with SQ = 0 (quality checks, handling broken molds) are <b>100% NVA</b>.</li>
+        <li><b>Formulas</b> — where SQ = standard (value-adding) quantity, AQ = actual quantity, SP = standard price:
+          <span class="ktx ktx-block">\text{VA cost}=SQ\times SP\qquad\text{NVA cost}=(AQ-SQ)\times SP</span>
+          Anchor: buying materials SQ 20,000h, AQ 24,000h, SP 20:
+          <span class="ktx ktx-block">\text{VA}=20{,}000\times20=400{,}000\qquad\text{NVA}=(24{,}000-20{,}000)\times20=80{,}000</span>
+          Activities with SQ = 0 (quality checks, handling broken molds) are <b>100% NVA</b>.</li>
         <li><b>4 solutions for NVA:</b> elimination · reduction · selection · sharing.</li>
       </ul>
       <h3>Green / Yellow / Red zone report</h3>
@@ -1784,6 +1919,22 @@ document.addEventListener("click",e=>{
 });
 
 $("resetBtn").addEventListener("click",resetProgress);
+
+/* ============ KaTeX rendering ============
+   Render each .ktx element explicitly (no auto-render scanning) so the many
+   literal "$" signs in the accounting text are never mistaken for math. */
+function renderMath(root){
+  if(!window.katex)return;
+  (root||document).querySelectorAll(".ktx:not([data-rendered])").forEach(el=>{
+    try{
+      katex.render(el.textContent,el,{throwOnError:false,displayMode:el.classList.contains("ktx-block")});
+      el.setAttribute("data-rendered","1");
+    }catch(e){/* leave raw TeX visible if a formula is malformed */}
+  });
+}
+if(document.readyState!=="loading")renderMath();
+window.addEventListener("load",()=>renderMath());
+
 renderAchv();updateLedger();
 (function(){
   let saved="ch1";
