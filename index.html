@@ -97,6 +97,9 @@ body{
 #profileDrop .ledger{grid-template-columns:1fr 1fr 1fr;border:none;box-shadow:none;margin:0}
 #profileDrop .ledger .cell{border-bottom:none;padding:8px 10px}
 #profileDrop .ledger .cell:last-child{grid-column:1/-1;border-top:1px solid var(--rule);border-right:none}
+#profileDrop .drop-achv{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+#profileDrop .achv{margin-top:6px}
+#profileDrop .badge{font-size:11px;padding:4px 9px}
 #menuToggle{
   display:none;cursor:pointer;flex-shrink:0;
   font-family:var(--mono);font-size:15px;font-weight:700;padding:7px 11px;
@@ -240,7 +243,7 @@ td.res{font-weight:700;color:var(--credit)}
 /* formula blocks (KaTeX display) */
 .ktx-block{
   display:block;margin:12px 0;padding:12px 16px;overflow-x:auto;
-  background:var(--paper-deep);border:1px solid var(--rule);border-left:3px solid var(--credit);
+  background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--credit);
 }
 .ktx{font-size:1.02em}
 .katex{color:var(--ink)}
@@ -406,6 +409,11 @@ td.res{font-weight:700;color:var(--credit)}
           <div class="xpbar"><div id="xpFill"></div></div>
           <div class="lab" id="nextRank" style="margin-top:3px">100 XP to Junior Accountant</div>
         </div>
+      </div>
+      <div class="drop-achv">
+        <div class="lab" style="margin-bottom:2px">🏅 Achievements</div>
+        <div class="achv" id="achvList"></div>
+        <button class="btn ghost" id="resetBtn" style="font-size:12px;padding:7px 12px;margin-top:12px">Reset progress</button>
       </div>
     </div>
   </div>
@@ -900,11 +908,6 @@ td.res{font-weight:700;color:var(--credit)}
 
   </div>
 
-  <div class="card">
-    <h3 style="margin-top:0">🏅 Achievements</h3>
-    <div class="achv" id="achvList"></div>
-    <div style="margin-top:16px"><button class="btn ghost" id="resetBtn" style="font-size:12.5px;padding:8px 14px">Reset progress</button></div>
-  </div>
 </section>
 
 <!-- ================= FLASHCARDS ================= -->
