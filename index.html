@@ -82,15 +82,36 @@ body{
 #topbar nav{display:flex;gap:6px;margin:0;flex:1;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
 #topbar nav::-webkit-scrollbar{display:none}
 #topbar nav button{padding:8px 13px;font-size:13px;white-space:nowrap}
-#tabSelect{display:none}
+/* Custom section dropdown (mobile only) */
+#tabSelectWrap{display:none;position:relative}
+#tabSelectBtn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;cursor:pointer;
+  font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);
+  padding:9px 12px;background:var(--card);border:1.5px solid var(--ink);box-shadow:var(--shadow);
+}
+#tabSelectBtn #tabSelectLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabSelectBtn .caret{font-size:12px;color:var(--ink-soft);flex-shrink:0;transition:transform .15s}
+#tabSelectBtn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+#tabSelectBtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#tabSelectMenu{
+  position:absolute;left:0;top:calc(100% + 6px);z-index:60;min-width:100%;
+  background:var(--card);border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(34,48,74,.22);
+  display:none;padding:6px;
+}
+#tabSelectMenu.open{display:block}
+#tabSelectMenu [role=option]{
+  display:block;width:100%;text-align:left;cursor:pointer;white-space:nowrap;
+  font-family:var(--mono);font-size:14px;color:var(--ink);
+  padding:9px 12px;background:transparent;border:1.5px solid transparent;
+}
+#tabSelectMenu [role=option]:hover{border-color:var(--ink-soft)}
+#tabSelectMenu [role=option]:focus-visible{outline:3px solid var(--gold);outline-offset:-2px}
+#tabSelectMenu [role=option][aria-selected="true"]{
+  background:var(--paper-deep);border-color:var(--ink);font-weight:700;border-left:4px solid var(--credit);
+}
 @media(max-width:640px){
   #topbar nav{display:none}
-  #tabSelect{
-    display:block;flex:1;min-width:0;cursor:pointer;
-    font-family:var(--mono);font-size:14px;font-weight:600;
-    padding:9px 12px;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);
-  }
-  #tabSelect:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #tabSelectWrap{display:block;flex:1;min-width:0}
 }
 #profileWrap{position:relative;margin-left:auto;flex-shrink:0}
 #profileBtn{
@@ -407,13 +428,19 @@ td.res{font-weight:700;color:var(--credit)}
     <button role="tab" aria-selected="false" data-tab="sort">⚡ Rapid Sort</button>
     <button role="tab" aria-selected="false" data-tab="boss">👔 Boss Exam</button>
   </nav>
-  <select id="tabSelect" aria-label="Chọn phần">
-    <option value="learn">📖 Learn</option>
-    <option value="flash">🃏 Flashcards</option>
-    <option value="quiz">✏️ Quiz Rounds</option>
-    <option value="sort">⚡ Rapid Sort</option>
-    <option value="boss">👔 Boss Exam</option>
-  </select>
+  <div id="tabSelectWrap">
+    <button id="tabSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="tabSelectMenu">
+      <span id="tabSelectLabel">📖 Learn</span>
+      <span class="caret" aria-hidden="true">▾</span>
+    </button>
+    <div id="tabSelectMenu" role="listbox" aria-label="Chọn phần">
+      <button role="option" data-tab="learn" aria-selected="true">📖 Learn</button>
+      <button role="option" data-tab="flash" aria-selected="false">🃏 Flashcards</button>
+      <button role="option" data-tab="quiz" aria-selected="false">✏️ Quiz Rounds</button>
+      <button role="option" data-tab="sort" aria-selected="false">⚡ Rapid Sort</button>
+      <button role="option" data-tab="boss" aria-selected="false">👔 Boss Exam</button>
+    </div>
+  </div>
   <div id="profileWrap">
     <button id="profileBtn" aria-expanded="false" aria-controls="profileDrop">👤 Intern · 0 XP</button>
     <div id="profileDrop" role="dialog" aria-label="Your ledger">
@@ -1578,13 +1605,37 @@ document.querySelectorAll("nav [data-tab]").forEach(btn=>{
     btn.setAttribute("aria-selected","true");
     document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
     $("panel-"+btn.dataset.tab).classList.add("active");
-    $("tabSelect").value=btn.dataset.tab;
+    syncTabDropdown(btn.dataset.tab);
   });
 });
-$("tabSelect").addEventListener("change",e=>{
-  const btn=document.querySelector('nav [data-tab="'+e.target.value+'"]');
-  if(btn)btn.click();
+
+/* ---- Custom section dropdown (mobile) ---- */
+function syncTabDropdown(tab){
+  const opt=document.querySelector('#tabSelectMenu [data-tab="'+tab+'"]');
+  if(!opt)return;
+  $("tabSelectLabel").textContent=opt.textContent;
+  document.querySelectorAll('#tabSelectMenu [role=option]').forEach(o=>o.setAttribute("aria-selected",String(o===opt)));
+}
+function closeTabMenu(){
+  $("tabSelectMenu").classList.remove("open");
+  $("tabSelectBtn").setAttribute("aria-expanded","false");
+}
+$("tabSelectBtn").addEventListener("click",e=>{
+  e.stopPropagation();
+  const open=$("tabSelectMenu").classList.toggle("open");
+  $("tabSelectBtn").setAttribute("aria-expanded",String(open));
 });
+document.querySelectorAll('#tabSelectMenu [role=option]').forEach(opt=>{
+  opt.addEventListener("click",()=>{
+    const btn=document.querySelector('nav [data-tab="'+opt.dataset.tab+'"]');
+    if(btn)btn.click(); // reuses panel switch + audio stopAll + syncTabDropdown
+    closeTabMenu();
+  });
+});
+document.addEventListener("click",e=>{
+  if(!$("tabSelectWrap").contains(e.target))closeTabMenu();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTabMenu();});
 
 /* ============ FLASHCARDS ============ */
 let deck=[...CARDS],fi=0;
