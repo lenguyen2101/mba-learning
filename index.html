@@ -310,6 +310,36 @@ td.res{font-weight:700;color:var(--credit)}
 .giang ol,.giang ul{padding-left:20px;margin:8px 0}
 .giang li{font-size:15.5px;line-height:1.7;margin-bottom:6px}
 .giang .key{background:var(--gold-soft);border:1px solid var(--gold);padding:1px 7px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.giang.baitap{background:var(--gold-soft);border-color:var(--gold);border-left-color:var(--gold)}
+.giang.baitap>.glabel{color:var(--gold)}
+
+/* ===== T-account (Sơ đồ chữ T) ===== */
+.tacct{background:var(--card);border:1.5px solid var(--ink);box-shadow:var(--shadow);margin:16px 0;overflow:hidden}
+.tacct .tname{
+  font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  text-align:center;padding:9px 10px;background:var(--paper-deep);border-bottom:1.5px solid var(--ink);font-size:13px;
+}
+.tacct .tcols{display:flex}
+.tacct .tside{flex:1;min-width:0;padding:10px 14px}
+.tacct .tin{border-right:1.5px solid var(--ink)}
+.tacct .tside-h{
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-soft);
+  text-transform:uppercase;margin-bottom:6px;text-align:center;
+}
+.tacct table{width:100%;border-collapse:collapse;margin:0;background:transparent;font-size:14px}
+.tacct td{border:none;padding:3px 2px;line-height:1.5;vertical-align:top}
+.tacct td:first-child{width:auto;font-weight:400}
+.tacct td.num{text-align:right;font-family:var(--mono);white-space:nowrap;font-size:13px}
+.tacct tr.tsum td{border-top:1.5px solid var(--ink);font-weight:700;padding-top:6px}
+.tacct .trate{
+  margin-top:9px;padding-top:8px;border-top:1px dashed var(--rule);
+  font-family:var(--mono);font-size:12.5px;color:var(--credit);font-weight:600;line-height:1.5;
+}
+.tacct .tout-note{font-size:13px;color:var(--ink-soft);line-height:1.55}
+@media(max-width:640px){
+  .tacct .tcols{flex-direction:column}
+  .tacct .tin{border-right:none;border-bottom:1.5px solid var(--ink)}
+}
 
 /* ===== Mobile: keep wide tables & formulas from stretching the page ===== */
 /* Long inline formulas scroll instead of overflowing the viewport. */
@@ -812,141 +842,515 @@ td.res{font-weight:700;color:var(--credit)}
   <div class="card" style="padding:14px 22px"><h3 style="margin:0">📙 Chapter 3 — Activity-Based Costing (ABC)</h3></div>
 
   <details open>
-    <summary><span class="obj">C3·1</span> Why ABC exists &amp; how it differs from traditional costing</summary>
-    <div class="body">
-      <h3>5 reasons ABC formed</h3>
-      <ul>
-        <li>MOH proportion <b>rises</b> while direct labor proportion <b>falls</b> in total manufacturing cost.</li>
-        <li>MOH increasingly has <b>no proportional relationship</b> with activity volume.</li>
-        <li><b>Non-manufacturing</b> costs grow as a share of total costs.</li>
-        <li><b>Product diversity</b> creates cost compensation under traditional costing: <b>high-volume, simple</b> products get <b>OVER-allocated</b>; <b>low-volume, complex</b> products get <b>UNDER-allocated</b>.</li>
-        <li>Desire to <b>reduce</b> costs rather than merely control them.</li>
-      </ul>
-      <h3>3 differences vs traditional costing</h3>
-      <ul>
-        <li><b>① Costs included:</b> Traditional allocates <b>ALL manufacturing costs</b> (and only those) to products. ABC allocates costs on a <b>cause-and-effect</b> basis — it <b>may include non-manufacturing costs</b>, but <b>excludes unused-capacity and facility/organization-sustaining costs</b> (reported separately).</li>
-        <li><b>② Cost objects:</b> Traditional → workshops / production stages. ABC → <b>activities (activity cost pools)</b> — many more objects, more complexity.</li>
-        <li><b>③ Allocation bases:</b> Traditional → a <b>single volume base</b> (DL hours / machine hours). ABC → <b>multiple activity cost drivers</b>, including drivers not proportional to volume.</li>
-      </ul>
-      <h3>Basic concepts</h3>
-      <ul>
-        <li><b>Activity:</b> a task or group of related tasks that consumes organizational resources.</li>
-        <li><b>Activity cost pool:</b> a group of costs associated with a specific activity.</li>
-        <li><b>Activity cost driver (activity measure):</b> the base measuring units of activity performed for a cost object — used to allocate activity costs. Two forms: <b>transaction driver</b> (count occurrences) and <b>duration driver</b> (total time taken).</li>
-      </ul>
-      <h3>5 levels of activities (classify — favorite exam question)</h3>
-      <ul>
-        <li><b>Unit-level:</b> performed per unit; cost ∝ quantity (e.g. assembly, machining each unit).</li>
-        <li><b>Batch-level:</b> performed batch by batch regardless of units in the batch (e.g. machine setup, order processing).</li>
-        <li><b>Product-level:</b> design, promote, maintain a product line regardless of batches/volume.</li>
-        <li><b>Customer-level:</b> tied to a specific customer, not any product (e.g. sales visits).</li>
-        <li><b>Organization-sustaining:</b> maintain the enterprise's existence (e.g. plant security, general administration).</li>
-      </ul>
-      <h3>8 appropriate conditions for applying ABC</h3>
-      <p class="muted">Indirect costs are a large proportion · resources not proportional to volume · many products varying in complexity · highly competitive environment where cost is strategic · senior-management support · cost of the ABC model fits financial capacity · initial conditions (understanding, staff, info system) · ABC results included in employee-performance criteria.</p>
-    </div>
-  </details>
-
-  <details open>
-    <summary><span class="obj">C3·2-4</span> The 4-step ABC process &amp; allocation rates</summary>
+    <summary><span class="obj">C3·1</span> Bản chất ABC &amp; khác biệt với chi phí truyền thống</summary>
     <div class="body">
       <div class="giang">
-        <span class="glabel">🇻🇳 Giảng — Phương pháp ABC (Activity-Based Costing)</span>
-        <p><b>Bản chất:</b> phân bổ chi phí theo <span class="key">quan hệ nhân–quả</span> thông qua các <b>hoạt động</b>, thay vì dùng một tiêu thức khối lượng duy nhất (giờ công / giờ máy) như phương pháp truyền thống. Nhờ đó chi phí sản phẩm chính xác hơn.</p>
-        <p><b>4 bước thực hiện:</b></p>
-        <ol>
-          <li><b>Nhận diện</b> hoạt động, nhóm chi phí hoạt động (<i>cost pool</i>) và tiêu thức phân bổ (<i>cost driver</i>).</li>
-          <li><b>Phân bổ giai đoạn 1:</b> chi phí nguồn lực → các cost pool (theo tỷ lệ sử dụng).</li>
-          <li><b>Tính đơn giá phân bổ:</b> <i>Rate = TỔNG chi phí pool ÷ TỔNG khối lượng driver</i>.</li>
-          <li><b>Phân bổ giai đoạn 2:</b> chi phí hoạt động → đối tượng (SP, đơn hàng, khách hàng) = <i>Rate × mức sử dụng driver RIÊNG của đối tượng</i>.</li>
-        </ol>
-        <p>🧠 <b>Mẹo nhớ:</b> <span class="key">"Tính rate bằng TỔNG, áp rate bằng RIÊNG"</span>. Chi phí NVL trực tiếp, nhân công trực tiếp &amp; bao bì được <b>tính thẳng</b>, không qua pool.</p>
-        <p><b>⚠️ Kết quả điển hình:</b> SP <b>khối lượng thấp / phức tạp</b> bị truyền thống phân bổ <b>THIẾU</b>; SP <b>khối lượng cao / đơn giản</b> bị phân bổ <b>THỪA</b>. ABC sửa lại điều này — và <b>không</b> phải lúc nào cũng cho chi phí cao hơn.</p>
+        <span class="glabel">🇻🇳 Giảng — ABC là gì</span>
+        <p><b>ABC (Activity-Based Costing)</b> phân bổ chi phí gián tiếp theo <span class="key">quan hệ nhân–quả</span> qua các <b>hoạt động</b>, thay vì đổ đồng qua một tiêu thức khối lượng duy nhất như phương pháp truyền thống. Logic cốt lõi: sản phẩm "tiêu thụ" <b>hoạt động</b>, hoạt động mới "tiêu thụ" <b>nguồn lực</b>. Muốn tính đúng giá thành → phải đi vòng qua hoạt động.</p>
+        <p><b>Mô hình 2 giai đoạn:</b> Nguồn lực → <i>(resource driver)</i> → Hoạt động (cost pool) → <i>(activity driver)</i> → Đối tượng chi phí (sản phẩm, đơn hàng, khách hàng).</p>
       </div>
-      <h3>The 4 steps</h3>
+      <h3>5 lý do hình thành ABC</h3>
       <ul>
-        <li><b>Step 1 — Identify</b> activities, activity cost pools &amp; activity cost drivers.</li>
-        <li><b>Step 2 — Stage-one allocation:</b> allocate <b>resource costs → activity cost pools</b> (by usage rates, e.g. machinery depreciation 3,500,000 × 20% used by order processing = 700,000).</li>
-        <li><b>Step 3 — Calculate activity cost-driver rates:</b> <span class="ktx">\text{Rate}=\text{TOTAL pool cost}\div\text{TOTAL driver volume}</span>.</li>
-        <li><b>Step 4 — Stage-two allocation:</b> allocate <b>activity costs → cost objects</b> (products, orders, customers): <span class="ktx">\text{Allocated cost}=\text{rate}\times\text{object's OWN driver usage}</span>.</li>
+        <li>Tỷ trọng <b>chi phí sản xuất chung (MOH) tăng</b>, nhân công trực tiếp <b>giảm</b> trong tổng chi phí sản xuất.</li>
+        <li>MOH ngày càng <b>không tỷ lệ thuận</b> với khối lượng hoạt động.</li>
+        <li>Chi phí <b>ngoài sản xuất</b> tăng tỷ trọng trong tổng chi phí.</li>
+        <li><b>Đa dạng sản phẩm</b> gây <b>bù trừ chi phí</b> trong phương pháp truyền thống (xem bảng dưới).</li>
+        <li>Nhu cầu <b>cắt giảm</b> chi phí chứ không chỉ kiểm soát.</li>
       </ul>
-      <p>🧠 Mnemonic: <b>"Tính rate bằng TỔNG, áp rate bằng RIÊNG"</b> — compute rates with totals, apply rates with each object's own figures. Direct materials, direct labor &amp; packaging are <b>traced directly</b>, never through pools.</p>
-      <h3>ABC for financial reporting — a DIFFERENT flavor (trap!)</h3>
+      <h3>Hiện tượng bù trừ chi phí (truyền thống)</h3>
+      <table>
+        <tr><th></th><th class="num">SP đơn giản</th><th class="num">SP phức tạp</th></tr>
+        <tr><td>Khối lượng lớn</td><td class="num res">Phân bổ THỪA</td><td class="num">Hợp lý</td></tr>
+        <tr><td>Khối lượng nhỏ</td><td class="num">Hợp lý</td><td class="num res">Phân bổ THIẾU</td></tr>
+      </table>
+      <h3>3 khác biệt so với truyền thống</h3>
+      <table>
+        <tr><th>Khía cạnh</th><th>Truyền thống</th><th>ABC</th></tr>
+        <tr><td>Chi phí đưa vào SP</td><td>TẤT CẢ (và chỉ) chi phí sản xuất</td><td>Theo nhân–quả; <b>có thể gồm chi phí ngoài SX</b>; <b>loại</b> chi phí công suất nhàn rỗi &amp; duy trì tổ chức (báo cáo riêng)</td></tr>
+        <tr><td>Đối tượng tập hợp</td><td>Phân xưởng / công đoạn</td><td><b>Hoạt động</b> (activity cost pool) — nhiều đối tượng hơn</td></tr>
+        <tr><td>Tiêu thức phân bổ</td><td>1 tiêu thức khối lượng (giờ công / giờ máy)</td><td><b>Nhiều cost driver</b>, kể cả driver không tỷ lệ khối lượng</td></tr>
+      </table>
+      <h3>Khái niệm nền</h3>
       <ul>
-        <li>Includes <b>ALL manufacturing costs</b> — even organization-level activity costs and unused-resource costs.</li>
-        <li><b>Excludes non-manufacturing costs.</b> (Opposite spirit of management-ABC on both counts!)</li>
+        <li><b>Activity (hoạt động):</b> một việc / nhóm việc tiêu thụ nguồn lực của tổ chức.</li>
+        <li><b>Activity cost pool (nhóm chi phí hoạt động):</b> nhóm chi phí gắn với một hoạt động cụ thể.</li>
+        <li><b>Activity cost driver (tiêu thức phân bổ):</b> thước đo số đơn vị hoạt động thực hiện cho đối tượng. Hai dạng: <b>transaction driver</b> (đếm số lần) &amp; <b>duration driver</b> (đo tổng thời gian).</li>
       </ul>
-      <div class="worked">
-        <span class="wlabel">Worked example</span>
-        <div class="wtitle">Product X / Y — traditional vs ABC</div>
-
-        <div class="step"><span class="n">Traditional</span><div>single volume base (DLH):
-          <span class="ktx ktx-block">\text{MOH rate}=\dfrac{1{,}800{,}000}{400{,}000\ \text{DLH}}=4.5\text{/DLH}</span>
-          <span class="ktx ktx-block">X:\ 2\ \text{DLH}\times4.5=9.00\Rightarrow\text{cost }71.00\qquad Y:\ 1\ \text{DLH}\times4.5=4.50\Rightarrow\text{cost }44.50</span>
-        </div></div>
-
-        <table>
-          <tr><th>ABC activity pool</th><th class="num">Pool cost</th><th class="num">Driver volume</th><th class="num">Rate</th></tr>
-          <tr><td>Labor support</td><td class="num">900,000</td><td class="num">400,000 DLH</td><td class="num res">2.25 / DLH</td></tr>
-          <tr><td>Setups</td><td class="num">600,000</td><td class="num">500 setups</td><td class="num res">1,200 / setup</td></tr>
-          <tr><td>Assembly mgmt</td><td class="num">300,000</td><td class="num">300 components</td><td class="num res">1,000 / component</td></tr>
-          <tr class="total"><td>Total MOH</td><td class="num">1,800,000</td><td class="num"></td><td class="num"></td></tr>
-        </table>
-
-        <table>
-          <tr><th>Product cost / unit</th><th class="num">Traditional</th><th class="num">ABC</th></tr>
-          <tr><td>Product X (low-vol, complex)</td><td class="num">71.00</td><td class="num res">73.30</td></tr>
-          <tr><td>Product Y (high-vol, simple)</td><td class="num">44.50</td><td class="num res">43.35</td></tr>
-        </table>
-
-        <p class="wnote"><b>Direction:</b> traditional <b>UNDER-costed X</b> (low-volume, many setups/components) and <b>OVER-costed Y</b> (high-volume, simple). ABC corrects this — ABC does <b>not</b> always give higher costs.</p>
-      </div>
-      <h3>ABC-based CVP</h3>
-      <span class="ktx ktx-block">\text{Profit}=\text{Revenue}-\text{unit-level}-\text{batch-level}-\text{product-sustaining}-\text{organization-sustaining}</span>
-      <span class="ktx ktx-block">\text{Breakeven output}=\dfrac{\text{batch}+\text{product-sustaining}+\text{organization-sustaining}}{\text{price}-\text{unit-level cost/unit}}</span>
+      <h3>5 cấp độ hoạt động (câu hỏi thi ruột)</h3>
+      <ul>
+        <li><b>Unit-level (cấp đơn vị):</b> theo từng đơn vị SP; chi phí ∝ số lượng (lắp ráp, gia công mỗi đơn vị).</li>
+        <li><b>Batch-level (cấp lô):</b> theo từng lô, bất kể số SP trong lô (cài đặt máy, xử lý đơn hàng).</li>
+        <li><b>Product-level (cấp SP):</b> thiết kế, quảng bá, duy trì một dòng SP, bất kể lô / khối lượng.</li>
+        <li><b>Customer-level (cấp khách hàng):</b> gắn với một khách hàng cụ thể, không gắn SP nào (thăm khách hàng).</li>
+        <li><b>Organization-sustaining (duy trì tổ chức):</b> duy trì sự tồn tại của DN (bảo vệ nhà máy, quản lý chung).</li>
+      </ul>
+      <h3>8 điều kiện phù hợp để áp dụng ABC</h3>
+      <p class="muted">Chi phí gián tiếp chiếm tỷ trọng lớn · nguồn lực không tỷ lệ khối lượng · nhiều SP khác nhau về độ phức tạp · môi trường cạnh tranh cao, chi phí là yếu tố chiến lược · lãnh đạo cấp cao ủng hộ · chi phí mô hình ABC phù hợp năng lực tài chính · có điều kiện ban đầu (hiểu biết, nhân sự, hệ thống thông tin) · kết quả ABC đưa vào tiêu chí đánh giá nhân viên.</p>
     </div>
   </details>
 
   <details open>
-    <summary><span class="obj">C3·5-8</span> Profitability analysis, suppliers, pros/cons &amp; value-added analysis</summary>
+    <summary><span class="obj">C3·2</span> Sơ đồ chữ T &amp; 4 bước tính ABC</summary>
     <div class="body">
-      <h3>Customer profitability analysis (CPA)</h3>
-      <ul>
-        <li><b>Curve:</b> 20% of customers generate <b>80% of profits</b>; of the remaining 80% of customers, ~30% add some profit while <b>~50% reduce total profit</b>.</li>
-        <li><b>Small-order customers</b> are usually unprofitable: high per-batch and order-processing costs.</li>
-        <li>Classify customer costs by level: unit · batch · customer · distribution-channel · organization-sustaining. CPA = customer revenue − cost to serve (order processing, dealer visits, normal/urgent delivery, storage awaiting delivery…).</li>
-      </ul>
-      <h3>ABC for supplier selection</h3>
-      <p>Don't judge by <b>purchase price</b> alone — add activity costs (quality failures, late deliveries) per part.</p>
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Sơ đồ chữ T là gì</span>
+        <p>Mỗi <b>activity cost pool</b> = <span class="key">một cái hộp chữ T</span>. Tiền <b>đi VÀO bên trái</b> (gom chi phí nguồn lực), tiền <b>đi RA bên phải</b> (chia cho đối tượng). Hết.</p>
+      </div>
+      <div class="tacct">
+        <div class="tname">Tên activity</div>
+        <div class="tcols">
+          <div class="tside tin">
+            <div class="tside-h">VÀO — gom tiền</div>
+            <table>
+              <tr><td>Chi phí nguồn lực 1</td><td class="num">…</td></tr>
+              <tr><td>Chi phí nguồn lực 2</td><td class="num">…</td></tr>
+              <tr class="tsum"><td>Σ Tổng pool</td><td class="num">…</td></tr>
+            </table>
+            <div class="trate">Rate = Σ ÷ số lượng driver</div>
+          </div>
+          <div class="tside tout">
+            <div class="tside-h">RA — chia tiền</div>
+            <table>
+              <tr><td>Đối tượng A × rate</td><td class="num">…</td></tr>
+              <tr><td>Đối tượng B × rate</td><td class="num">…</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="giang">
+        <span class="glabel">🇻🇳 4 bước "kẻ chữ T"</span>
+        <p><b>Bước 1 — Kẻ khung:</b> đề có bao nhiêu activity → kẻ bấy nhiêu chữ T. Viết tên activity lên đầu mỗi cái.</p>
+        <p><b>Bước 2 — Đổ tiền VÀO (bên trái):</b> lấy từng khoản chi phí gián tiếp × % sử dụng, ghi vào bên trái chữ T tương ứng. Cộng bên trái lại = <b>tổng pool</b>.</p>
+        <p><b>Bước 3 — Tính rate (đáy chữ T):</b> Rate = Tổng bên trái ÷ số lượng driver.</p>
+        <p><b>Bước 4 — Chia tiền RA (bên phải):</b> mỗi đối tượng dùng bao nhiêu driver → nhân với rate, ghi bên phải.</p>
+        <p>🧠 <span class="key">"Tính rate bằng TỔNG, áp rate bằng RIÊNG"</span>. Chi phí NVL trực tiếp, nhân công trực tiếp &amp; bao bì <b>tính thẳng</b>, không qua pool.</p>
+      </div>
+      <span class="ktx ktx-block">\text{Rate}=\dfrac{\text{Total pool cost}}{\text{Total driver volume}}\qquad\text{Allocated}=\text{Rate}\times\text{own driver usage}</span>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·3</span> Ví dụ lớn: Công ty MA (đủ 4 bước + Sơ đồ T)</summary>
+    <div class="body">
+      <p class="muted">Ví dụ xuyên suốt: Công ty MA áp dụng ABC với <b>5 hoạt động</b>, tổng chi phí gián tiếp <b>$22,000,000</b>, sản xuất 2 sản phẩm A &amp; B. <i>(Số trong Sơ đồ T tính bằng nghìn $ — 000.)</i></p>
+
+      <h3>Bước 1 — Nhận diện hoạt động, pool &amp; driver</h3>
       <table>
-        <tr><th>Part Z1</th><th class="num">Supplier 1</th><th class="num">Supplier 2</th></tr>
-        <tr><td>Purchase price</td><td class="num">10.00</td><td class="num">12.00</td></tr>
-        <tr class="total"><td>Total cost incl. activity costs</td><td class="num">14.75</td><td class="num res">12.20</td></tr>
+        <tr><th>Activity cost pool</th><th>Activity cost driver</th></tr>
+        <tr><td>Order processing (xử lý đơn hàng)</td><td>Số đơn hàng</td></tr>
+        <tr><td>Product design (thiết kế SP)</td><td>Số mẫu thiết kế</td></tr>
+        <tr><td>Machine operation (vận hành máy)</td><td>Số giờ máy (MH)</td></tr>
+        <tr><td>Customer relationship mgmt (CRM)</td><td>Số khách hàng</td></tr>
+        <tr><td>Other activities (khác)</td><td>Không có tiêu thức rõ ràng</td></tr>
       </table>
-      <p class="wnote">Cheaper price ≠ cheaper part → <b>choose Supplier 2</b>.</p>
-      <h3>Advantages (5) &amp; Limitations (6)</h3>
+
+      <h3>Bước 2 — Chi phí gián tiếp $22,000,000 &amp; tỷ lệ phân bổ</h3>
+      <table>
+        <tr><th>Khoản chi</th><th class="num">Tổng $</th><th class="num">Order</th><th class="num">Design</th><th class="num">Machine</th><th class="num">CRM</th><th class="num">Other</th></tr>
+        <tr><td>Indirect labor</td><td class="num">6,000,000</td><td class="num">30%</td><td class="num">30%</td><td class="num">20%</td><td class="num">10%</td><td class="num">10%</td></tr>
+        <tr><td>Machinery deprec.</td><td class="num">3,500,000</td><td class="num">20%</td><td class="num">10%</td><td class="num">60%</td><td class="num">0%</td><td class="num">10%</td></tr>
+        <tr><td>Factory utilities</td><td class="num">2,500,000</td><td class="num">0%</td><td class="num">10%</td><td class="num">60%</td><td class="num">0%</td><td class="num">30%</td></tr>
+        <tr><td>Factory rent</td><td class="num">2,000,000</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">100%</td></tr>
+        <tr><td>Management salaries</td><td class="num">4,000,000</td><td class="num">30%</td><td class="num">10%</td><td class="num">10%</td><td class="num">30%</td><td class="num">20%</td></tr>
+        <tr><td>Office deprec.</td><td class="num">900,000</td><td class="num">30%</td><td class="num">10%</td><td class="num">0%</td><td class="num">20%</td><td class="num">40%</td></tr>
+        <tr><td>Office rent</td><td class="num">1,100,000</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">100%</td></tr>
+        <tr><td>Sales salaries</td><td class="num">1,500,000</td><td class="num">30%</td><td class="num">10%</td><td class="num">0%</td><td class="num">50%</td><td class="num">10%</td></tr>
+        <tr><td>Selling expenses</td><td class="num">500,000</td><td class="num">20%</td><td class="num">0%</td><td class="num">0%</td><td class="num">70%</td><td class="num">10%</td></tr>
+        <tr class="total"><td>Tổng</td><td class="num res">22,000,000</td><td class="num">4,520k</td><td class="num">3,040k</td><td class="num">5,200k</td><td class="num">3,080k</td><td class="num">6,160k</td></tr>
+      </table>
+
+      <h3>Kết quả Bước 2 &amp; 3 — Sơ đồ chữ T cho 5 pool</h3>
+
+      <div class="tacct">
+        <div class="tname">Order processing</div>
+        <div class="tcols">
+          <div class="tside tin">
+            <div class="tside-h">VÀO — gom tiền</div>
+            <table>
+              <tr><td>Indirect labor</td><td class="num">1,800</td></tr>
+              <tr><td>Machinery deprec.</td><td class="num">700</td></tr>
+              <tr><td>Management salaries</td><td class="num">1,200</td></tr>
+              <tr><td>Office deprec.</td><td class="num">270</td></tr>
+              <tr><td>Sales salaries</td><td class="num">450</td></tr>
+              <tr><td>Selling expenses</td><td class="num">100</td></tr>
+              <tr class="tsum"><td>Σ Pool</td><td class="num">4,520</td></tr>
+            </table>
+            <div class="trate">Rate = 4,520,000 ÷ 10,000 đơn = <b>452 / đơn</b></div>
+          </div>
+          <div class="tside tout">
+            <div class="tside-h">RA — chia cho SP</div>
+            <table>
+              <tr><td>A: 4,000 × 452</td><td class="num">1,808</td></tr>
+              <tr><td>B: 6,000 × 452</td><td class="num">2,712</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tacct">
+        <div class="tname">Product design</div>
+        <div class="tcols">
+          <div class="tside tin">
+            <div class="tside-h">VÀO — gom tiền</div>
+            <table>
+              <tr><td>Indirect labor</td><td class="num">1,800</td></tr>
+              <tr><td>Machinery deprec.</td><td class="num">350</td></tr>
+              <tr><td>Factory utilities</td><td class="num">250</td></tr>
+              <tr><td>Management salaries</td><td class="num">400</td></tr>
+              <tr><td>Office deprec.</td><td class="num">90</td></tr>
+              <tr><td>Sales salaries</td><td class="num">150</td></tr>
+              <tr class="tsum"><td>Σ Pool</td><td class="num">3,040</td></tr>
+            </table>
+            <div class="trate">Rate = 3,040,000 ÷ 4,000 mẫu = <b>760 / mẫu</b></div>
+          </div>
+          <div class="tside tout">
+            <div class="tside-h">RA — chia cho SP</div>
+            <table>
+              <tr><td>A: 0 (không thiết kế)</td><td class="num">0</td></tr>
+              <tr><td>B: 4,000 × 760</td><td class="num">3,040</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tacct">
+        <div class="tname">Machine operation</div>
+        <div class="tcols">
+          <div class="tside tin">
+            <div class="tside-h">VÀO — gom tiền</div>
+            <table>
+              <tr><td>Indirect labor</td><td class="num">1,200</td></tr>
+              <tr><td>Machinery deprec.</td><td class="num">2,100</td></tr>
+              <tr><td>Factory utilities</td><td class="num">1,500</td></tr>
+              <tr><td>Management salaries</td><td class="num">400</td></tr>
+              <tr class="tsum"><td>Σ Pool</td><td class="num">5,200</td></tr>
+            </table>
+            <div class="trate">Rate = 5,200,000 ÷ 800,000 MH = <b>6.5 / MH</b></div>
+          </div>
+          <div class="tside tout">
+            <div class="tside-h">RA — chia cho SP</div>
+            <table>
+              <tr><td>A: 480,000 × 6.5</td><td class="num">3,120</td></tr>
+              <tr><td>B: 320,000 × 6.5</td><td class="num">2,080</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tacct">
+        <div class="tname">Customer relationship mgmt (CRM)</div>
+        <div class="tcols">
+          <div class="tside tin">
+            <div class="tside-h">VÀO — gom tiền</div>
+            <table>
+              <tr><td>Indirect labor</td><td class="num">600</td></tr>
+              <tr><td>Management salaries</td><td class="num">1,200</td></tr>
+              <tr><td>Office deprec.</td><td class="num">180</td></tr>
+              <tr><td>Sales salaries</td><td class="num">750</td></tr>
+              <tr><td>Selling expenses</td><td class="num">350</td></tr>
+              <tr class="tsum"><td>Σ Pool</td><td class="num">3,080</td></tr>
+            </table>
+            <div class="trate">Rate = 3,080,000 ÷ 2,000 KH = <b>1,540 / khách hàng</b></div>
+          </div>
+          <div class="tside tout">
+            <div class="tside-h">RA — chia cho KHÁCH HÀNG</div>
+            <p class="tout-note">Chia cho <b>khách hàng</b>, <b>KHÔNG</b> vào sản phẩm. VD khách hàng T dùng 1 → 1 × 1,540.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tacct">
+        <div class="tname">Other activities</div>
+        <div class="tcols">
+          <div class="tside tin">
+            <div class="tside-h">VÀO — gom tiền</div>
+            <table>
+              <tr><td>Indirect labor</td><td class="num">600</td></tr>
+              <tr><td>Machinery deprec.</td><td class="num">350</td></tr>
+              <tr><td>Factory utilities</td><td class="num">750</td></tr>
+              <tr><td>Factory rent</td><td class="num">2,000</td></tr>
+              <tr><td>Management salaries</td><td class="num">800</td></tr>
+              <tr><td>Office deprec.</td><td class="num">360</td></tr>
+              <tr><td>Office rent</td><td class="num">1,100</td></tr>
+              <tr><td>Sales salaries</td><td class="num">150</td></tr>
+              <tr><td>Selling expenses</td><td class="num">50</td></tr>
+              <tr class="tsum"><td>Σ Pool</td><td class="num">6,160</td></tr>
+            </table>
+          </div>
+          <div class="tside tout">
+            <div class="tside-h">RA — KHÔNG chia</div>
+            <p class="tout-note"><b>Không có tiêu thức rõ ràng → KHÔNG có rate → KHÔNG phân bổ.</b> Báo cáo riêng (chi phí duy trì tổ chức).</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Bước 3 — Bảng đơn giá (rate) tổng hợp</h3>
+      <table>
+        <tr><th>Pool</th><th class="num">Tổng cost</th><th class="num">Khối lượng driver</th><th class="num">Rate</th></tr>
+        <tr><td>Order processing</td><td class="num">4,520,000</td><td class="num">10,000 đơn</td><td class="num res">452 / đơn</td></tr>
+        <tr><td>Product design</td><td class="num">3,040,000</td><td class="num">4,000 mẫu</td><td class="num res">760 / mẫu</td></tr>
+        <tr><td>Machine operation</td><td class="num">5,200,000</td><td class="num">800,000 MH</td><td class="num res">6.5 / MH</td></tr>
+        <tr><td>CRM</td><td class="num">3,080,000</td><td class="num">2,000 KH</td><td class="num res">1,540 / KH</td></tr>
+        <tr><td>Other</td><td class="num">6,160,000</td><td class="num">— không có —</td><td class="num">no rate</td></tr>
+      </table>
+
+      <h3>Thông tin hoạt động của 2 sản phẩm</h3>
+      <table>
+        <tr><th>Chỉ tiêu</th><th class="num">Product A</th><th class="num">Product B</th></tr>
+        <tr><td>Số mẫu thiết kế</td><td class="num">0</td><td class="num">4,000</td></tr>
+        <tr><td>Số giờ máy (MH)</td><td class="num">480,000</td><td class="num">320,000</td></tr>
+        <tr><td>Số đơn hàng</td><td class="num">4,000</td><td class="num">6,000</td></tr>
+      </table>
+
+      <h3>Bước 4 — Phân bổ chi phí gián tiếp cho A &amp; B</h3>
+      <div class="worked">
+        <span class="wlabel">Kết quả</span>
+        <div class="wtitle">Chi phí gián tiếp phân bổ vào sản phẩm</div>
+        <table>
+          <tr><th>Pool</th><th class="num">Rate</th><th class="num">A (× driver)</th><th class="num">B (× driver)</th></tr>
+          <tr><td>Order processing</td><td class="num">452</td><td class="num">4,000 → 1,808,000</td><td class="num">6,000 → 2,712,000</td></tr>
+          <tr><td>Product design</td><td class="num">760</td><td class="num">0 → 0</td><td class="num">4,000 → 3,040,000</td></tr>
+          <tr><td>Machine operation</td><td class="num">6.5</td><td class="num">480,000 → 3,120,000</td><td class="num">320,000 → 2,080,000</td></tr>
+          <tr class="total"><td>Tổng MOH vào SP</td><td class="num"></td><td class="num res">4,928,000</td><td class="num res">7,832,000</td></tr>
+        </table>
+        <p class="wnote">CRM ($3,080,000) &amp; Other ($6,160,000) <b>không</b> phân bổ vào sản phẩm — báo cáo riêng.</p>
+      </div>
+
+      <h3>Phân tích lợi nhuận theo ABC</h3>
+      <table>
+        <tr><th>Khoản mục</th><th class="num">Product A</th><th class="num">Product B</th><th class="num">Tổng</th></tr>
+        <tr><td>Doanh thu</td><td class="num">31,300,000</td><td class="num">18,700,000</td><td class="num">50,000,000</td></tr>
+        <tr><td>Direct material</td><td class="num">9,000,000</td><td class="num">6,000,000</td><td class="num">15,000,000</td></tr>
+        <tr><td>Direct labor</td><td class="num">7,000,000</td><td class="num">5,000,000</td><td class="num">12,000,000</td></tr>
+        <tr><td>Packaging</td><td class="num">2,000,000</td><td class="num">1,000,000</td><td class="num">3,000,000</td></tr>
+        <tr><td>MOH (Order+Design+Machine)</td><td class="num">4,928,000</td><td class="num">7,832,000</td><td class="num">12,760,000</td></tr>
+        <tr class="total"><td>Lợi nhuận sản phẩm</td><td class="num res">8,372,000</td><td class="num res">(1,132,000)</td><td class="num res">7,240,000</td></tr>
+        <tr><td>(−) CRM chưa phân bổ</td><td class="num"></td><td class="num"></td><td class="num">3,080,000</td></tr>
+        <tr><td>(−) Other chưa phân bổ</td><td class="num"></td><td class="num"></td><td class="num">6,160,000</td></tr>
+        <tr class="total"><td>Lợi nhuận toàn công ty</td><td class="num"></td><td class="num"></td><td class="num res">(2,000,000)</td></tr>
+      </table>
+      <p class="wnote"><b>Product B lỗ 1,132,000</b> (bị thiết kế 3,040,000 "ăn" hết). Toàn công ty lỗ 2,000,000 vì CRM + Other quá lớn. ABC bóc tách được điều mà truyền thống che giấu.</p>
+
+      <h3>So sánh: theo phương pháp truyền thống</h3>
+      <div class="worked">
+        <span class="wlabel">Đối chiếu</span>
+        <div class="wtitle">Truyền thống — phân bổ MOH sản xuất theo giờ máy</div>
+        <div class="step"><span class="n">Rate</span><div>Chỉ MOH sản xuất = $14,000,000; tổng giờ máy = 800,000 (A 480,000 + B 320,000):
+          <span class="ktx ktx-block">\text{MOH rate}=\dfrac{14{,}000{,}000}{800{,}000}=17.5\text{/MH}</span>
+        </div></div>
+        <table>
+          <tr><th>MOH phân bổ</th><th class="num">Product A</th><th class="num">Product B</th></tr>
+          <tr><td>Giờ máy × 17.5</td><td class="num">480,000 → 8,400,000</td><td class="num">320,000 → 5,600,000</td></tr>
+        </table>
+        <p class="wnote">Truyền thống dồn hết MOH sản xuất theo giờ máy → B "gánh" 5,600,000 (thay vì 7,832,000 theo ABC vì B mới là SP ngốn thiết kế). Truyền thống <b>che giấu</b> việc B thực chất lỗ.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·4</span> ABC cho báo cáo tài chính — ví dụ Product X / Y</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — ABC cho báo cáo tài chính (bẫy!)</span>
+        <p>Khi dùng ABC để lập <b>báo cáo tài chính</b>, tinh thần <b>NGƯỢC</b> với ABC quản trị:</p>
+        <ul>
+          <li>Gồm <b>TẤT CẢ chi phí sản xuất</b> — kể cả chi phí hoạt động cấp tổ chức &amp; chi phí nguồn lực nhàn rỗi.</li>
+          <li><b>KHÔNG gồm</b> chi phí ngoài sản xuất.</li>
+        </ul>
+      </div>
+      <p class="muted">Số liệu: tổng MOH ước tính $1,800,000; tổng giờ công 400,000 DLH.</p>
+      <table>
+        <tr><th>Chỉ tiêu / đơn vị</th><th class="num">Product X</th><th class="num">Product Y</th></tr>
+        <tr><td>Direct material / SP</td><td class="num">38.00</td><td class="num">28.00</td></tr>
+        <tr><td>Direct labor / SP</td><td class="num">24.00</td><td class="num">12.00</td></tr>
+        <tr><td>Giờ công (DLH) / SP</td><td class="num">2.0</td><td class="num">1.0</td></tr>
+        <tr><td>Số lượng SX</td><td class="num">100,000</td><td class="num">200,000</td></tr>
+      </table>
+      <div class="worked">
+        <span class="wlabel">Ví dụ đầy đủ</span>
+        <div class="wtitle">Product X / Y — truyền thống vs ABC</div>
+        <div class="step"><span class="n">Truyền thống</span><div>một tiêu thức khối lượng (DLH):
+          <span class="ktx ktx-block">\text{MOH rate}=\dfrac{1{,}800{,}000}{400{,}000\ \text{DLH}}=4.5\text{/DLH}</span>
+          <span class="ktx ktx-block">X:\ 2\times4.5=9.00\qquad Y:\ 1\times4.5=4.50</span>
+        </div></div>
+        <table>
+          <tr><th>Pool hoạt động ABC</th><th class="num">Cost</th><th class="num">Driver (X + Y = Tổng)</th><th class="num">Rate</th></tr>
+          <tr><td>Labor support</td><td class="num">900,000</td><td class="num">200,000+200,000=400,000 DLH</td><td class="num res">2.25 / DLH</td></tr>
+          <tr><td>Machine setups</td><td class="num">600,000</td><td class="num">400+100=500 setups</td><td class="num res">1,200 / setup</td></tr>
+          <tr><td>Assembly mgmt</td><td class="num">300,000</td><td class="num">200+100=300 components</td><td class="num res">1,000 / component</td></tr>
+          <tr class="total"><td>Tổng MOH</td><td class="num">1,800,000</td><td class="num"></td><td class="num"></td></tr>
+        </table>
+        <div class="step"><span class="n">MOH/SP</span><div>ABC phân bổ theo mức dùng RIÊNG:
+          <span class="ktx ktx-block">X:\ \dfrac{200{,}000\times2.25+400\times1{,}200+200\times1{,}000}{100{,}000}=\dfrac{1{,}130{,}000}{100{,}000}=11.30</span>
+          <span class="ktx ktx-block">Y:\ \dfrac{200{,}000\times2.25+100\times1{,}200+100\times1{,}000}{200{,}000}=\dfrac{670{,}000}{200{,}000}=3.35</span>
+        </div></div>
+        <table>
+          <tr><th>Giá thành / SP</th><th class="num">ABC · X</th><th class="num">ABC · Y</th><th class="num">Trad · X</th><th class="num">Trad · Y</th></tr>
+          <tr><td>Direct material</td><td class="num">38.00</td><td class="num">28.00</td><td class="num">38.00</td><td class="num">28.00</td></tr>
+          <tr><td>Direct labor</td><td class="num">24.00</td><td class="num">12.00</td><td class="num">24.00</td><td class="num">12.00</td></tr>
+          <tr><td>MOH</td><td class="num">11.30</td><td class="num">3.35</td><td class="num">9.00</td><td class="num">4.50</td></tr>
+          <tr class="total"><td>Giá thành / SP</td><td class="num res">73.30</td><td class="num res">43.35</td><td class="num res">71.00</td><td class="num res">44.50</td></tr>
+        </table>
+        <p class="wnote"><b>Hướng lệch:</b> truyền thống <b>tính THIẾU</b> cho X (khối lượng thấp, nhiều setup/component) và <b>THỪA</b> cho Y (khối lượng cao, đơn giản). ABC sửa lại — và <b>không</b> phải lúc nào cũng cho chi phí cao hơn.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·5</span> Phân tích lợi nhuận khách hàng (CPA)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — CPA</span>
+        <p>CPA đánh giá <b>doanh thu từng khách hàng</b> so với <b>chi phí phục vụ</b> khách đó. Phân loại chi phí khách hàng theo cấp: <b>đơn vị · lô · khách hàng · kênh phân phối · duy trì tổ chức</b>. <span class="key">Lợi nhuận KH = Doanh thu − Chi phí phục vụ</span>.</p>
+        <p><b>Đường cong lợi nhuận:</b> ~<b>20% khách tạo 80% lợi nhuận</b>; trong 80% còn lại, ~30% đóng góp thêm chút, còn <b>~50% làm GIẢM</b> tổng lợi nhuận. Khách <b>đơn nhỏ</b> thường lỗ do chi phí xử lý đơn &amp; chi phí lô cao.</p>
+      </div>
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Công ty S (nước khoáng, 5 đại lý)</span>
+        <p>Giá vốn 12/chai; giá niêm yết 14.4/chai. Phân tích lợi nhuận 5 đại lý P, Q, R, S, T.</p>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">P</th><th class="num">Q</th><th class="num">R</th><th class="num">S</th><th class="num">T</th></tr>
+          <tr><td>Số chai bán</td><td class="num">2,080</td><td class="num">8,750</td><td class="num">60,800</td><td class="num">31,800</td><td class="num">3,900</td></tr>
+          <tr><td>Giá bán thực tế/chai</td><td class="num">14.40</td><td class="num">14.16</td><td class="num">13.20</td><td class="num">13.92</td><td class="num">12.96</td></tr>
+          <tr><td>Số đơn hàng</td><td class="num">15</td><td class="num">25</td><td class="num">30</td><td class="num">25</td><td class="num">30</td></tr>
+          <tr><td>Số lần thăm đại lý</td><td class="num">2</td><td class="num">3</td><td class="num">6</td><td class="num">2</td><td class="num">3</td></tr>
+          <tr><td>Số lần giao thường</td><td class="num">10</td><td class="num">30</td><td class="num">60</td><td class="num">40</td><td class="num">20</td></tr>
+          <tr><td>Số lần giao gấp</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><td>Khoảng cách/lần giao (km)</td><td class="num">14</td><td class="num">4</td><td class="num">3</td><td class="num">8</td><td class="num">40</td></tr>
+        </table>
+        <p><b>Đơn giá hoạt động:</b> xử lý đơn 100/đơn · thăm đại lý 80/lần · giao thường 2/km-giao · giao gấp 300/lần · lưu kho chờ giao 0.5/chai bán.</p>
+        <p><b>Cách làm mỗi đại lý:</b> Doanh thu thực (giá bán thực × chai) − COGS (12 × chai) = Lãi gộp; trừ chi phí phục vụ = xử lý đơn + thăm đại lý + giao thường (2 × số lần × km) + giao gấp + lưu kho (0.5 × chai) → <b>Lợi nhuận khách hàng</b>. Đại lý mua ít / ở xa dễ bị chi phí phục vụ ăn hết lãi.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·6</span> ABC chọn nhà cung cấp — Công ty T</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — chọn nhà cung cấp</span>
+        <p>Đừng chọn theo <b>giá mua</b> đơn thuần. Phải cộng <b>chi phí hoạt động</b> phát sinh (kiểm lỗi, xử lý giao trễ) vào từng linh kiện → so <b>giá thực tế/linh kiện</b>.</p>
+      </div>
+      <div class="worked">
+        <span class="wlabel">Ví dụ đầy đủ</span>
+        <div class="wtitle">Công ty T — 2 linh kiện Z1, Z2 · 2 nhà cung cấp</div>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">NCC1·Z1</th><th class="num">NCC1·Z2</th><th class="num">NCC2·Z1</th><th class="num">NCC2·Z2</th></tr>
+          <tr><td>Giá mua / linh kiện</td><td class="num">10</td><td class="num">26</td><td class="num">12</td><td class="num">28</td></tr>
+          <tr><td>Số lượng đặt</td><td class="num">40,000</td><td class="num">20,000</td><td class="num">5,000</td><td class="num">5,000</td></tr>
+          <tr><td>Số lần lỗi</td><td class="num">800</td><td class="num">190</td><td class="num">5</td><td class="num">5</td></tr>
+          <tr><td>Số lần giao trễ</td><td class="num">30</td><td class="num">20</td><td class="num">0</td><td class="num">0</td></tr>
+        </table>
+        <div class="step"><span class="n">Rate</span><div>Pool kiểm lỗi $200,000 ÷ tổng 1,000 lỗi; pool giao trễ $50,000 ÷ tổng 50 lần:
+          <span class="ktx ktx-block">\text{Defect check}=\dfrac{200{,}000}{1{,}000}=200\qquad\text{Late delivery}=\dfrac{50{,}000}{50}=1{,}000</span>
+        </div></div>
+        <table>
+          <tr><th>Linh kiện Z1</th><th class="num">NCC1</th><th class="num">NCC2</th></tr>
+          <tr><td>Giá mua (× số lượng)</td><td class="num">400,000</td><td class="num">60,000</td></tr>
+          <tr><td>+ CP lỗi (× 200)</td><td class="num">160,000</td><td class="num">1,000</td></tr>
+          <tr><td>+ CP giao trễ (× 1,000)</td><td class="num">30,000</td><td class="num">0</td></tr>
+          <tr><td>Tổng chi phí</td><td class="num">590,000</td><td class="num">61,000</td></tr>
+          <tr><td>÷ số lượng</td><td class="num">40,000</td><td class="num">5,000</td></tr>
+          <tr class="total"><td>Giá thực / linh kiện</td><td class="num">14.75</td><td class="num res">12.20</td></tr>
+        </table>
+        <p class="wnote">Z1: NCC1 <b>14.75</b> vs NCC2 <b>12.20</b> → dù giá mua NCC2 cao hơn ($12 vs $10) vẫn <b>chọn NCC2</b>. (Tương tự Z2: NCC1 28.90 vs NCC2 28.20 → cũng chọn NCC2.)</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·7</span> Phân tích hoạt động tạo giá trị (VA / NVA)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — VA / NVA</span>
+        <p><b>Value-added (VA):</b> làm tăng giá trị cho khách hàng, hoặc cần thiết để tăng năng lực hoạt động. <b>Non-value-added (NVA):</b> không tăng giá trị dưới góc nhìn khách hàng — bỏ đi không ảnh hưởng SP/hoạt động. NVA điển hình: <b>lập lịch, di chuyển, chờ đợi, kiểm tra, làm lại, lưu kho</b>.</p>
+        <p><b>Công thức:</b> <span class="ktx">\text{VA}=SQ\times SP</span> · <span class="ktx">\text{NVA}=(AQ-SQ)\times SP</span> (SQ = lượng chuẩn tạo giá trị, AQ = lượng thực tế, SP = đơn giá chuẩn). 4 giải pháp NVA: <b>loại bỏ · giảm · lựa chọn · chia sẻ</b>.</p>
+      </div>
+      <div class="worked">
+        <span class="wlabel">Ví dụ đầy đủ</span>
+        <div class="wtitle">Công ty sản xuất khuôn (4 hoạt động)</div>
+        <table>
+          <tr><th>Hoạt động</th><th class="num">SQ</th><th class="num">AQ</th><th class="num">SP</th><th class="num">VA</th><th class="num">NVA</th></tr>
+          <tr><td>Mua NVL (giờ)</td><td class="num">20,000</td><td class="num">24,000</td><td class="num">20</td><td class="num res">400,000</td><td class="num">80,000</td></tr>
+          <tr><td>Đúc khuôn (giờ)</td><td class="num">30,000</td><td class="num">34,000</td><td class="num">12</td><td class="num res">360,000</td><td class="num">48,000</td></tr>
+          <tr><td>Kiểm tra (giờ)</td><td class="num">0</td><td class="num">6,000</td><td class="num">15</td><td class="num res">0</td><td class="num">90,000</td></tr>
+          <tr><td>Xử lý khuôn hỏng (SP)</td><td class="num">0</td><td class="num">5,000</td><td class="num">6</td><td class="num res">0</td><td class="num">30,000</td></tr>
+          <tr class="total"><td>Tổng</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num res">760,000</td><td class="num res">248,000</td></tr>
+        </table>
+        <p class="wnote">Hoạt động có <b>SQ = 0</b> (kiểm tra, xử lý hỏng) là <b>100% NVA</b> — nhắm cắt giảm trước.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·8</span> Báo cáo phân tích hoạt động (xanh · vàng · đỏ)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — vùng xanh / vàng / đỏ</span>
+        <p>Phân loại chi phí theo <b>khả năng điều chỉnh</b> khi mức hoạt động thay đổi: <b>🟢 Xanh</b> — tự điều chỉnh (NVL, bao bì). <b>🟡 Vàng</b> — điều chỉnh được nhưng cần can thiệp quản lý (DL, lao động gián tiếp, tiện ích). <b>🔴 Đỏ</b> — chỉ đổi khi can thiệp mạnh (khấu hao máy, tiền thuê).</p>
+      </div>
+      <div class="worked">
+        <span class="wlabel">Ví dụ đầy đủ</span>
+        <div class="wtitle">Báo cáo hoạt động — Product B (Công ty MA)</div>
+        <table>
+          <tr><th>Khoản mục</th><th class="num">$</th><th class="num">Lũy kế</th></tr>
+          <tr><td>Doanh thu</td><td class="num"></td><td class="num">18,700,000</td></tr>
+          <tr><td>🟢 Xanh: DM 6,000,000 + Packaging 1,000,000</td><td class="num">7,000,000</td><td class="num res">11,700,000</td></tr>
+          <tr><td>🟡 Vàng: DL 5,000,000 + Ind labor 3,360,000 + Utilities 850,000 + Mgmt 1,280,000 + Office dep 252,000 + Sales 420,000 + Sales support 60,000</td><td class="num">11,222,000</td><td class="num res">478,000</td></tr>
+          <tr><td>🔴 Đỏ: Machinery deprec 1,610,000 (rent 0)</td><td class="num">1,610,000</td><td class="num res">(1,132,000)</td></tr>
+        </table>
+        <p class="wnote">Product B cuối cùng <b>lỗ 1,132,000</b> — khớp phân tích lợi nhuận ABC ở C3·3. Báo cáo cho quản lý thấy <b>cắt vùng nào dễ, vùng nào khó</b>.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·9</span> Ưu điểm, hạn chế, ABC-CVP &amp; báo cáo bên ngoài</summary>
+    <div class="body">
+      <h3>Ưu điểm (5)</h3>
       <ul>
-        <li><b>Advantages:</b> more accurate product costs · more accurate CVP analysis · supports value creation · supports strategic decisions · supports continuous improvement.</li>
-        <li><b>Limitations:</b> hard to build drivers for enterprise-level costs · enormous design/implementation/maintenance cost · depends heavily on processes · may change the organizational structure · still ignores unused-capacity cost in theory · <b>inconsistent with GAAP</b> → firms need 2 costing systems.</li>
-        <li><b>Why not used for external reporting:</b> external reports need less detail; changing the accounting system is hard; GAAP inconsistency; auditors are skeptical of driver "subjectivity". <b>Service sector:</b> hard to apply (high enterprise-level costs; non-repetitive activities → hard to pool costs and identify outputs).</li>
+        <li>Giá thành SP <b>chính xác hơn</b> truyền thống.</li>
+        <li>Hỗ trợ <b>tạo giá trị</b>.</li>
+        <li>Phân tích <b>CVP</b> chính xác hơn.</li>
+        <li>Hỗ trợ <b>quyết định chiến lược</b>.</li>
+        <li>Hỗ trợ <b>cải tiến liên tục</b>.</li>
       </ul>
-      <h3>Value-added activity analysis</h3>
+      <h3>Hạn chế (6)</h3>
       <ul>
-        <li><b>Value-added (VA):</b> increases value for customers or is necessary to increase operating capacity.</li>
-        <li><b>Non-value-added (NVA):</b> adds no value from the customer's view — eliminating it doesn't hurt the product or operations. Classic NVA: <b>scheduling, moving, waiting, checking/inspection, redoing, storage</b>.</li>
-        <li><b>Formulas</b> — where SQ = standard (value-adding) quantity, AQ = actual quantity, SP = standard price:
-          <span class="ktx ktx-block">\text{VA cost}=SQ\times SP\qquad\text{NVA cost}=(AQ-SQ)\times SP</span>
-          Anchor: buying materials SQ 20,000h, AQ 24,000h, SP 20:
-          <span class="ktx ktx-block">\text{VA}=20{,}000\times20=400{,}000\qquad\text{NVA}=(24{,}000-20{,}000)\times20=80{,}000</span>
-          Activities with SQ = 0 (quality checks, handling broken molds) are <b>100% NVA</b>.</li>
-        <li><b>4 solutions for NVA:</b> elimination · reduction · selection · sharing.</li>
+        <li>Khó xây <b>cost driver</b> cho chi phí cấp tổ chức.</li>
+        <li>Chi phí thiết kế / triển khai / duy trì <b>rất lớn</b>.</li>
+        <li>Phụ thuộc nặng vào <b>quy trình sản xuất-kinh doanh</b>.</li>
+        <li>Có thể làm <b>thay đổi cơ cấu tổ chức</b>.</li>
+        <li>Lý thuyết vẫn <b>bỏ qua chi phí công suất nhàn rỗi</b>.</li>
+        <li><b>Không nhất quán GAAP</b> → cần 2 hệ thống chi phí.</li>
       </ul>
-      <h3>Green / Yellow / Red zone report</h3>
+      <h3>ABC &amp; báo cáo bên ngoài / ngành dịch vụ</h3>
       <ul>
-        <li><b>Green:</b> costs adjust <b>automatically</b> with activity level (DM, packaging).</li>
-        <li><b>Yellow:</b> can vary with activity but need <b>some management intervention</b> (DL, indirect labor, utilities).</li>
-        <li><b>Red:</b> can change only with <b>a lot of intervention</b> (machinery depreciation, rent).</li>
+        <li><b>Ít DN dùng ABC cho báo cáo bên ngoài:</b> báo cáo ngoài cần ít chi tiết; khó đổi hệ thống kế toán; không hợp GAAP; kiểm toán nghi ngờ tính "chủ quan" của driver (dựa phỏng vấn nhân viên).</li>
+        <li><b>Ngành dịch vụ khó áp dụng:</b> chi phí cấp tổ chức cao; hoạt động không lặp lại → khó gom pool &amp; khó xác định "sản phẩm đầu ra".</li>
       </ul>
+      <h3>Phân tích CVP theo ABC</h3>
+      <span class="ktx ktx-block">\text{Profit}=\text{Revenue}-\text{unit-level}-\text{batch-level}-\text{product-sustaining}-\text{organization-sustaining}</span>
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Điểm hòa vốn theo ABC</span>
+        <table>
+          <tr><th>Hoạt động</th><th>Cấp</th><th class="num">Chi phí</th></tr>
+          <tr><td>Assemble</td><td>đơn vị</td><td class="num">11 / SP</td></tr>
+          <tr><td>Check</td><td>đơn vị</td><td class="num">1 / SP</td></tr>
+          <tr><td>Pack</td><td>đơn vị</td><td class="num">4 / SP</td></tr>
+          <tr><td>Move to assembly</td><td>lô 60 SP</td><td class="num">140 / lô</td></tr>
+          <tr><td>Machine set up</td><td>lô 60 SP</td><td class="num">240 / lô</td></tr>
+          <tr><td>Design</td><td>product-sustaining</td><td class="num">30,000</td></tr>
+          <tr><td>General management</td><td>org-sustaining</td><td class="num">228,800</td></tr>
+        </table>
+        <p>DM 20/SP; DL 14/SP; giá bán 75/SP.</p>
+        <div class="step"><span class="n">CM</span><div>Biến phí/SP (unit-level) = 20+14+11+1+4 = 50; chi phí lô/SP = 380 ÷ 60 = 6.33:
+          <span class="ktx ktx-block">\text{Contribution/unit}=75-50-6.33=18.67</span>
+        </div></div>
+        <div class="step"><span class="n">BE</span><div>Định phí = Design 30,000 + General mgmt 228,800 = 258,800:
+          <span class="ktx ktx-block">\text{Breakeven}=\dfrac{258{,}800}{18.67}\approx13{,}864\ \text{units}</span>
+        </div></div>
+        <p class="wnote">Lưu ý: chi phí <b>lô</b> quy về mỗi SP (÷ 60 SP/lô); chỉ product-sustaining &amp; org-sustaining là định phí thật.</p>
+      </div>
     </div>
   </details>
 

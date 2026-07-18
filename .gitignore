@@ -9,6 +9,9 @@ node_modules/
 # Vercel
 .vercel
 
+# Source slides / course material (copyright — keep out of public repo)
+KNOWLEDGE/
+
 # OS / editor
 .DS_Store
 Thumbs.db
