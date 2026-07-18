@@ -1,0 +1,12 @@
+{
+  "name": "mba-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website ôn tập các môn học chương trình Thạc sĩ MBA (UEH 2026–2028)",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "license": "MIT"
+}

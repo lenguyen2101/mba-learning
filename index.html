@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ledger Game — Strategic Management Accounting (Ch.1–3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8EF;
+  --paper-deep:#F3EEDF;
+  --ink:#22304A;
+  --ink-soft:#3E4E6B;
+  --rule:#C6D8E2;
+  --margin-red:#C25B4E;
+  --credit:#1F6F50;
+  --credit-soft:#E4F0E9;
+  --debit:#B03A2E;
+  --debit-soft:#F6E4E1;
+  --gold:#B8860B;
+  --gold-soft:#F5ECD4;
+  --card:#FFFFFF;
+  --shadow:0 2px 10px rgba(34,48,74,.10);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:"IBM Plex Mono","Courier New",ui-monospace,Menlo,monospace;
+  --sans:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  min-height:100vh;
+}
+.layout{display:flex;align-items:stretch;min-height:100vh}
+.content{
+  flex:1;min-width:0;
+  background:
+    linear-gradient(to right, transparent 0, transparent 44px, var(--margin-red) 44px, var(--margin-red) 46px, transparent 46px),
+    repeating-linear-gradient(to bottom, var(--paper) 0, var(--paper) 27px, var(--rule) 27px, var(--rule) 28px);
+}
+.wrap{max-width:940px;margin:0 auto;padding:28px 20px 90px 60px}
+
+/* ===== Side menu ===== */
+#sideMenu{
+  width:264px;flex-shrink:0;background:var(--paper-deep);
+  border-right:1.5px solid var(--ink);
+  padding:22px 14px 30px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.menu-eyebrow{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 8px 10px}
+.subject-name{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.35;
+  background:var(--card);border:1.5px solid var(--ink);box-shadow:var(--shadow);
+  color:var(--ink);padding:12px 14px;margin-bottom:10px;
+}
+.subject-name .chev{float:right;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.ch-list{padding:0 2px}
+.ch-item{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  font-family:var(--mono);font-size:13px;line-height:1.45;
+  padding:10px 12px;margin-bottom:5px;color:var(--ink);
+  background:transparent;border:1.5px solid transparent;
+}
+.ch-item:hover{border-color:var(--ink-soft)}
+.ch-item.active{background:var(--card);border-color:var(--ink);font-weight:700;box-shadow:var(--shadow);border-left:5px solid var(--credit)}
+.ch-item:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ===== Top bar (fixed tabs + profile) ===== */
+#topbar{
+  position:sticky;top:0;z-index:45;
+  display:flex;align-items:center;gap:12px;
+  background:var(--paper);border-bottom:1.5px solid var(--ink);
+  padding:10px 18px;
+}
+.brand{font-family:var(--serif);font-size:19px;font-weight:700;white-space:nowrap}
+.brand em{font-style:italic;color:var(--credit)}
+#topbar nav{display:flex;gap:6px;margin:0;flex:1;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+#topbar nav::-webkit-scrollbar{display:none}
+#topbar nav button{padding:8px 13px;font-size:13px;white-space:nowrap}
+#profileWrap{position:relative;margin-left:auto;flex-shrink:0}
+#profileBtn{
+  font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  padding:8px 13px;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);
+}
+#profileBtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#profileDrop{
+  position:absolute;right:0;top:calc(100% + 10px);width:320px;max-width:88vw;
+  background:var(--card);border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(34,48,74,.22);
+  display:none;z-index:46;padding:14px;
+}
+#profileDrop.open{display:block}
+#profileDrop .ledger{grid-template-columns:1fr 1fr 1fr;border:none;box-shadow:none;margin:0}
+#profileDrop .ledger .cell{border-bottom:none;padding:8px 10px}
+#profileDrop .ledger .cell:last-child{grid-column:1/-1;border-top:1px solid var(--rule);border-right:none}
+#menuToggle{
+  display:none;cursor:pointer;flex-shrink:0;
+  font-family:var(--mono);font-size:15px;font-weight:700;padding:7px 11px;
+  background:var(--ink);color:var(--paper);border:1.5px solid var(--gold);
+}
+#menuBackdrop{display:none}
+@media(max-width:900px){
+  #sideMenu{position:fixed;left:0;top:0;z-index:70;transform:translateX(-106%);transition:transform .25s ease;box-shadow:6px 0 22px rgba(34,48,74,.28)}
+  #sideMenu.open{transform:none}
+  #menuToggle{display:inline-block}
+  #menuBackdrop.show{display:block;position:fixed;inset:0;background:rgba(34,48,74,.38);z-index:65}
+  .brand{display:none}
+}
+@media(max-width:640px){
+  .content{background:repeating-linear-gradient(to bottom, var(--paper) 0, var(--paper) 27px, var(--rule) 27px, var(--rule) 28px)}
+  .wrap{padding-left:16px}
+}
+
+/* ===== Header / Ledger strip ===== */
+header{margin-bottom:14px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--serif);font-size:clamp(26px,4.5vw,38px);line-height:1.1;margin:4px 0 2px}
+h1 em{font-style:italic;color:var(--credit)}
+.sub{color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin-top:2px}
+
+.ledger{
+  margin-top:18px;background:var(--card);border:1.5px solid var(--ink);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;font-family:var(--mono);
+}
+.ledger .cell{padding:12px 16px;border-right:1px solid var(--rule)}
+.ledger .cell:last-child{border-right:none}
+.ledger .lab{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ledger .val{font-size:20px;font-weight:700}
+#creditVal{color:var(--credit)} #debitVal{color:var(--debit)}
+#balanceVal{color:var(--ink)}
+.rank-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#rankName{font-family:var(--serif);font-style:italic;font-size:16px}
+.xpbar{height:6px;background:var(--paper-deep);border:1px solid var(--rule);margin-top:5px}
+.xpbar>div{height:100%;background:var(--gold);width:0%;transition:width .4s}
+#streakChip{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--gold);color:var(--gold);border-radius:999px}
+@media(max-width:640px){.ledger{grid-template-columns:1fr 1fr}.ledger .cell:nth-child(2){border-right:none}.ledger .cell{border-bottom:1px solid var(--rule)}}
+
+/* ===== Tabs ===== */
+nav{display:flex;gap:8px;margin:22px 0 26px;flex-wrap:wrap}
+nav button{
+  font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.05em;cursor:pointer;
+  padding:11px 18px;background:var(--card);border:1.5px solid var(--ink);color:var(--ink);
+}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ===== Panels & cards ===== */
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.active{animation:none}.flashcard-inner{transition:none!important}}
+
+.card{background:var(--card);border:1.5px solid var(--ink);box-shadow:var(--shadow);padding:26px 28px;margin-bottom:18px}
+.card h2{font-family:var(--serif);font-size:24px;margin-bottom:10px}
+.card h3{font-family:var(--serif);font-size:19px;margin:22px 0 10px}
+.card h3:first-child{margin-top:0}
+.card p,.card li{font-size:16px;line-height:1.75;color:var(--ink)}
+.card p{margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card ul{padding-left:22px;margin:8px 0}
+.card li{margin-bottom:10px}
+.card li:last-child{margin-bottom:0}
+.card li ul{margin-top:8px}
+.muted{color:var(--ink-soft);font-size:14.5px}
+.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;padding:2px 8px;border:1px solid var(--ink-soft);color:var(--ink-soft);margin-right:6px;letter-spacing:.06em}
+
+/* Learn accordion */
+details{border:1.5px solid var(--ink);background:var(--card);margin-bottom:14px;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:18px 22px;font-family:var(--serif);font-size:19px;display:flex;align-items:center;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .obj{font-family:var(--mono);font-size:12px;background:var(--ink);color:var(--paper);padding:4px 10px;letter-spacing:.08em;flex-shrink:0}
+details[open] summary{border-bottom:1px solid var(--rule);background:var(--paper-deep)}
+.listen-btn{
+  margin-left:auto;flex-shrink:0;font-family:var(--mono);font-size:12.5px;font-weight:600;
+  cursor:pointer;padding:6px 12px;background:var(--card);border:1.5px solid var(--credit);
+  color:var(--credit);border-radius:999px;letter-spacing:.04em
+}
+.listen-btn.playing{background:var(--credit);color:var(--paper)}
+.listen-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.reading-now{background:var(--gold-soft);outline:2px solid var(--gold);outline-offset:2px}
+.audiobar{
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);
+  border:1.5px solid var(--ink);box-shadow:var(--shadow);padding:12px 16px;margin-bottom:14px;
+  font-family:var(--mono);font-size:13px;font-weight:600
+}
+.audiobar select{font-family:var(--mono);font-size:13px;padding:6px 8px;border:1.5px solid var(--ink-soft);background:var(--card);color:var(--ink);max-width:260px}
+.audiobar input[type=range]{accent-color:var(--credit)}
+.audiobar label{display:flex;gap:8px;align-items:center}
+/* Translate-on-select */
+#transBtn{
+  position:absolute;z-index:60;display:none;font-family:var(--mono);font-size:12.5px;font-weight:600;
+  padding:6px 12px;background:var(--ink);color:var(--paper);border:1.5px solid var(--gold);
+  border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(34,48,74,.25)
+}
+#transPop{
+  position:absolute;z-index:60;display:none;max-width:360px;background:var(--card);
+  border:1.5px solid var(--ink);border-left:5px solid var(--credit);box-shadow:0 6px 18px rgba(34,48,74,.22);
+  padding:12px 15px;font-size:14.5px;line-height:1.6
+}
+#transPop .src{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+#transPop .vi{color:var(--ink)}
+#transPop .closex{position:absolute;top:6px;right:9px;cursor:pointer;font-family:var(--mono);font-weight:700;color:var(--ink-soft);background:none;border:none;font-size:14px}
+#transPop.loading .vi{color:var(--ink-soft);font-style:italic}
+details .body{padding:22px 26px}
+details .body p,details .body li{font-size:16px;line-height:1.75}
+details .body ul{padding-left:22px;margin:8px 0}
+details .body li{margin-bottom:10px}
+details .body li ul{margin-top:8px}
+details .body h3{font-family:var(--serif);font-size:19px;margin:24px 0 10px}
+details .body h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--rule);padding:11px 14px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:var(--paper-deep);font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+td:first-child{font-weight:600;width:26%}
+
+/* Buttons */
+.btn{
+  font-family:var(--mono);font-size:14px;font-weight:600;cursor:pointer;padding:10px 18px;
+  background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);
+}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.credit{background:var(--credit);border-color:var(--credit)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Quiz */
+.round-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.round-card{background:var(--card);border:1.5px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px;cursor:pointer;text-align:left}
+.round-card:hover{background:var(--paper-deep)}
+.round-card h3{font-family:var(--serif);font-size:18px;margin:8px 0 8px}
+.round-card .best{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.qmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:12px}
+.qtext{font-family:var(--serif);font-size:21px;line-height:1.5;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{
+  text-align:left;padding:14px 18px;background:var(--card);border:1.5px solid var(--ink-soft);
+  cursor:pointer;font-size:16px;line-height:1.55;color:var(--ink);font-family:var(--sans)
+}
+.opt:hover:not(:disabled){border-color:var(--ink);background:var(--paper-deep)}
+.opt.correct{background:var(--credit-soft);border-color:var(--credit);color:var(--credit);font-weight:600}
+.opt.wrong{background:var(--debit-soft);border-color:var(--debit);color:var(--debit)}
+.opt:disabled{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-left:4px solid var(--gold);background:var(--gold-soft);font-size:15px;line-height:1.7;display:none}
+.posting{font-family:var(--mono);font-size:13.5px;font-weight:600;margin-top:10px;display:none}
+.posting.credit{color:var(--credit)} .posting.debit{color:var(--debit)}
+.progressdots{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border:1px solid var(--ink-soft);background:var(--card)}
+.dot.done-ok{background:var(--credit);border-color:var(--credit)}
+.dot.done-bad{background:var(--debit);border-color:var(--debit)}
+.dot.now{border:2px solid var(--gold)}
+
+/* Flashcards */
+.flashwrap{perspective:1200px;max-width:620px;margin:0 auto}
+.flashcard{width:100%;height:340px;cursor:pointer;background:transparent;border:none;padding:0}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;background:var(--card);
+  border:1.5px solid var(--ink);box-shadow:var(--shadow);padding:30px 34px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px
+}
+.face.front{font-family:var(--serif);font-size:23px;line-height:1.45}
+.face.back{transform:rotateY(180deg);font-size:16px;line-height:1.65}
+.face .hint{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.1em;text-transform:uppercase}
+.flashnav{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.flashcount{font-family:var(--mono);font-size:13px;text-align:center;margin-top:10px;color:var(--ink-soft)}
+
+/* Rapid sort */
+.bigtimer{font-family:var(--mono);font-size:34px;font-weight:700;text-align:center}
+.statement{font-family:var(--serif);font-size:23px;text-align:center;min-height:110px;display:flex;align-items:center;justify-content:center;padding:14px;line-height:1.5}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:0 auto}
+.sortbtns .btn{font-size:16px;padding:16px}
+.flashfeed{text-align:center;font-family:var(--mono);font-size:14px;min-height:22px;margin-top:8px}
+
+/* Achievements */
+.achv{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.badge{
+  font-family:var(--mono);font-size:12.5px;font-weight:600;padding:6px 12px;border:1.5px dashed var(--ink-soft);
+  color:var(--ink-soft);border-radius:999px
+}
+.badge.on{border-style:solid;border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+
+/* Result banner */
+.result{padding:20px;text-align:center}
+.result .grade{font-family:var(--serif);font-size:46px;font-style:italic}
+.result .grade.pass{color:var(--credit)} .result .grade.fail{color:var(--debit)}
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:13px;
+  padding:10px 18px;border:1.5px solid var(--gold);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="menuBackdrop"></div>
+<div class="layout">
+
+<aside id="sideMenu" aria-label="Course menu">
+  <div class="menu-eyebrow">📚 Môn học · Subjects</div>
+  <button class="subject-name" id="subjToggle" aria-expanded="true">Strategic Management Accounting <span class="chev">▾</span></button>
+  <div class="ch-list" id="chList"></div>
+</aside>
+
+<main class="content">
+
+<div id="topbar">
+  <button id="menuToggle" aria-label="Open course menu">☰</button>
+  <span class="brand">The <em>Ledger</em> Game</span>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-tab="learn">📖 Learn</button>
+    <button role="tab" aria-selected="false" data-tab="flash">🃏 Flashcards</button>
+    <button role="tab" aria-selected="false" data-tab="quiz">✏️ Quiz Rounds</button>
+    <button role="tab" aria-selected="false" data-tab="sort">⚡ Rapid Sort</button>
+    <button role="tab" aria-selected="false" data-tab="boss">👔 Boss Exam</button>
+  </nav>
+  <div id="profileWrap">
+    <button id="profileBtn" aria-expanded="false" aria-controls="profileDrop">👤 Intern · 0 XP</button>
+    <div id="profileDrop" role="dialog" aria-label="Your ledger">
+      <div class="ledger" aria-label="Your score ledger">
+        <div class="cell"><div class="lab">Credits</div><div class="val" id="creditVal">0</div></div>
+        <div class="cell"><div class="lab">Debits</div><div class="val" id="debitVal">0</div></div>
+        <div class="cell"><div class="lab">Balance (XP)</div><div class="val" id="balanceVal">0</div></div>
+        <div class="cell">
+          <div class="rank-line"><span class="lab">Rank</span><span id="rankName">Intern</span><span id="streakChip">🔥 0 streak</span></div>
+          <div class="xpbar"><div id="xpFill"></div></div>
+          <div class="lab" id="nextRank" style="margin-top:3px">100 XP to Junior Accountant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ================= LEARN ================= -->
+<section class="panel active" id="panel-learn">
+  <div class="audiobar" id="audioBar" style="display:none">
+    <span>🎧 AUDIO</span>
+    <label>Voice
+      <select id="voiceSel"></select>
+    </label>
+    <label>Speed
+      <input type="range" id="rateSel" min="0.7" max="1.2" step="0.05" value="0.95">
+      <span id="rateVal">0.95×</span>
+    </label>
+  </div>
+
+  <div class="ch-group" data-ch="ch1">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📘 Chapter 1 — Future Issues of Management Accounting</h3></div>
+
+  <details open>
+    <summary><span class="obj">C1·1</span> History of formation &amp; development of management accounting</summary>
+    <div class="body">
+      <ul>
+        <li><b>World:</b> MA formed and developed alongside the <b>management information needs</b> of enterprise administrators. As managers' roles grow, MA becomes more important. It supplements the accounting system for a fast-changing, globalized business environment.</li>
+        <li><b>Vietnam — Theory:</b> MA has been taught since the <b>early 1990s</b> at Ho Chi Minh City University of Economics.</li>
+        <li><b>Vietnam — Law:</b> The Accounting Law (<b>March 17, 2003</b>) defines MA as "the collection, processing, analysis and provision of economic and financial information according to management requirements and decisions" — specified by <b>Circular 53/2006/TT-BTC</b> (June 12, 2006).</li>
+        <li><b>Lesson learned:</b> In a market economy, enterprises <b>need</b> MA — but it must be designed to suit each enterprise's external environment, economic resources, organizational structure, strategies and value-creation processes.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C1·2</span> Views &amp; concepts about management accounting</summary>
+    <div class="body">
+      <h3>Manager's decision-making, planning &amp; control processes</h3>
+      <p><b>Planning:</b> ① Identify objectives → ② Search for alternative courses of action → ③ Select courses of action &amp; prepare budgets. <b>Then:</b> ④ Implement decisions (directing &amp; motivating). <b>Control:</b> ⑤ Compare actual vs planned outcomes → ⑥ Respond to divergences from plan.</p>
+      <h3>Key definitions (know at least two)</h3>
+      <ul>
+        <li><b>IFAC (1998):</b> a process of formatting, controlling, measuring, synthesizing, analyzing, presenting, explaining and communicating financial and non-financial information to managers for planning, evaluating, controlling and operating.</li>
+        <li><b>Atkinson–Kaplan et al. (2001):</b> continuous improvement of planning, design and measurement of financial &amp; non-financial information systems to guide management behavior toward strategy and goals.</li>
+        <li><b>Langfield-Smith et al.:</b> processes and techniques focusing on effective and efficient use of resources to support creating value for <b>customers and shareholders</b>.</li>
+      </ul>
+      <h3>Managerial vs Financial accounting — the classic exam table</h3>
+      <table>
+        <tr><th></th><th>Managerial Acc</th><th>Financial Acc</th></tr>
+        <tr><td>Users</td><td>Inside the org (planning, directing, motivating, controlling)</td><td>Outside the org</td></tr>
+        <tr><td>Time focus</td><td>Future decisions</td><td>Summaries of past activities</td></tr>
+        <tr><td>Measurement</td><td>Physical units, time units, currency</td><td>Currency only</td></tr>
+        <tr><td>Emphasis</td><td>Relevance &amp; flexibility; <b>timeliness</b></td><td>Objectivity &amp; verifiability; <b>precision</b></td></tr>
+        <tr><td>GAAP / standards</td><td>Need <b>not</b> follow</td><td><b>Must</b> follow</td></tr>
+        <tr><td>Scope</td><td>Segments (product, group, business area) + whole enterprise</td><td>Whole enterprise</td></tr>
+        <tr><td>Reports</td><td>Not mandatory, as needed</td><td>Mandatory, periodic</td></tr>
+      </table>
+      <h3>Content approaches · Methods · Usefulness</h3>
+      <ul>
+        <li>Three approaches to MA information content: by <b>scope of information</b> (management functions), <b>workflow-based</b>, and by <b>management results</b>.</li>
+        <li>Technical methods = tools from financial accounting (documents, accounts…) + models/tools for measurement, analysis, forecasting.</li>
+        <li>Useful information = <b>Relevant</b> (predictive + feedback value, timely) and <b>Reliable</b> (verifiable, faithful, neutral), plus comparability/consistency; constrained by <i>benefits &gt; cost</i> and materiality.</li>
+      </ul>
+      <h3>Organizational models</h3>
+      <ul>
+        <li><b>British style:</b> MA is part of <b>management</b> — goal: information for managers' decision-making.</li>
+        <li><b>Eastern European / Japanese style:</b> MA is an accounting department — internal accounting / <b>internal control</b>.</li>
+        <li><b>French vs American structure:</b> where the MA department sits under the board (French: within accounting under finance; American: financial acc dept and MA dept parallel under finance).</li>
+      </ul>
+      <h3>IMA Standards of Ethical Conduct — remember all four</h3>
+      <ul>
+        <li><b>Competence</b> — maintain professional knowledge/skills; follow laws &amp; standards; prepare complete, clear reports.</li>
+        <li><b>Confidentiality</b> — don't disclose or use confidential info unless authorized or legally obligated; monitor subordinates.</li>
+        <li><b>Integrity</b> — avoid conflicts of interest; refuse gifts/favors that could influence actions; don't discredit the profession.</li>
+        <li><b>Objectivity</b> — communicate information fairly; disclose all relevant information.</li>
+      </ul>
+      <p><b>Practicing:</b> in Vietnam, exams &amp; certificates are organized by the <b>State's</b> functional agency; in the USA, Canada, UK, Australia — by <b>professional associations</b>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C1·3</span> Business environment &amp; management accounting</summary>
+    <div class="body">
+      <h3>External environment</h3>
+      <ul>
+        <li><b>Macro:</b> PESTEL — Political, Economic, Social, Technological, Environmental, Legal.</li>
+        <li><b>Industry:</b> Porter's <b>Five Competitive Forces</b>:
+          <ul>
+            <li>① <b>Threat of new entrants</b> — barriers: initial capital, legal barriers, industry relationships, access to distribution, economies of scale, first-mover advantages.</li>
+            <li>② <b>Threat of substitutes</b> — price–performance of substitutes; customers' willingness to switch.</li>
+            <li>③ <b>Rivalry among existing competitors</b> — growth rate, concentration/balance, differentiation, economies of scale, <b>high fixed-to-variable cost ratio</b>, exit barriers, switching costs, excess capacity.</li>
+            <li>④ <b>Bargaining power of suppliers</b> — supplier concentration, scarce inputs, strong brands, differentiated inputs, low cost of switching suppliers.</li>
+            <li>⑤ <b>Bargaining power of buyers</b> — large volumes, many suppliers to choose from, customer concentration, low switching costs. Distinguish distributors/agents vs final consumers.</li>
+          </ul>
+        </li>
+      </ul>
+      <h3>Internal environment</h3>
+      <ul>
+        <li><b>Resources &amp; capabilities:</b> <i>Threshold resources/capabilities</i> = similar to competitors, easy to imitate, needed to stay in the game. <i>Distinctive resources / core capabilities</i> = different, hard to imitate → <b>competitive advantage</b>.</li>
+        <li><b>Business strategy:</b> long-term plan coordinating activities to reach goals (product, pricing, distribution, marketing, brand, alliances…).</li>
+        <li><b>Competitive advantage</b> comes from two origins — <b>lowest cost</b> and <b>differentiation</b> — combined with scope, forming <b>3 strategies</b>: cost leadership, product differentiation, and focus (low-cost focus or differentiation focus, serving a niche).</li>
+        <li><b>Value chain:</b> <i>Primary activities</i> — inbound logistics → operations → outbound → marketing &amp; sales → after-sale service. <i>Support activities</i> — procurement, technology development, HR management, firm infrastructure. Basis for strategic positioning and value creation.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C1·4</span> Impact of business-environment changes on MA</summary>
+    <div class="body">
+      <ul>
+        <li><b>Drivers of change:</b> globalization &amp; global competition · shorter product life cycles · advances in manufacturing technologies · IT influence · environmental &amp; sustainability issues · pressure for higher ethical standards · deregulation &amp; privatization · customer orientation · value creation, intellectual capital &amp; the knowledge economy.</li>
+        <li><b>New focus of MA:</b> ① satisfying customer needs &amp; new management methods, ② cost efficiency, ③ quality, ④ <b>time as a competitive weapon</b>, plus innovation &amp; continuous improvement.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C1·5</span> Future issues — Strategic Management Accounting (SMA)</summary>
+    <div class="body">
+      <ul>
+        <li>Over <b>100 years of history since 1825</b> show MA must keep developing in theory and practice.</li>
+        <li><b>12 popular SMA techniques:</b> SMA practice appraisal · attribute costing · brand valuation · competitor cost assessment · competitive position monitoring · competitor appraisal from published financial statements · life cycle costing · quality costing · strategic costing · strategic pricing · target costing · value chain costing.</li>
+        <li><b>Findings:</b> competitor accounting and strategic pricing are the <b>most popular</b> techniques; perception of SMA is higher than actual application; application is consistent across countries for similar firms; the term SMA is not widely used — <b>no clear definition</b>.</li>
+        <li><b>Paradox of SMA</b> (Seal, 2010): academic research on strategic management has grown fast, yet SMA "remains a collection of academic texts" with negligible impact on practice; case studies confirm low recognition of the term.</li>
+        <li><b>Proposed research:</b> connect SMA with strategic-management research; reciprocal link between research and practice; integrate with performance measurement, management control and knowledge management; move <b>toward an integrated framework</b> of four strands — SM research, practice, strategy-related research, and an integrated set of MA techniques (requires interdisciplinary research).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="obj" style="background:var(--gold)">NOTE</span> Class note — Cost behavior (Fixed · Variable · Mixed)</summary>
+    <div class="body">
+      <p class="muted" style="margin-bottom:12px">From your in-class notes — the classification logic that shows up in exercises.</p>
+      <ul>
+        <li><b>Fixed cost:</b> total stays <b>constant</b> regardless of activity volume (within the relevant range) — a flat line at level <i>a</i>. Note: fixed cost <b>per unit decreases</b> as volume rises.</li>
+        <li><b>Variable cost:</b> total changes <b>in proportion to activity</b> — a line rising from the origin. Variable cost <b>per unit stays constant</b>.</li>
+        <li><b>Mixed cost:</b> a <b>fixed component + a variable component</b> — starts at the fixed level <i>a</i> when activity is zero, then rises with volume.</li>
+      </ul>
+      <h3>Classification rules of thumb</h3>
+      <ul>
+        <li><b>Direct labor cost</b> — if the problem doesn't say anything else, assume it is a <b>Variable cost</b>.</li>
+        <li><b>Basic wage</b> (fixed salary) — <b>Fixed cost</b>.</li>
+        <li><b>"Pay first, use later"</b> (e.g. a prepaid deposit) — <b>Variable cost</b>: the deposit is still your <b>asset</b> until you use it; cost is only incurred as you consume, in proportion to usage.</li>
+        <li><b>"Use first, pay later"</b> (e.g. utilities with a base charge, billed after use) — <b>Mixed cost</b>: a fixed base + a usage-driven part.</li>
+      </ul>
+      <svg viewBox="0 0 560 320" role="img" aria-label="Cost behavior chart: fixed, variable and mixed cost lines" style="width:100%;max-width:560px;display:block;margin:16px auto 4px;background:#FDFCF8;border:1px solid var(--rule)">
+        <line x1="70" y1="20" x2="70" y2="270" stroke="#3E4E6B" stroke-width="1.5"/>
+        <line x1="70" y1="270" x2="470" y2="270" stroke="#3E4E6B" stroke-width="1.5"/>
+        <text x="20" y="18" font-size="13" fill="#3E4E6B" font-family="sans-serif">Total cost ($)</text>
+        <text x="330" y="298" font-size="13" fill="#3E4E6B" font-family="sans-serif">Activity (units / volume)</text>
+        <line x1="70" y1="180" x2="450" y2="180" stroke="#C9A227" stroke-width="3"/>
+        <text x="458" y="184" font-size="14" font-weight="700" fill="#B8860B" font-family="sans-serif">Fixed</text>
+        <text x="52" y="184" font-size="13" fill="#3E4E6B" font-family="sans-serif">a</text>
+        <line x1="70" y1="270" x2="450" y2="90" stroke="#1F6F50" stroke-width="3"/>
+        <text x="458" y="94" font-size="14" font-weight="700" fill="#1F6F50" font-family="sans-serif">Variable</text>
+        <line x1="70" y1="180" x2="450" y2="34" stroke="#C25B4E" stroke-width="3"/>
+        <text x="458" y="30" font-size="14" font-weight="700" fill="#C25B4E" font-family="sans-serif">Mixed</text>
+        <text x="458" y="46" font-size="11" fill="#3E4E6B" font-family="sans-serif">fixed + variable</text>
+      </svg>
+      <p class="muted" style="text-align:center">Mixed = the fixed line lifted by the variable slope — it never starts at zero.</p>
+    </div>
+  </details>
+
+  </div>
+
+  <div class="ch-group" data-ch="ch2">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📗 Chapter 2 — Pricing Decisions &amp; Profitability Analysis</h3></div>
+
+  <details open>
+    <summary><span class="obj">C2·1-2</span> Role of cost in pricing &amp; the two pricing techniques</summary>
+    <div class="body">
+      <ul>
+        <li><b>Factors affecting pricing:</b> the market (supply–demand), competition, product category, business objectives, and <b>cost</b>. The enterprise may be a <b>price setter</b> (imposes prices) or a <b>price taker</b> (accepts the market price).</li>
+        <li><b>Role of cost:</b> cost identifies the resources tied to production and business, and is the <b>foundation for the profit, potential, and economic limits</b> of the selling price.</li>
+        <li><b>Two pricing techniques</b> — match them to the firm's position:
+          <ul>
+            <li><b>Cost-plus pricing methods</b> → suits a <b>price setter</b>: start from cost, add markup, push the price to the market.</li>
+            <li><b>Target costing method</b> → suits a <b>price taker</b>: start from the <b>market price</b>, work backwards to the cost the firm is allowed to have.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C2·3</span> Cost-plus pricing — Absorption vs Variable costing approach</summary>
+    <div class="body">
+      <h3>The one mental model to rule them all</h3>
+      <p><b>Whatever cost is EXCLUDED from the base must be covered by the markup.</b> Always: <i>Markup % = (uncovered costs + desired profit) ÷ total cost base</i>. Then <i>Selling price/unit = Cost base/unit + Cost base/unit × Markup %</i>.</p>
+      <table>
+        <tr><th></th><th>Absorption approach</th><th>Variable approach</th></tr>
+        <tr><td>Cost classification</td><td>By <b>function</b></td><td>By <b>behavior</b></td></tr>
+        <tr><td>Cost base/unit</td><td><b>Production cost/unit</b> = DM + DL + MOH (variable <i>and</i> fixed)</td><td><b>All variable costs/unit</b> = var. DM + DL + var. MOH + <b>var. S&amp;A</b></td></tr>
+        <tr><td>Markup must cover</td><td><b>S&amp;A expenses + desired profit</b></td><td><b>Total FIXED costs + desired profit</b></td></tr>
+      </table>
+      <p><b>Desired profit</b> from ROI: <i>Desired profit = Desired ROI × Average investment</i>.</p>
+      <h3>Example 1 anchor (Company AZ — memorize the numbers)</h3>
+      <ul>
+        <li>Data: DM 1,000 · DL 700 · var. MOH 200 · var. S&amp;A 100 (per unit); Fixed MOH 600,000 · Fixed S&amp;A 400,000 per year; 1,000 units; investment $4,000,000; desired ROI 15% → desired profit = <b>600,000</b>.</li>
+        <li><b>Absorption:</b> base = 1,000 + 700 + 200 + 600,000/1,000 = <b>2,500</b>. Markup % = (S&amp;A 500,000 + 600,000) ÷ 2,500,000 = <b>44%</b>. Price = 2,500 + 1,100 = <b>3,600</b>.</li>
+        <li><b>Variable:</b> base = 1,000 + 700 + 200 + 100 = <b>2,000</b>. Markup % = (FC 1,000,000 + 600,000) ÷ 2,000,000 = <b>80%</b>. Price = 2,000 + 1,600 = <b>3,600</b>.</li>
+        <li><b>Lesson:</b> for a single product, both approaches give the <b>same selling price</b> with <b>different markup %</b>. With <b>many products</b>, unit prices may differ between approaches — only <b>total revenue</b> is equal.</li>
+      </ul>
+      <h3>Multi-product case (Example 3 pattern)</h3>
+      <ul>
+        <li><b>Absorption base</b> = variable <i>mfg</i> cost + segment fixed <i>mfg</i> cost → markup covers variable non-mfg + segment fixed non-mfg + common FC + target profit.</li>
+        <li><b>Variable base</b> = ALL variable costs → markup covers segment FC + common FC + target profit.</li>
+        <li>⚠️ <b>Exam trap:</b> the revenue row in the data table is a <b>distractor</b> — revenue never enters the cost base.</li>
+      </ul>
+      <h3>Comments (advantages / disadvantages)</h3>
+      <ul>
+        <li><b>Absorption — advantages:</b> information easily obtained from financial statements; all costs and profit are measured from the firm's view and fully recorded in the price. <b>Disadvantages:</b> complicated per-product recording; subjective info → hidden pricing risks; <b>can't show</b> the cost–price relationship, economic potential, supply–demand link, or the <b>flexible range</b> of the price.</li>
+        <li><b>Variable — advantages:</b> shows the cost–price relationship and economic potential; shows the price–supply–demand relationship; <b>indicates the flexible range of the selling price</b>. <b>Disadvantages:</b> VC/FC split is relative and hard to collect; determining VC &amp; FC per product is difficult and inaccurate; still subjective.</li>
+        <li><b>General issue:</b> cost-plus is subjective ("the firm decides, then pushes to market") — suitable only for imposing prices; real price-deciders are very rare.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C2·4</span> Pricing using target costing (+ life cycle &amp; kaizen)</summary>
+    <div class="body">
+      <h3>The chain &amp; the flowchart</h3>
+      <p><b>Product specification → Target price → Target profit → Target cost</b>. So: <i>Target cost = Target price − Target profit</i>. If the design doesn't meet target cost → major product/process design changes; then estimate <b>life cycle cost</b>; if acceptable → put into production.</p>
+      <ul>
+        <li><b>Product planning phase → Target costing.</b></li>
+        <li><b>Manufacturing phase → Kaizen costing</b> (continuous small improvements).</li>
+        <li><b>Abandonment phase</b> ends the cycle; the whole span is covered by <b>life cycle costing</b>.</li>
+      </ul>
+      <h3>Why target costing? (2 reasons)</h3>
+      <ul>
+        <li>Few companies have full authority over prices → cost-based subjective pricing is risky → target costing is <b>market-oriented</b>, reduces pricing risk, increases opportunities.</li>
+        <li>The firm recognizes <b>market-imposed cost constraints from the very beginning</b> → searches for cost savings in design, technology &amp; management; identifies the right time to improve or discontinue activities.</li>
+      </ul>
+      <h3>Example 4 anchor (Company P — price taker, market price $80)</h3>
+      <ul>
+        <li>VC/unit = 20+17+5+8 = <b>50</b>; FC = 380,000; 20,000 units; investment 1,600,000; desired ROI 20% → desired profit = <b>320,000</b>.</li>
+        <li>1) Variable-approach target price: markup % = (380,000+320,000)/1,000,000 = <b>70%</b> → price = <b>85 &gt; 80</b> → cannot sell at target price.</li>
+        <li>2) Sell at market 80: markup = 30/unit → markup % = <b>60%</b>; profit = 600,000 − 380,000 = 220,000 → ROI = <b>13.75%</b> &lt; 20%.</li>
+        <li>3) Target cost/unit = 80 − 320,000/20,000 = <b>64</b>; current full cost = 50 + 19 = 69 → must <b>save 5/unit</b> (100,000 total).</li>
+        <li>4) Can't save VC → save <b>fixed costs 100,000</b>. 5) Can't save S&amp;A → target <b>production</b> cost = (1,280,000 − 260,000)/20,000 = <b>51/unit</b>.</li>
+      </ul>
+      <p class="muted">Example 5 pattern: target cost is allocated to product attributes by the <b>value structure %</b> (what customers pay for), then compared with the firm's <b>cost structure</b> to find what to save.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C2·5-6</span> Pricing strategies &amp; customer profitability</summary>
+    <div class="body">
+      <h3>Price-skimming strategy</h3>
+      <ul>
+        <li>Set <b>high initial prices</b>, gradually reduce when the market saturates to reach untapped segments.</li>
+        <li>Exploits segments <b>less sensitive to price</b>; protects against unexpected cost increases or demand declines after novelty wears off.</li>
+        <li>⚠️ Should <b>NOT</b> be applied when there are many <b>close substitutes</b>.</li>
+      </ul>
+      <h3>Penetration pricing strategy</h3>
+      <ul>
+        <li>Set a <b>low initial price</b> for quick acceptance, then gradually increase.</li>
+        <li>Suitable when there <b>are close substitutes</b> or the market is easy to enter; <b>prevents potential competitors</b> from entering and builds large market share.</li>
+        <li>Easier when the product is <b>new</b>, before shopping habits form.</li>
+      </ul>
+      <h3>Customer profitability analysis — objectives</h3>
+      <ul>
+        <li>Determine which customer groups <b>should / should not</b> be focused on.</li>
+        <li>Determine <b>customer service fees</b>.</li>
+      </ul>
+    </div>
+  </details>
+
+  </div>
+
+  <div class="ch-group" data-ch="ch3">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📙 Chapter 3 — Activity-Based Costing (ABC)</h3></div>
+
+  <details open>
+    <summary><span class="obj">C3·1</span> Why ABC exists &amp; how it differs from traditional costing</summary>
+    <div class="body">
+      <h3>5 reasons ABC formed</h3>
+      <ul>
+        <li>MOH proportion <b>rises</b> while direct labor proportion <b>falls</b> in total manufacturing cost.</li>
+        <li>MOH increasingly has <b>no proportional relationship</b> with activity volume.</li>
+        <li><b>Non-manufacturing</b> costs grow as a share of total costs.</li>
+        <li><b>Product diversity</b> creates cost compensation under traditional costing: <b>high-volume, simple</b> products get <b>OVER-allocated</b>; <b>low-volume, complex</b> products get <b>UNDER-allocated</b>.</li>
+        <li>Desire to <b>reduce</b> costs rather than merely control them.</li>
+      </ul>
+      <h3>3 differences vs traditional costing</h3>
+      <ul>
+        <li><b>① Costs included:</b> Traditional allocates <b>ALL manufacturing costs</b> (and only those) to products. ABC allocates costs on a <b>cause-and-effect</b> basis — it <b>may include non-manufacturing costs</b>, but <b>excludes unused-capacity and facility/organization-sustaining costs</b> (reported separately).</li>
+        <li><b>② Cost objects:</b> Traditional → workshops / production stages. ABC → <b>activities (activity cost pools)</b> — many more objects, more complexity.</li>
+        <li><b>③ Allocation bases:</b> Traditional → a <b>single volume base</b> (DL hours / machine hours). ABC → <b>multiple activity cost drivers</b>, including drivers not proportional to volume.</li>
+      </ul>
+      <h3>Basic concepts</h3>
+      <ul>
+        <li><b>Activity:</b> a task or group of related tasks that consumes organizational resources.</li>
+        <li><b>Activity cost pool:</b> a group of costs associated with a specific activity.</li>
+        <li><b>Activity cost driver (activity measure):</b> the base measuring units of activity performed for a cost object — used to allocate activity costs. Two forms: <b>transaction driver</b> (count occurrences) and <b>duration driver</b> (total time taken).</li>
+      </ul>
+      <h3>5 levels of activities (classify — favorite exam question)</h3>
+      <ul>
+        <li><b>Unit-level:</b> performed per unit; cost ∝ quantity (e.g. assembly, machining each unit).</li>
+        <li><b>Batch-level:</b> performed batch by batch regardless of units in the batch (e.g. machine setup, order processing).</li>
+        <li><b>Product-level:</b> design, promote, maintain a product line regardless of batches/volume.</li>
+        <li><b>Customer-level:</b> tied to a specific customer, not any product (e.g. sales visits).</li>
+        <li><b>Organization-sustaining:</b> maintain the enterprise's existence (e.g. plant security, general administration).</li>
+      </ul>
+      <h3>8 appropriate conditions for applying ABC</h3>
+      <p class="muted">Indirect costs are a large proportion · resources not proportional to volume · many products varying in complexity · highly competitive environment where cost is strategic · senior-management support · cost of the ABC model fits financial capacity · initial conditions (understanding, staff, info system) · ABC results included in employee-performance criteria.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·2-4</span> The 4-step ABC process &amp; allocation rates</summary>
+    <div class="body">
+      <h3>The 4 steps</h3>
+      <ul>
+        <li><b>Step 1 — Identify</b> activities, activity cost pools &amp; activity cost drivers.</li>
+        <li><b>Step 2 — Stage-one allocation:</b> allocate <b>resource costs → activity cost pools</b> (by usage rates, e.g. machinery depreciation 3,500,000 × 20% used by order processing = 700,000).</li>
+        <li><b>Step 3 — Calculate activity cost-driver rates:</b> <i>Rate = TOTAL pool cost ÷ TOTAL driver volume</i>.</li>
+        <li><b>Step 4 — Stage-two allocation:</b> allocate <b>activity costs → cost objects</b> (products, orders, customers): <i>Allocated cost = rate × the object's OWN driver usage</i>.</li>
+      </ul>
+      <p>🧠 Mnemonic: <b>"Tính rate bằng TỔNG, áp rate bằng RIÊNG"</b> — compute rates with totals, apply rates with each object's own figures. Direct materials, direct labor &amp; packaging are <b>traced directly</b>, never through pools.</p>
+      <h3>ABC for financial reporting — a DIFFERENT flavor (trap!)</h3>
+      <ul>
+        <li>Includes <b>ALL manufacturing costs</b> — even organization-level activity costs and unused-resource costs.</li>
+        <li><b>Excludes non-manufacturing costs.</b> (Opposite spirit of management-ABC on both counts!)</li>
+      </ul>
+      <h3>Product X / Y anchor (memorize the pattern)</h3>
+      <ul>
+        <li>Traditional: MOH rate = 1,800,000 ÷ 400,000 DLH = <b>$4.5/DLH</b> → X (2 DLH): 9.00 → cost 71.00 · Y (1 DLH): 4.50 → cost 44.50.</li>
+        <li>ABC rates: labor support 900,000/400,000 = 2.25/DLH · setups 600,000/500 = 1,200/setup · assembly mgmt 300,000/300 = 1,000/component → X: MOH 11.30 → cost <b>73.30</b> · Y: 3.35 → cost <b>43.35</b>.</li>
+        <li><b>Direction:</b> traditional <b>UNDER-costed X</b> (low-volume, many setups/components) and <b>OVER-costed Y</b> (high-volume, simple). ABC corrects this — ABC does <b>not</b> always give higher costs.</li>
+      </ul>
+      <h3>ABC-based CVP</h3>
+      <p>Profit = Revenue − unit-level − batch-level − product-sustaining − organization-sustaining activity costs. <b>Breakeven output = (batch + product-sustaining + organization-sustaining costs) ÷ (price − unit-level activity cost per unit)</b>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C3·5-8</span> Profitability analysis, suppliers, pros/cons &amp; value-added analysis</summary>
+    <div class="body">
+      <h3>Customer profitability analysis (CPA)</h3>
+      <ul>
+        <li><b>Curve:</b> 20% of customers generate <b>80% of profits</b>; of the remaining 80% of customers, ~30% add some profit while <b>~50% reduce total profit</b>.</li>
+        <li><b>Small-order customers</b> are usually unprofitable: high per-batch and order-processing costs.</li>
+        <li>Classify customer costs by level: unit · batch · customer · distribution-channel · organization-sustaining. CPA = customer revenue − cost to serve (order processing, dealer visits, normal/urgent delivery, storage awaiting delivery…).</li>
+      </ul>
+      <h3>ABC for supplier selection</h3>
+      <p>Don't judge by <b>purchase price</b> alone — add activity costs (quality failures, late deliveries) per part. Anchor: Supplier 1's Z1 looks cheaper ($10 vs $12) but after failure/late-delivery costs its total is <b>14.75 vs 12.20</b> → choose Supplier 2.</p>
+      <h3>Advantages (5) &amp; Limitations (6)</h3>
+      <ul>
+        <li><b>Advantages:</b> more accurate product costs · more accurate CVP analysis · supports value creation · supports strategic decisions · supports continuous improvement.</li>
+        <li><b>Limitations:</b> hard to build drivers for enterprise-level costs · enormous design/implementation/maintenance cost · depends heavily on processes · may change the organizational structure · still ignores unused-capacity cost in theory · <b>inconsistent with GAAP</b> → firms need 2 costing systems.</li>
+        <li><b>Why not used for external reporting:</b> external reports need less detail; changing the accounting system is hard; GAAP inconsistency; auditors are skeptical of driver "subjectivity". <b>Service sector:</b> hard to apply (high enterprise-level costs; non-repetitive activities → hard to pool costs and identify outputs).</li>
+      </ul>
+      <h3>Value-added activity analysis</h3>
+      <ul>
+        <li><b>Value-added (VA):</b> increases value for customers or is necessary to increase operating capacity.</li>
+        <li><b>Non-value-added (NVA):</b> adds no value from the customer's view — eliminating it doesn't hurt the product or operations. Classic NVA: <b>scheduling, moving, waiting, checking/inspection, redoing, storage</b>.</li>
+        <li><b>Formulas:</b> <i>VA cost = SQ × SP</i> · <i>NVA cost = (AQ − SQ) × SP</i>, where SQ = standard (value-adding) quantity, AQ = actual quantity, SP = standard price. Anchor: buying materials SQ 20,000h, AQ 24,000h, SP 20 → VA 400,000; NVA 80,000. Activities with SQ = 0 (quality checks, handling broken molds) are <b>100% NVA</b>.</li>
+        <li><b>4 solutions for NVA:</b> elimination · reduction · selection · sharing.</li>
+      </ul>
+      <h3>Green / Yellow / Red zone report</h3>
+      <ul>
+        <li><b>Green:</b> costs adjust <b>automatically</b> with activity level (DM, packaging).</li>
+        <li><b>Yellow:</b> can vary with activity but need <b>some management intervention</b> (DL, indirect labor, utilities).</li>
+        <li><b>Red:</b> can change only with <b>a lot of intervention</b> (machinery depreciation, rent).</li>
+      </ul>
+    </div>
+  </details>
+
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🏅 Achievements</h3>
+    <div class="achv" id="achvList"></div>
+    <div style="margin-top:16px"><button class="btn ghost" id="resetBtn" style="font-size:12.5px;padding:8px 14px">Reset progress</button></div>
+  </div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="panel" id="panel-flash">
+  <div class="card"><h2>Flashcards</h2><p class="muted">Tap the card to flip. Know it cold before the Boss Exam.</p></div>
+  <div class="flashwrap">
+    <button class="flashcard" id="flashcard" aria-label="Flashcard, press to flip">
+      <div class="flashcard-inner">
+        <div class="face front"><span class="hint">Question</span><span id="flashFront"></span><span class="hint">tap to flip</span></div>
+        <div class="face back"><span class="hint">Answer</span><span id="flashBack"></span></div>
+      </div>
+    </button>
+    <div class="flashnav">
+      <button class="btn ghost" id="flashPrev">← Prev</button>
+      <button class="btn ghost" id="flashShuffle">Shuffle</button>
+      <button class="btn" id="flashNext">Next →</button>
+    </div>
+    <div class="flashcount" id="flashCount"></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="panel" id="panel-quiz">
+  <div id="quizHome">
+    <div class="card"><h2>Quiz Rounds</h2><p class="muted">Rounds for the selected chapter. +10 XP per correct answer, streak bonus +2 × streak (max +10). Wrong answers post a 3 XP debit. Perfect rounds earn a badge.</p></div>
+    <div class="round-grid" id="roundGrid"></div>
+  </div>
+  <div id="quizPlay" style="display:none">
+    <div class="card">
+      <div class="qmeta"><span id="qRound"></span><span id="qNum"></span></div>
+      <div class="progressdots" id="qDots"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="posting" id="qPosting"></div>
+      <div class="explain" id="qExplain"></div>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn" id="qNext" style="display:none">Next question →</button>
+        <button class="btn ghost" id="qQuit">Quit round</button>
+      </div>
+    </div>
+  </div>
+  <div id="quizResult" style="display:none"></div>
+</section>
+
+<!-- ================= RAPID SORT ================= -->
+<section class="panel" id="panel-sort">
+  <div class="card">
+    <h2>Rapid Sort</h2>
+    <p class="muted">Pick a deck, then 60 seconds. A statement appears — post it to the right account. +5 XP per correct, −2 debit per miss. Sort 10+ correctly for a badge.</p>
+    <div style="margin-top:12px">
+      <label style="font-family:var(--mono);font-size:13px;font-weight:600">Deck&nbsp;
+        <select id="sortModeSel" style="font-family:var(--mono);font-size:13px;padding:6px 8px;border:1.5px solid var(--ink-soft);background:var(--card);color:var(--ink)"></select>
+      </label>
+    </div>
+  </div>
+  <div class="card" id="sortCard">
+    <div class="bigtimer" id="sortTimer">60</div>
+    <div class="statement" id="sortStatement">Press start when ready.</div>
+    <div class="sortbtns">
+      <button class="btn credit" id="sortMA" disabled>Managerial</button>
+      <button class="btn" id="sortFA" disabled style="background:var(--ink)">Financial</button>
+    </div>
+    <div class="flashfeed" id="sortFeed"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn ghost" id="sortStart">▶ Start 60s run</button></div>
+  </div>
+</section>
+
+<!-- ================= BOSS ================= -->
+<section class="panel" id="panel-boss">
+  <div id="bossHome">
+    <div class="card">
+      <h2>👔 Boss Exam — meet the CFO</h2>
+      <p>12 random questions drawn from the selected chapter. <b>No explanations until the end</b> — just like the real quiz. Score <b>80%+</b> to pass and earn the <i>Boss Slayer</i> badge, plus a 30 XP audit bonus.</p>
+      <p class="muted" style="margin-top:6px">Tip: finish all quiz rounds first.</p>
+      <div style="margin-top:12px"><button class="btn" id="bossStart">Enter the corner office →</button></div>
+    </div>
+  </div>
+  <div id="bossPlay" style="display:none">
+    <div class="card">
+      <div class="qmeta"><span>BOSS EXAM</span><span id="bNum"></span></div>
+      <div class="progressdots" id="bDots"></div>
+      <div class="qtext" id="bText"></div>
+      <div class="opts" id="bOpts"></div>
+    </div>
+  </div>
+  <div id="bossResult" style="display:none"></div>
+</section>
+
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<button id="transBtn" type="button">🇻🇳 Dịch</button>
+<div id="transPop" role="dialog" aria-label="Vietnamese translation">
+  <button class="closex" id="transClose" aria-label="Close">✕</button>
+  <div class="src" id="transSrc"></div>
+  <div class="vi" id="transVi"></div>
+</div>
+
+<script>
+/* ============ QUESTION BANK ============ */
+const BANK = {
+  obj1: { ch:"ch1", name:"Round 1 · History of MA", qs:[
+    {q:"Management accounting formed and developed in association with…",
+     o:["Tax authorities' reporting requirements","The management information needs of enterprise administrators","Stock exchange listing rules","International auditing standards"],a:1,
+     e:"MA grows out of managers' information needs — the greater the managers' roles, the more important MA becomes."},
+    {q:"In Vietnam, management accounting has been taught since…",
+     o:["The early 1980s in Hanoi","The early 1990s at HCMC University of Economics","2003, after the Accounting Law","2006, after Circular 53"],a:1,
+     e:"Theory came first: taught since the early 1990s at HCMC University of Economics."},
+    {q:"Vietnam's Accounting Law that first legally defined management accounting was passed on…",
+     o:["June 12, 2006","January 1, 2000","March 17, 2003","March 17, 1998"],a:2,
+     e:"The Accounting Law of March 17, 2003 defines MA; Circular 53/2006/TT-BTC (June 12, 2006) specifies it."},
+    {q:"Which document specified the 2003 legal definition of MA in Vietnam?",
+     o:["Circular 53/2006/TT-BTC","Decree 129/2004/NĐ-CP","VAS 21","Circular 200/2014/TT-BTC"],a:0,
+     e:"Circular 53/2006/TT-BTC dated June 12, 2006 provides the detailed guidance."},
+    {q:"The 'lesson learned' from MA history is that MA must be designed to suit…",
+     o:["International templates used by the Big 4","Each enterprise's environment, resources, structure, strategies and value-creation processes","The national chart of accounts only","Whatever ERP software the firm buys"],a:1,
+     e:"There is no one-size-fits-all: MA must fit the specific enterprise. In a market economy, enterprises need MA."},
+  ]},
+  obj2: { ch:"ch1", name:"Round 2 · Concepts, MA vs FA, Ethics", qs:[
+    {q:"Put the planning process in order: (i) prepare budgets & select actions, (ii) identify objectives, (iii) search for alternatives.",
+     o:["i → ii → iii","ii → iii → i","iii → ii → i","ii → i → iii"],a:1,
+     e:"Identify objectives → search for alternatives → select courses of action & prepare budgets. Then implementation, comparison, and response form the control loop."},
+    {q:"In the manager's process, 'compare actual and planned outcomes' and 'respond to divergences' belong to…",
+     o:["The planning process","The control process","The budgeting process","The auditing process"],a:1,
+     e:"Steps 5–6 are the control process; steps 1–3 are planning."},
+    {q:"Which body's 1998 'Management Accounting Concepts' document is the common reference for the MA concept?",
+     o:["FASB","IFAC","IASB","AICPA"],a:1,
+     e:"IFAC's Management Accounting Concepts — first issued Feb 1989, revised March 1998."},
+    {q:"Reports prepared for people INSIDE the organization for planning, directing and controlling are the domain of…",
+     o:["Financial accounting","Management accounting","Tax accounting","Statutory audit"],a:1,
+     e:"MA serves internal users; FA reports to those outside the organization."},
+    {q:"Which pair correctly matches emphasis?",
+     o:["MA: precision · FA: timeliness","MA: timeliness · FA: precision","Both emphasize precision","Both emphasize timeliness"],a:1,
+     e:"MA requires timeliness; FA requires precision. Likewise MA stresses relevance/flexibility, FA stresses objectivity/verifiability."},
+    {q:"How is information measured in each system?",
+     o:["MA: currency only · FA: physical units","Both: currency only","MA: physical, time and currency units · FA: currency only","FA: physical, time and currency units · MA: currency only"],a:2,
+     e:"MA can measure in physical units, units of time and currency; FA measures in currency."},
+    {q:"Which statement about GAAP is correct?",
+     o:["Both MA and FA must follow GAAP","Neither must follow GAAP","MA need not follow GAAP; FA must","FA need not follow GAAP; MA must"],a:2,
+     e:"MA is free from GAAP/standards; FA must comply."},
+    {q:"The three approaches to the CONTENT of MA information are: scope of information, workflow-based, and…",
+     o:["Cash-flow based","Management-results based","Industry based","Tax based"],a:1,
+     e:"① scope of information (management functions), ② workflow-based, ③ based on management results (evaluating manager A, B…)."},
+    {q:"IMA's Standards of Ethical Conduct comprise…",
+     o:["Competence, Confidentiality, Integrity, Objectivity","Prudence, Consistency, Materiality, Neutrality","Honesty, Loyalty, Diligence, Legality","Independence, Skepticism, Evidence, Reporting"],a:0,
+     e:"The four IMA standards: Competence, Confidentiality, Integrity, Objectivity."},
+    {q:"'Refuse any gift, favor, or hospitality that would influence your actions' falls under…",
+     o:["Competence","Confidentiality","Integrity","Objectivity"],a:2,
+     e:"Integrity covers conflicts of interest, gifts/favors, and not discrediting the profession."},
+    {q:"'Refrain from disclosing information acquired at work except when authorized or legally obligated' is…",
+     o:["Objectivity","Confidentiality","Competence","Integrity"],a:1,
+     e:"Confidentiality — including monitoring subordinates and not using confidential info for advantage."},
+    {q:"In the BRITISH-style organizational model, management accounting is…",
+     o:["A sub-department of internal audit","Part of management, providing info for managers' decisions","An internal-control accounting department","Outsourced to consultants"],a:1,
+     e:"British style: MA is part of management. Eastern European/Japanese style: MA is internal accounting / internal control."},
+    {q:"In Vietnam, exams and issuance of accounting practice certificates are organized by…",
+     o:["Professional associations","The State's functional management agency","Universities","The Big 4 firms"],a:1,
+     e:"Vietnam: the State's agency. USA, Canada, UK, Australia: professional associations."},
+  ]},
+  obj3: { ch:"ch1", name:"Round 3 · Business Environment", qs:[
+    {q:"PESTEL analyzes the macro environment. The letters stand for…",
+     o:["Political, Economic, Social, Technological, Environmental, Legal","Price, Efficiency, Strategy, Technology, Ethics, Law","Political, Ecological, Statistical, Trade, Export, Labor","People, Economy, Society, Taxes, Energy, Logistics"],a:0,
+     e:"PESTEL = Political, Economic, Social, Technological, Environmental, Legal."},
+    {q:"Which is NOT one of Porter's five competitive forces?",
+     o:["Threat of new entrants","Bargaining power of suppliers","Government subsidies","Threat of substitute products"],a:2,
+     e:"The five: new entrants, substitutes, rivalry among existing competitors, supplier power, buyer power."},
+    {q:"Economies of scale and legal barriers primarily affect which force?",
+     o:["Bargaining power of buyers","Threat of new entrants","Threat of substitutes","Supplier power"],a:1,
+     e:"They are entry barriers — factors of the threat of new entrants (with capital, distribution access, first-mover advantages…)."},
+    {q:"A HIGH ratio of fixed to variable costs and high exit barriers intensify…",
+     o:["Rivalry among existing competitors","Threat of new entrants","Supplier power","Buyer power"],a:0,
+     e:"They pressure firms to fight for volume and stay in the industry — increasing rivalry."},
+    {q:"Low switching costs for customers primarily increase…",
+     o:["Supplier bargaining power","Buyer bargaining power","Entry barriers","None of the forces"],a:1,
+     e:"When buyers can switch cheaply (and have many suppliers, buy large volumes), their bargaining power rises."},
+    {q:"Resources that are DIFFERENT from competitors' and hard to imitate are called…",
+     o:["Threshold resources","Distinctive (unique) resources","Basic resources","Working capital"],a:1,
+     e:"Distinctive resources create competitive advantage; threshold resources are similar to competitors and easy to imitate."},
+    {q:"Activities and processes necessary just to meet customers' basic requirements — which competitors CAN imitate — are…",
+     o:["Core capabilities","Threshold capabilities","Distinctive resources","Value drivers"],a:1,
+     e:"Threshold capabilities keep you in the game; core capabilities create advantage and are hard to imitate."},
+    {q:"The two ORIGINS of competitive advantage are…",
+     o:["Quality and speed","Lowest cost and differentiation","Marketing and branding","Scale and scope"],a:1,
+     e:"Combining them with competitive scope (wide/narrow) gives the three strategies."},
+    {q:"A firm serving only a niche segment with tailored products follows a…",
+     o:["Cost leadership strategy","Focus strategy","Diversification strategy","Vertical integration strategy"],a:1,
+     e:"Focus strategy = meet the needs of a niche (by geography, customer, or product traits) via low-cost or differentiation focus."},
+    {q:"Which is a PRIMARY activity in Porter's value chain?",
+     o:["Human resource management","Technology development","Marketing and sales","Procurement"],a:2,
+     e:"Primary: inbound → operations → outbound → marketing & sales → after-sale service. Support: procurement, technology, HR, infrastructure."},
+    {q:"In the value chain, procurement, technology development, HR management and firm infrastructure are…",
+     o:["Primary activities","Support activities","Profit sections","External forces"],a:1,
+     e:"They support the primary activities across the chain."},
+    {q:"The value chain is described as the basis for…",
+     o:["Tax planning","Strategic positioning and establishing value-creation capacity","External financial reporting","Dividend policy"],a:1,
+     e:"It links the firm's activities to value creation and is itself a link in the industry value chain."},
+  ]},
+  obj4: { ch:"ch1", name:"Round 4 · Environment Changes → MA", qs:[
+    {q:"Which of the following is listed as a change in the business environment affecting MA?",
+     o:["Longer product life cycles","Globalization and global competition","Falling customer expectations","Stricter GAAP for internal reports"],a:1,
+     e:"Drivers include globalization, SHORTER product life cycles, manufacturing tech advances, IT, sustainability…"},
+    {q:"Product life cycles in the new environment are…",
+     o:["Becoming longer","Becoming shorter / changing","Unchanged","Irrelevant to MA"],a:1,
+     e:"Changing (shortening) product life cycles are a key pressure on MA."},
+    {q:"'Deregulation and privatization' refers to…",
+     o:["More state ownership of firms","The transformation from public to private regulation","Banning foreign investment","Mandatory public audits"],a:1,
+     e:"The shift of public to private regulation is listed among the environmental changes."},
+    {q:"The four new focuses of MA under the changed environment are customer satisfaction, cost efficiency, quality, and…",
+     o:["Tax minimization","Time as a competitive weapon","Headcount reduction","Dividend growth"],a:1,
+     e:"Plus innovation and continuous improvement as the ongoing theme."},
+    {q:"The rising role of intellectual capital reflects the shift toward…",
+     o:["The agricultural economy","The knowledge economy and value creation","Cash-basis accounting","Trade protectionism"],a:1,
+     e:"Value creation, intellectual capital and the knowledge economy are highlighted drivers."},
+    {q:"Pressures on MA also include adopting higher standards of…",
+     o:["Ethical behavior","Depreciation rates","Inventory turnover","Leverage"],a:0,
+     e:"Higher ethical standards are explicitly listed among environmental pressures."},
+  ]},
+  obj5: { ch:"ch1", name:"Round 5 · Future Issues & SMA", qs:[
+    {q:"The chapter cites how many years of MA history, starting from which year?",
+     o:["50 years from 1975","Over 100 years from 1825","200 years from 1800","30 years from 1990"],a:1,
+     e:"Over 100 years from 1825 to present — evidence of the need to keep developing MA theory and practice."},
+    {q:"Which of these IS one of the 12 popular SMA techniques?",
+     o:["Payback period","Target costing","Straight-line depreciation","Bank reconciliation"],a:1,
+     e:"The 12 include target costing, life cycle costing, quality costing, strategic costing/pricing, brand valuation, value chain costing, competitor techniques…"},
+    {q:"According to the discussion, the MOST popular SMA techniques are…",
+     o:["Attribute costing and brand valuation","Competitor accounting and strategic pricing","Life cycle costing and quality costing","Value chain costing and target costing"],a:1,
+     e:"Competitor accounting and strategic pricing are the most widely used."},
+    {q:"The 'Paradox of SMA' (Seal, 2010) says that SMA…",
+     o:["Is over-applied in practice but ignored by academics","Remains largely academic with negligible impact on practice","Was banned in several countries","Replaced financial accounting entirely"],a:1,
+     e:"Despite fast-growing SM research since 1979, SMA 'remains a collection of academic texts' with little impact on practice."},
+    {q:"Why is the term SMA not commonly used among practicing accountants?",
+     o:["It is legally restricted","There is a lack of a clear definition","It requires expensive software","It only applies to banks"],a:1,
+     e:"Understanding is limited due to the lack of a clear definition; case studies confirm low recognition of the term."},
+    {q:"The proposed 'integrated framework' for SMA knowledge includes four strands: SM research, practice, strategy-related research, and…",
+     o:["An integrated set of management accounting techniques","National tax codes","IFRS adoption","Blockchain auditing"],a:0,
+     e:"Future research linking these four strands requires interdisciplinary work."},
+    {q:"Competitor appraisal based on published financial statements is classified as…",
+     o:["A financial accounting duty","An SMA technique","An audit procedure","Illegal industrial espionage"],a:1,
+     e:"It is one of the 12 SMA techniques, alongside competitor cost assessment and competitive position monitoring."},
+  ]},
+  obj6: { ch:"ch1", name:"Round 6 · Cost Behavior (Class Note)", qs:[
+    {q:"If a problem mentions Direct Labor cost and says nothing else about its behavior, you should assume it is…",
+     o:["A fixed cost","A variable cost","A mixed cost","A sunk cost"],a:1,
+     e:"Class-note rule of thumb: direct labor is assumed VARIABLE unless the problem states otherwise."},
+    {q:"A basic wage (fixed monthly salary) is classified as…",
+     o:["Variable cost","Mixed cost","Fixed cost","Opportunity cost"],a:2,
+     e:"A basic wage doesn't change with activity volume → fixed cost."},
+    {q:"'Pay first, use later' (e.g. a prepaid deposit you draw down as you consume) is treated as…",
+     o:["Fixed cost — you already paid","Variable cost — the unused deposit is still your asset; cost is incurred as you use","Mixed cost — part paid, part not","Not a cost at all"],a:1,
+     e:"The deposit remains an ASSET until consumed. Cost is recognized in proportion to usage → variable."},
+    {q:"'Use first, pay later' (e.g. utilities with a base charge billed after usage) is typically a…",
+     o:["Pure fixed cost","Pure variable cost","Mixed cost — fixed base + usage-driven component","Period cost only"],a:2,
+     e:"There's a fixed base amount plus a part that grows with usage → mixed cost."},
+    {q:"As activity volume increases, TOTAL fixed cost and PER-UNIT fixed cost respectively…",
+     o:["Both increase","Stay constant · decrease","Decrease · stay constant","Both stay constant"],a:1,
+     e:"Total fixed cost is flat (line at level a); spread over more units, the per-unit fixed cost falls."},
+    {q:"On a total-cost vs activity graph, the MIXED cost line…",
+     o:["Starts at the origin and rises","Is horizontal at level a","Starts at the fixed level a and rises with the variable slope","Falls as activity increases"],a:2,
+     e:"Mixed = fixed + variable: intercept a (the fixed part) plus a slope from the variable part — it never starts at zero."},
+    {q:"Which pair is correct about VARIABLE cost?",
+     o:["Total: constant · Per unit: varies","Total: varies with activity · Per unit: constant","Total: varies · Per unit: varies","Total: constant · Per unit: constant"],a:1,
+     e:"Total variable cost rises proportionally with volume, but the per-unit variable cost stays the same."},
+  ]},
+  ch2a: { ch:"ch2", name:"Round 7 · Ch2 Cost-Plus Pricing", qs:[
+    {q:"Cost-plus pricing methods are most suitable when the enterprise is…",
+     o:["A price taker accepting the market price","A price setter able to impose prices on the market","Required to follow accounting standards for pricing","Operating in a perfectly competitive market"],a:1,
+     e:"Cost-plus starts from cost and pushes the price out — a price setter's technique. A price taker should use target costing. 'Accounting standards' is an FA distractor: pricing is an MA decision."},
+    {q:"Under the ABSORPTION costing approach, the cost base per unit is…",
+     o:["All variable costs per unit, including variable S&A","Production cost per unit: DM + DL + MOH (both variable and fixed)","DM + DL only, because MOH is a period cost","Production cost plus S&A expenses per unit"],a:1,
+     e:"Absorption base = production cost/unit by FUNCTION: DM + DL + full MOH. 'All variable costs' is the variable-approach base (swap trap); S&A is never in the absorption base — it's covered by the markup."},
+    {q:"Under the absorption approach, the markup must be enough to offset…",
+     o:["Total fixed costs and attain the desired profit","S&A expenses and attain the desired profit","Production costs and give a true and fair view","Only the desired profit, since all costs are in the base"],a:1,
+     e:"Whatever is excluded from the base goes into the markup: the absorption base excludes S&A → markup covers S&A + desired profit. 'Total fixed costs' is the VARIABLE-approach markup (swap trap); 'true and fair' is FA/audit language — eliminate."},
+    {q:"Under the VARIABLE costing approach, the cost base per unit…",
+     o:["Includes variable manufacturing costs only","Includes ALL variable costs — even variable S&A","Includes variable costs plus segment fixed costs","Equals the production cost per unit"],a:1,
+     e:"The variable base uses classification by BEHAVIOR: every variable cost is in, including variable S&A. Fixed costs (all of them) are pushed to the markup."},
+    {q:"Company AZ (Example 1): DM 1,000 · DL 700 · variable MOH 200 · variable S&A 100; Fixed MOH 600,000/yr; 1,000 units. The ABSORPTION cost base per unit is…",
+     o:["2,000","2,500","2,600","1,900"],a:1,
+     e:"1,000 + 700 + 200 + 600,000/1,000 = 2,500. Choosing 2,000 = variable base (swap trap); 2,600 wrongly adds S&A/unit; 1,900 forgets variable MOH."},
+    {q:"Company AZ continued: investment $4,000,000, desired ROI 15%, Fixed S&A 400,000. Under the VARIABLE approach the markup percentage is…",
+     o:["44%","80%","30%","50%"],a:1,
+     e:"Desired profit = 15% × 4,000,000 = 600,000. Markup% = (FC 1,000,000 + 600,000) ÷ base 2,000 × 1,000 = 80%. 44% is the ABSORPTION markup (swap trap)."},
+    {q:"For a SINGLE product, the absorption and variable approaches produce…",
+     o:["The same markup percentage but different selling prices","Different markup percentages but the same selling price","Different selling prices and different markup percentages","Identical price quotation sheets"],a:1,
+     e:"AZ: absorption 2,500 + 44% and variable 2,000 + 80% both give 3,600. Same total to recover + same profit → same price; only the split base/markup differs."},
+    {q:"With MANY products, comparing the two approaches, which statement is correct?",
+     o:["Unit selling prices must be equal under both approaches","Only TOTAL revenue is equal; unit prices per product can differ","Total revenue differs but unit prices are equal","Both unit prices and total revenue always differ"],a:1,
+     e:"Each approach spreads the same total (costs + target profit) over products differently → per-unit prices can differ, but total revenue is identical."},
+    {q:"In the multi-product data table, which figure is a DISTRACTOR that never enters any cost base?",
+     o:["Variable manufacturing cost","Segment fixed manufacturing cost","Revenue","Variable non-manufacturing cost"],a:2,
+     e:"Cô Oanh plants revenue rows as excess data. The base uses costs only; revenue is an output of pricing, never an input to the base."},
+    {q:"Which statement about the two approaches is entirely correct?",
+     o:["Absorption info is easily obtained from financial statements AND it indicates the flexible range of the selling price","The variable approach shows the cost–price relationship AND indicates the flexible range of the selling price","The variable approach shows price flexibility AND its VC/FC data is perfectly objective and easy to collect","Absorption shows the supply–demand relationship AND is simple to record per product"],a:1,
+     e:"Multi-clause trap: evaluate EVERY clause. (a) 2nd clause is a VARIABLE advantage; (c) VC/FC split is relative and hard to collect; (d) absorption can't show supply–demand. Only (b) has both clauses true."},
+  ]},
+  ch2b: { ch:"ch2", name:"Round 8 · Ch2 Target Costing & Strategy", qs:[
+    {q:"The target costing chain runs in this order:",
+     o:["Target cost → Target price → Target profit","Product specification → Target price → Target profit → Target cost","Target profit → Target cost → Target price","Cost base → Markup → Selling price"],a:1,
+     e:"Market first: spec → target price → target profit → TARGET COST = target price − target profit. Option (d) is the cost-plus direction (swap trap)."},
+    {q:"Target costing determines…",
+     o:["The minimum price the market will accept","The maximum cost level that a firm wishing to participate in the market must comply with","The audit threshold for cost approval","The legal minimum markup percentage"],a:1,
+     e:"Price is imposed by the market; the firm works backwards to the MAXIMUM allowable cost. 'Audit' and 'legal' are FA-flavored distractors."},
+    {q:"Match the costing method to the product life-cycle phase:",
+     o:["Planning phase: kaizen costing · Manufacturing phase: target costing","Planning phase: target costing · Manufacturing phase: kaizen costing","Both phases use target costing; kaizen applies at abandonment","Kaizen costing spans the whole life cycle"],a:1,
+     e:"Target costing belongs to product PLANNING; kaizen (continuous improvement) to MANUFACTURING; LIFE CYCLE costing spans the whole cycle. Watch the swap."},
+    {q:"Why is target costing considered LESS risky than cost-plus pricing?",
+     o:["It guarantees the desired ROI in all cases","It is market-oriented — few firms truly control market prices, so pricing from subjective cost judgments is risky","It eliminates fixed costs from the analysis","It is required by accounting standards"],a:1,
+     e:"Reason 1 from the slides: few companies have authority over prices → market-based target costing reduces pricing risk. 'Required by standards' = FA distractor."},
+    {q:"Company P (Example 4): VC 50/unit, FC 380,000, 20,000 units, investment 1,600,000, ROI 20%. The variable-approach markup % and target price are…",
+     o:["60% and 80","70% and 85","44% and 72","80% and 90"],a:1,
+     e:"Desired profit = 320,000. Markup% = (380,000+320,000)/1,000,000 = 70% → price = 50 × 1.7 = 85. Since market price is 80, the firm cannot sell at its target price."},
+    {q:"Company P sells at the market price of 80. Its actual ROI is…",
+     o:["20%, as desired","13.75%","16%","6.25%"],a:1,
+     e:"Markup = 30/unit → total markup 600,000 − FC 380,000 = profit 220,000 → ROI = 220,000/1,600,000 = 13.75% < the desired 20%."},
+    {q:"Still Company P at market price 80: the target COST per unit to achieve 20% ROI is…",
+     o:["69","64","50","80"],a:1,
+     e:"Target profit/unit = 320,000/20,000 = 16 → target cost = 80 − 16 = 64. Current full cost = 50 + 19 = 69 → must save 5/unit. 69 is the CURRENT cost (trap), 50 is just VC."},
+    {q:"Price-skimming strategy should NOT be applied when…",
+     o:["The segment is insensitive to price","There are many close substitutes on the market","The product is protected by novelty appeal","Future costs may increase unexpectedly"],a:1,
+     e:"Skimming = high initial price. With close substitutes, customers switch instead of paying the premium. (a),(c),(d) are actually conditions/benefits FOR skimming."},
+    {q:"Which is a correct pair of penetration-pricing characteristics?",
+     o:["Low initial price AND suitable when close substitutes exist or the market is easy to enter","Low initial price AND best after shopping habits are established","High initial price AND prevents competitors from entering","Low initial price AND targets price-insensitive segments"],a:0,
+     e:"Multi-clause check: penetration = low initial price, quick acceptance, deters entrants, easier for NEW products (before habits form). (b)'s and (d)'s second clauses are false; (c) describes skimming's price."},
+    {q:"The objectives of customer profitability analysis are…",
+     o:["Determine which customer groups to focus on and determine customer service fees","Rank customers for the annual financial statements","Verify customer balances for external audit","Maximize the number of customers served"],a:0,
+     e:"Two objectives from the slides: focus/de-focus customer groups + set service fees. 'Financial statements' and 'external audit' are FA distractors."},
+  ]},
+  ch3a: { ch:"ch3", name:"Round 9 · Ch3 ABC Concepts", qs:[
+    {q:"Which cost-structure trend motivated the formation of ABC?",
+     o:["Direct labor rising, MOH falling","MOH rising and increasingly NOT proportional to activity volume, direct labor falling","All costs becoming variable","Non-manufacturing costs disappearing"],a:1,
+     e:"MOH grows (and stops tracking volume) while direct labor shrinks — so a single volume base misallocates. Non-manufacturing costs actually INCREASE their share too."},
+    {q:"Under TRADITIONAL costing, product diversity causes cost compensation. Which direction is correct?",
+     o:["High-volume simple products are OVER-allocated; low-volume complex products are UNDER-allocated","High-volume products are under-allocated; low-volume products are over-allocated","All products are equally misallocated","Only fixed costs are misallocated"],a:0,
+     e:"Volume bases dump cost onto whatever has volume: big simple runs subsidize small complex ones. This is exactly what the X/Y example shows."},
+    {q:"An 'activity cost pool' is…",
+     o:["A group of costs associated with a specific activity","Any task that consumes organizational resources","The base used to allocate activity costs","A workshop in the factory"],a:0,
+     e:"Pool = the money bucket for one activity. 'Task consuming resources' defines ACTIVITY; 'base to allocate' defines the COST DRIVER; 'workshop' is the traditional cost object."},
+    {q:"A 'transaction driver' differs from a 'duration driver' in that it…",
+     o:["Measures the total time taken to perform an activity","Counts the number of times a transaction related to the activity occurs","Is used only for direct costs","Applies only to customer-level activities"],a:1,
+     e:"Transaction driver COUNTS occurrences (number of setups, orders); duration driver measures TIME (setup hours)."},
+    {q:"Machine setup performed once for each production batch, regardless of the number of units in the batch, is a…",
+     o:["Unit-level activity","Batch-level activity","Product-level activity","Organization-sustaining activity"],a:1,
+     e:"Per-batch, independent of units inside → batch-level. Per-unit costs ∝ quantity would be unit-level."},
+    {q:"Product design and maintaining production of a product line, regardless of batch size and volume, is a…",
+     o:["Batch-level activity","Customer-level activity","Product-level activity","Unit-level activity"],a:2,
+     e:"Tied to the PRODUCT as such — not its volume, batches or any customer → product-level."},
+    {q:"Plant security and general factory administration serving the existence of the whole enterprise are…",
+     o:["Organization-sustaining activities","Product-level activities","Batch-level activities","Customer-level activities"],a:0,
+     e:"They keep the organization alive; under management-ABC these costs are NOT allocated to products."},
+    {q:"Which is a correct condition for applying ABC?",
+     o:["Indirect costs are a large proportion of total costs AND ABC is required by GAAP","Indirect costs are a large proportion AND the firm trades many products varying in complexity","The firm has only one homogeneous product AND a monopoly position","Direct costs dominate AND competition is weak"],a:1,
+     e:"Multi-clause trap: (a)'s second clause kills it — ABC is INCONSISTENT with GAAP, never required by it. ABC suits diverse products, big indirect costs, strong competition."},
+    {q:"ABC differs from traditional costing in exactly these three aspects:",
+     o:["Costs included in product cost · cost objects · allocation bases","Journal entries · ledgers · trial balances","Users · time focus · GAAP compliance","Fixed costs · variable costs · mixed costs"],a:0,
+     e:"① which costs go to products (cause-effect, may include non-mfg, excludes org-sustaining/unused capacity), ② cost objects = activities, ③ multiple drivers. (c) is the MA-vs-FA table — different chapter!"},
+    {q:"Under ABC (for management), which manufacturing costs are EXCLUDED from product costs and reported separately?",
+     o:["Direct materials and direct labor","Unused-capacity costs and facility-sustaining costs","All fixed manufacturing overhead","Variable manufacturing overhead"],a:1,
+     e:"ABC keeps cause-and-effect: idle capacity and facility/organization-sustaining costs have no causal link to units, so they're reported separately."},
+  ]},
+  ch3b: { ch:"ch3", name:"Round 10 · Ch3 ABC Process & Costing", qs:[
+    {q:"Put the ABC steps in order: (i) compute activity cost-driver rates, (ii) identify activities, pools & drivers, (iii) allocate activity costs to cost objects, (iv) allocate resource costs to activity pools.",
+     o:["ii → iv → i → iii","i → ii → iii → iv","ii → i → iv → iii","iv → ii → i → iii"],a:0,
+     e:"Identify → stage-one allocation (resources→pools) → rates → stage-two allocation (pools→objects)."},
+    {q:"'Stage-one allocation' in ABC means allocating…",
+     o:["Activity costs to products","Resource costs to activity cost pools","Product costs to customers","Fixed costs to variable costs"],a:1,
+     e:"Stage one: resources → pools (by usage %). Stage two: pools → cost objects using driver rates."},
+    {q:"Machinery depreciation is $3,500,000 and order-processing activities use 20% of the machinery. The amount allocated to the order-processing pool is…",
+     o:["$700,000","$3,500,000","$175,000","$1,750,000"],a:0,
+     e:"3,500,000 × 20% = 700,000 — classic stage-one allocation from the MA company example."},
+    {q:"An activity cost-driver rate is computed as…",
+     o:["Total pool cost ÷ TOTAL driver volume of all cost objects","Total pool cost ÷ one product's driver volume","One product's cost ÷ total driver volume","Total pool cost × driver volume"],a:0,
+     e:"Tính rate bằng TỔNG: rate = total pool ÷ total driver units. Then áp rate bằng RIÊNG: multiply by each object's own usage."},
+    {q:"X/Y example: estimated MOH $1,800,000, estimated direct labor 400,000 hours. The TRADITIONAL overhead rate is…",
+     o:["$4.5 per DLH","$45 per DLH","$2.25 per DLH","$9 per DLH"],a:0,
+     e:"1,800,000 ÷ 400,000 = $4.5/DLH. ($2.25/DLH is the ABC labor-support rate only — partial-data trap.)"},
+    {q:"In the X/Y example, ABC gives X (low-volume, many setups) $73.30 vs $71.00 traditionally, and Y $43.35 vs $44.50. So traditional costing had…",
+     o:["Under-costed X and over-costed Y","Over-costed X and under-costed Y","Costed both correctly","Over-costed both products"],a:0,
+     e:"Complex low-volume X was subsidized by simple high-volume Y. Note: ABC does NOT always increase costs — Y's cost went DOWN."},
+    {q:"When ABC is used to compute product costs FOR FINANCIAL REPORTING, it…",
+     o:["Excludes organization-level and unused-capacity costs, includes non-manufacturing costs","Includes ALL manufacturing costs (even organization-level and unused-resource costs) and excludes non-manufacturing costs","Is identical to management ABC","Includes every cost of the enterprise"],a:1,
+     e:"Trap! Financial-reporting ABC flips both rules of management ABC: all mfg costs in, all non-mfg costs out — to stay closer to reporting requirements."},
+    {q:"Most businesses do NOT use ABC for external reporting because…",
+     o:["External reports need MORE detail than ABC can give","It is inconsistent with GAAP, systems are hard to change, and auditors are skeptical of the subjectivity behind cost drivers","Regulators prohibit activity analysis","ABC works only in service companies"],a:1,
+     e:"Four slide reasons: less detail needed externally, hard to change systems, GAAP inconsistency, auditor skepticism about interview-based drivers."},
+    {q:"Why is ABC DIFFICULT in service businesses?",
+     o:["Service firms have no indirect costs","Enterprise-level activity costs are much higher and activities are non-repetitive, so pools and outputs are hard to define","Services are always priced by target costing","GAAP forbids ABC in services"],a:1,
+     e:"High organization-sustaining costs + non-repetitive work → hard to build pools and identify output products."},
+    {q:"Under ABC-based CVP analysis, the breakeven output equals…",
+     o:["Total fixed costs ÷ contribution margin per unit","(Batch-level + product-sustaining + organization-sustaining activity costs) ÷ (selling price − unit-level activity cost per unit)","Total activity costs ÷ selling price","Organization-sustaining costs ÷ markup per unit"],a:1,
+     e:"ABC refines CVP: only unit-level costs behave like classic variable costs; all higher-level activity costs sit in the numerator."},
+  ]},
+  ch3c: { ch:"ch3", name:"Round 11 · Ch3 Profitability & Value Analysis", qs:[
+    {q:"According to the customer profitability curve…",
+     o:["20% of customers generate 80% of profits, and about 50% of the remaining customers REDUCE total profit","80% of customers generate 20% of profits, and all others break even","Every customer contributes equally to profit","Profit is proportional to the number of customers served"],a:0,
+     e:"The 20/80 curve — plus the sting: of the other 80% of customers, ~30% add a little profit while ~50% destroy profit."},
+    {q:"Customers placing many SMALL orders are often unprofitable because…",
+     o:["Their revenue is not recognized under accounting standards","Batch-level costs (order processing, per-delivery costs) are high relative to the small volumes","They always demand lower list prices","Unit-level costs rise with small orders"],a:1,
+     e:"Small orders repeat the batch costs (processing, delivery) over tiny volumes. 'Accounting standards' = FA distractor; unit-level cost per bottle doesn't change."},
+    {q:"In Company S's dealer analysis, 'Check with the dealer' (charged per visit) is a cost at which level?",
+     o:["Unit level","Batch level","Customer level","Organization-sustaining level"],a:2,
+     e:"Dealer visits attach to the CUSTOMER, not to units or orders. Order processing/deliveries = batch level; storage per product sold = unit level."},
+    {q:"Supplier example: Supplier 1 sells Z1 at $10, Supplier 2 at $12. After adding activity costs (failures, late deliveries), total costs per part are 14.75 vs 12.20. Which supplier should be chosen and why?",
+     o:["Supplier 1 — lowest purchase price always wins","Supplier 2 — total supplier-related cost per part is lower","Supplier 1 — quality costs are period expenses","Neither — the data is insufficient"],a:1,
+     e:"ABC's point: purchase price is only part of the cost of dealing with a supplier. Quality-failure and late-delivery activity costs flip the decision to Supplier 2."},
+    {q:"A NON-value-added activity is one that…",
+     o:["Adds no value from the customer's perspective and can be eliminated without harming the product or operations","Is not recorded in the financial statements","Has no cash outflow","Is performed by indirect labor"],a:0,
+     e:"NVA = no customer value, no operational necessity → safe to eliminate. Financial-statement recording is irrelevant (FA distractor)."},
+    {q:"In the helmet (Favio) example, which set contains ONLY non-value-added activities?",
+     o:["Design the helmet · assemble the strap · pack the helmet","Storage of raw materials · moving pellets to production · quality checking · scheduling","Operate the forming machine · label the helmet","Assemble the strap · storage of raw materials"],a:1,
+     e:"Classic NVA six: schedule, move, wait, check, redo, store. Design, machine operation, assembly, labeling, packing transform the product → VA. (d) mixes VA + NVA — one wrong item kills the option."},
+    {q:"The formulas for value-added and non-value-added costs are…",
+     o:["VA = SQ × SP and NVA = (AQ − SQ) × SP","VA = AQ × SP and NVA = SQ × SP","VA = (AQ − SQ) × SP and NVA = SQ × SP","VA = AQ × AP and NVA = AQ × SP"],a:0,
+     e:"VA cost = standard quantity × standard price; NVA = the EXCESS usage (AQ − SQ) × standard price. Watch the swap in (c)."},
+    {q:"Buying raw materials: SQ = 20,000 hours, AQ = 24,000 hours, SP = 20/hour. The NON-value-added cost is…",
+     o:["80,000","400,000","480,000","4,000"],a:0,
+     e:"(24,000 − 20,000) × 20 = 80,000. 400,000 is the VA cost (SQ×SP); 480,000 is AQ×SP (total); 4,000 is just the hour difference."},
+    {q:"The four solutions for managing non-value-added activities are…",
+     o:["Elimination · reduction · selection · sharing","Outsourcing · automation · insourcing · downsizing","Planning · directing · motivating · controlling","Competence · confidentiality · integrity · objectivity"],a:0,
+     e:"Remove, cut back, select, share. (c) is the manager's functions and (d) is IMA ethics — planted from Chapter 1!"},
+    {q:"In the activity analysis report, 'GREEN zone' costs are those that…",
+     o:["Change automatically with activity levels, without manager intervention","Require some management intervention to change","Require a LOT of management intervention (e.g. machinery depreciation, rent)","Never change under any circumstances"],a:0,
+     e:"Green = automatic (DM, packaging); yellow = some intervention (DL, utilities); red = heavy intervention (depreciation, rent)."},
+    {q:"Which statement about ABC is ENTIRELY correct?",
+     o:["ABC provides more accurate product costs AND fully complies with GAAP","ABC provides more accurate product costs and CVP analysis, BUT its design and maintenance cost is enormous","ABC always produces higher product costs AND is cheap to implement","ABC eliminates the need for financial accounting AND for cost drivers"],a:1,
+     e:"Multi-clause discipline: (a) dies on GAAP; (c) dies twice — ABC can LOWER a product's cost (product Y) and is expensive; (b) pairs a true advantage with a true limitation."},
+  ]},
+};
+
+/* Rapid sort decks: each item {s, a} where a=0 → LEFT button, a=1 → RIGHT button */
+const SORT_MODES = {
+  ch1: { ch:"ch1", name:"Ch1 · Managerial or Financial?", L:"Managerial", R:"Financial", items:[
+    {s:"Reports to people inside the organization", a:0},
+    {s:"Reports to people outside the organization", a:1},
+    {s:"Emphasis on decisions affecting the future", a:0},
+    {s:"Summarizes financial consequences of past activities", a:1},
+    {s:"Must follow GAAP and accounting standards", a:1},
+    {s:"Need not follow GAAP", a:0},
+    {s:"Timeliness of information is required", a:0},
+    {s:"Precision of information is required", a:1},
+    {s:"Measured in physical units, time and currency", a:0},
+    {s:"Measured in units of currency only", a:1},
+    {s:"Reports are mandatory", a:1},
+    {s:"Reports prepared as needed, not mandatory", a:0},
+    {s:"Relevance and flexibility of data emphasized", a:0},
+    {s:"Objectivity and verifiability emphasized", a:1},
+    {s:"Can report on each product, segment or business area", a:0},
+    {s:"Covers the entire enterprise only", a:1},
+    {s:"Periodic reporting cycle", a:1},
+    {s:"Supports planning, directing, motivating and controlling", a:0},
+  ]},
+  ch2: { ch:"ch2", name:"Ch2 · Absorption or Variable approach?", L:"Absorption", R:"Variable", items:[
+    {s:"Cost base = production cost per unit (DM + DL + all MOH)", a:0},
+    {s:"Cost base = ALL variable costs per unit, incl. variable S&A", a:1},
+    {s:"Uses cost classification by FUNCTION", a:0},
+    {s:"Uses cost classification by BEHAVIOR", a:1},
+    {s:"Markup must cover S&A expenses + desired profit", a:0},
+    {s:"Markup must cover total FIXED costs + desired profit", a:1},
+    {s:"Fixed MOH per unit sits INSIDE the cost base", a:0},
+    {s:"Fixed MOH is covered by the markup, not the base", a:1},
+    {s:"Variable S&A per unit sits inside the cost base", a:1},
+    {s:"Advantage: indicates the flexible range of the selling price", a:1},
+    {s:"Advantage: information easily obtained from financial statements", a:0},
+    {s:"Disadvantage: can't show the cost–selling-price relationship", a:0},
+    {s:"Disadvantage: splitting VC and FC per product is difficult and relative", a:1},
+    {s:"Shows the relationship between price and supply–demand", a:1},
+    {s:"In Example 1 (AZ): markup percentage is 44%", a:0},
+    {s:"In Example 1 (AZ): markup percentage is 80%", a:1},
+  ]},
+  ch3t: { ch:"ch3", name:"Ch3 · Traditional or ABC costing?", L:"Traditional", R:"ABC", items:[
+    {s:"Allocates ALL manufacturing costs to product cost", a:0},
+    {s:"Excludes organization-sustaining and unused-capacity costs from product cost", a:1},
+    {s:"Uses ONE volume base: direct labor hours or machine hours", a:0},
+    {s:"Uses many activity cost drivers, some not proportional to volume", a:1},
+    {s:"May assign non-manufacturing costs to products (cause-and-effect)", a:1},
+    {s:"S&A costs are always period expenses, never product costs", a:0},
+    {s:"Cost objects are workshops or production stages", a:0},
+    {s:"Cost objects are activities (activity cost pools)", a:1},
+    {s:"Consistent with GAAP for external reporting", a:0},
+    {s:"Auditors are skeptical about its 'subjective' cost drivers", a:1},
+    {s:"Over-costs high-volume, simple products", a:0},
+    {s:"Corrects the under-costing of low-volume, complex products", a:1},
+    {s:"Analyzes CVP by unit, batch, product and organization levels", a:1},
+    {s:"One plantwide overhead rate of $4.5 per DLH", a:0},
+  ]},
+  ch3v: { ch:"ch3", name:"Ch3 · Value-added or Non-value-added?", L:"Value-added", R:"Non-value-added", items:[
+    {s:"Design the helmet", a:0},
+    {s:"Operate the plastic forming machine", a:0},
+    {s:"Assemble the strap to the helmet", a:0},
+    {s:"Label the helmet", a:0},
+    {s:"Pack the helmet", a:0},
+    {s:"Storage of plastic raw materials", a:1},
+    {s:"Move plastic pellets to the production department", a:1},
+    {s:"Set up a running schedule", a:1},
+    {s:"Move cones to the assembly area", a:1},
+    {s:"Check the quality of the helmet", a:1},
+    {s:"Move finished products to the warehouse", a:1},
+    {s:"Waiting between production stages", a:1},
+    {s:"Redo / rework faulty helmets", a:1},
+    {s:"Cost formula: SQ × SP", a:0},
+    {s:"Cost formula: (AQ − SQ) × SP", a:1},
+    {s:"An activity with SQ = 0, e.g. handling broken molds", a:1},
+  ]},
+};
+
+/* Flashcards */
+const CARDS = [
+  {ch:"ch1", f:"Vietnam Accounting Law defining MA — date?", b:"March 17, 2003. Specified by Circular 53/2006/TT-BTC (June 12, 2006). MA taught since early 1990s at HCMC University of Economics."},
+  {ch:"ch1", f:"6 steps of the manager's decision-making process", b:"① Identify objectives ② Search for alternatives ③ Select actions & prepare budgets ④ Implement (direct & motivate) ⑤ Compare actual vs planned ⑥ Respond to divergences. 1–3 = planning; 5–6 = control."},
+  {ch:"ch1", f:"IFAC (1998) definition of MA — key verbs?", b:"Formatting, controlling, measuring, synthesizing, analyzing, presenting, explaining, communicating financial & non-financial info to managers for planning, evaluating, controlling, operating."},
+  {ch:"ch1", f:"MA vs FA: users & time focus", b:"MA → inside the org, future decisions. FA → outside the org, past summaries."},
+  {ch:"ch1", f:"MA vs FA: emphasis pair to memorize", b:"MA: relevance, flexibility, TIMELINESS. FA: objectivity, verifiability, PRECISION."},
+  {ch:"ch1", f:"MA vs FA: GAAP, scope, reports", b:"MA: no GAAP needed; segments + whole firm; reports as needed. FA: must follow GAAP; whole enterprise; mandatory periodic reports."},
+  {ch:"ch1", f:"3 approaches to MA information content", b:"① Scope of information (management functions) ② Workflow-based ③ Management-results based (evaluating each manager's performance)."},
+  {ch:"ch1", f:"IMA's 4 ethical standards", b:"Competence · Confidentiality · Integrity · Objectivity. Gifts & conflicts of interest → Integrity. Non-disclosure → Confidentiality. Fair communication & full disclosure → Objectivity."},
+  {ch:"ch1", f:"British vs Eastern European/Japanese MA models", b:"British: MA is part of MANAGEMENT (info for decisions). Eastern European/Japanese: MA is an accounting department — internal accounting / internal control."},
+  {ch:"ch1", f:"PESTEL letters", b:"Political, Economic, Social, Technological, Environmental, Legal — the macro external environment."},
+  {ch:"ch1", f:"Porter's Five Forces", b:"① Threat of new entrants ② Threat of substitutes ③ Rivalry among existing competitors ④ Bargaining power of suppliers ⑤ Bargaining power of buyers."},
+  {ch:"ch1", f:"Threshold vs distinctive resources / capabilities", b:"Threshold: similar to competitors, easy to imitate, needed to stay in the game. Distinctive resources & core capabilities: different, hard to imitate → competitive advantage."},
+  {ch:"ch1", f:"3 competitive strategies (Porter)", b:"Cost leadership · Product differentiation · Focus (niche) — low-cost focus or differentiation focus. Origins of advantage: lowest cost & differentiation × scope."},
+  {ch:"ch1", f:"Value chain: primary vs support activities", b:"Primary: inbound → operations → outbound → marketing & sales → after-sale service. Support: procurement, technology development, HR management, infrastructure."},
+  {ch:"ch1", f:"Environment changes reshaping MA (name 5+)", b:"Globalization; shorter product life cycles; manufacturing tech advances; IT; sustainability; ethics pressure; deregulation & privatization; customer orientation; knowledge economy / intellectual capital."},
+  {ch:"ch1", f:"MA's 4 new focuses", b:"① Customer satisfaction & new management methods ② Cost efficiency ③ Quality ④ Time as a competitive weapon — plus innovation & continuous improvement."},
+  {ch:"ch1", f:"Name 6 of the 12 SMA techniques", b:"Target costing, life cycle costing, quality costing, strategic costing, strategic pricing, brand valuation, attribute costing, value chain costing, competitor cost assessment, competitive position monitoring, competitor appraisal from FS, SMA appraisal."},
+  {ch:"ch1", f:"Fixed vs Variable vs Mixed cost — graph shapes?", b:"Fixed: flat line at level a (total constant; per-unit falls as volume rises). Variable: line from the origin (total ∝ activity; per-unit constant). Mixed: fixed + variable — starts at a, rises with the variable slope."},
+  {ch:"ch1", f:"Direct labor & basic wage — default classification?", b:"Direct labor: assume VARIABLE cost if the problem says nothing else. Basic wage (fixed salary): FIXED cost."},
+  {ch:"ch1", f:"'Pay first, use later' vs 'Use first, pay later'?", b:"Pay first, use later (prepaid deposit): VARIABLE — the unused deposit is still your asset; cost incurred as you consume. Use first, pay later (e.g. utilities with base charge): MIXED — fixed base + usage-driven part."},
+  {ch:"ch1", f:"Paradox of SMA (Seal, 2010)", b:"SM research and consulting boomed (Strategic Management Journal, 1979), yet SMA 'remains a collection of academic texts' — negligible impact on practice; term barely recognized (no clear definition)."},
+  {ch:"ch2", f:"Ch2 · Price setter vs price taker — which technique?", b:"Price setter → cost-plus pricing methods (cost → markup → price). Price taker → target costing (market price → target profit → target cost)."},
+  {ch:"ch2", f:"Ch2 · Absorption approach: base & markup", b:"Classification by FUNCTION. Base = production cost/unit (DM + DL + variable & fixed MOH). Markup covers S&A expenses + desired profit. Markup% = (S&A + desired profit) ÷ total cost base."},
+  {ch:"ch2", f:"Ch2 · Variable approach: base & markup", b:"Classification by BEHAVIOR. Base = ALL variable costs/unit (incl. variable S&A). Markup covers total FIXED costs + desired profit. Markup% = (FC + desired profit) ÷ total cost base."},
+  {ch:"ch2", f:"Ch2 · The universal markup mental model", b:"Whatever cost is EXCLUDED from the base must be covered by the markup: Markup% = (uncovered costs + target profit) ÷ total cost base. Desired profit = desired ROI × average investment."},
+  {ch:"ch2", f:"Ch2 · Example 1 anchor (Company AZ)", b:"Absorption: base 2,500, markup 44%. Variable: base 2,000, markup 80%. BOTH → price 3,600. Single product: same price, different markup%. Many products: only TOTAL revenue is equal; unit prices can differ."},
+  {ch:"ch2", f:"Ch2 · Target costing chain + life-cycle phases", b:"Spec → target price → target profit → TARGET COST = price − profit. Planning phase: target costing. Manufacturing phase: kaizen costing. Whole span: life cycle costing."},
+  {ch:"ch2", f:"Ch2 · Example 4 anchor (Company P, market price 80)", b:"VC 50, FC 380k, 20k units, profit 320k. Target price (70% markup) = 85 > 80 → can't sell. At 80: markup 60%, ROI 13.75%. Target cost = 64/unit vs current 69 → save 5/unit."},
+  {ch:"ch2", f:"Ch2 · Skimming vs Penetration pricing", b:"Skimming: HIGH initial price, reduce later; exploits price-insensitive segments; NOT when close substitutes exist. Penetration: LOW initial price, raise later; suits close substitutes / easy entry; deters entrants; easier when product is new."},
+  {ch:"ch3", f:"Ch3 · Why ABC formed (trends)", b:"MOH share ↑ and no longer proportional to volume; direct labor share ↓; non-mfg costs ↑; product diversity → traditional costing OVER-allocates high-volume simple products, UNDER-allocates low-volume complex ones; desire to REDUCE costs."},
+  {ch:"ch3", f:"Ch3 · 3 differences: ABC vs traditional", b:"① Costs in product cost: cause-effect, may include non-mfg, EXCLUDES unused-capacity & org-sustaining. ② Cost objects: activities (pools), not workshops. ③ Bases: many activity drivers, not one volume base (DLH/MH)."},
+  {ch:"ch3", f:"Ch3 · Activity / pool / driver + 2 driver types", b:"Activity: task consuming resources. Pool: costs of one activity. Driver: base measuring activity units to allocate costs. Transaction driver counts occurrences; duration driver measures time."},
+  {ch:"ch3", f:"Ch3 · 5 levels of activities", b:"Unit (per product, ∝ quantity) · Batch (per batch, e.g. setups, orders) · Product (design, maintain a line) · Customer (visits) · Organization-sustaining (security, admin — NOT allocated to products in management ABC)."},
+  {ch:"ch3", f:"Ch3 · The 4 ABC steps", b:"① Identify activities, pools, drivers ② Stage-one: resource costs → pools ③ Rates = total pool ÷ total driver volume ④ Stage-two: rate × each object's own usage → cost objects. 'Tính rate bằng TỔNG, áp rate bằng RIÊNG.'"},
+  {ch:"ch3", f:"Ch3 · X/Y example numbers", b:"Traditional rate 1.8M/400k = $4.5/DLH → X 71.00, Y 44.50. ABC → X 73.30 (was UNDER-costed), Y 43.35 (was OVER-costed). ABC ≠ always higher costs."},
+  {ch:"ch3", f:"Ch3 · ABC for FINANCIAL reporting (trap)", b:"Opposite of management ABC on both rules: includes ALL manufacturing costs (even org-level & unused capacity), excludes ALL non-manufacturing costs."},
+  {ch:"ch3", f:"Ch3 · Advantages (5) & why not used externally", b:"Adv: accurate product costs · accurate CVP · value creation · strategic decisions · continuous improvement. Not external because: less detail needed, systems hard to change, GAAP-inconsistent, auditors doubt driver subjectivity."},
+  {ch:"ch3", f:"Ch3 · Customer profitability curve + small orders", b:"20% of customers → 80% of profit; ~50% of the rest REDUCE profit. Small-order customers unprofitable: batch costs (order processing, delivery) repeat over tiny volumes."},
+  {ch:"ch3", f:"Ch3 · Supplier selection under ABC", b:"Total supplier cost = purchase price + activity costs (failures, late deliveries) per part. Anchor: Z1 at $10 (S1) vs $12 (S2) becomes 14.75 vs 12.20 → choose Supplier 2."},
+  {ch:"ch3", f:"Ch3 · VA / NVA formulas + 4 solutions", b:"VA cost = SQ × SP. NVA cost = (AQ − SQ) × SP. SQ = standard qty for value-adding work. NVA classics: schedule, move, wait, check, redo, store. Solutions: eliminate, reduce, select, share."},
+  {ch:"ch3", f:"Ch3 · Green / Yellow / Red zone costs", b:"Green: adjust automatically with activity (DM, packaging). Yellow: vary with some intervention (DL, indirect labor, utilities). Red: need heavy intervention (machinery depreciation, rent)."},
+];
+
+/* ============ STATE ============ */
+const RANKS=[[0,"Intern"],[100,"Junior Accountant"],[250,"Senior Accountant"],[450,"Controller"],[700,"CFO"],[1000,"Strategic Partner"]];
+const ACHV=[
+  {id:"first",label:"🖋 First Credit",desc:"first correct answer"},
+  {id:"streak5",label:"🔥 Hot Hand ×5",desc:"5-answer streak"},
+  {id:"perfect",label:"📗 Perfect Round",desc:"a quiz round with zero debits"},
+  {id:"allrounds",label:"🗂 Full Cycle",desc:"finish every quiz round"},
+  {id:"sorter",label:"⚡ Speed Poster",desc:"10+ correct in Rapid Sort"},
+  {id:"boss",label:"👔 Boss Slayer",desc:"pass the Boss Exam (80%+)"},
+  {id:"cfo",label:"💼 Corner Office",desc:"reach CFO rank (700 XP)"},
+];
+const S={credits:0,debits:0,streak:0,bestStreak:0,achv:{},roundsDone:{},bestScores:{}};
+
+/* ---- Course structure (side menu). Add new subjects/chapters here. ---- */
+let curCh="ch1";
+const SUBJECTS={
+  sma:{ name:"Strategic Management Accounting", chapters:{
+    ch1:{label:"Ch.1 · Future Issues of MA"},
+    ch2:{label:"Ch.2 · Pricing & Profitability"},
+    ch3:{label:"Ch.3 · Activity-Based Costing"},
+  }},
+};
+
+/* ---- Persistence (saves progress across sessions) ----
+   Inside Claude: uses window.storage. Self-hosted (Vercel etc.): falls back to localStorage. */
+const store=(function(){
+  if(window.storage)return window.storage;
+  try{
+    const t="__ledger_test__";localStorage.setItem(t,"1");localStorage.removeItem(t);
+    return{
+      async get(k){const v=localStorage.getItem(k);if(v==null)throw new Error("not found");return{key:k,value:v};},
+      async set(k,v){localStorage.setItem(k,v);return{key:k,value:v};},
+      async delete(k){localStorage.removeItem(k);return{key:k,deleted:true};}
+    };
+  }catch(e){return null;} // no storage available (rare)
+})();
+let saveTimer=null,stateReady=false;
+function saveState(){
+  if(!store||!stateReady)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{await store.set("ledger_game_ch1",JSON.stringify({
+      credits:S.credits,debits:S.debits,bestStreak:S.bestStreak,
+      achv:S.achv,roundsDone:S.roundsDone,bestScores:S.bestScores}));}
+    catch(e){console.error("Save failed",e);}
+  },400);
+}
+async function loadState(){
+  if(!store){stateReady=true;return;}
+  try{
+    const r=await store.get("ledger_game_ch1");
+    if(r&&r.value){
+      const d=JSON.parse(r.value);
+      S.credits=d.credits||0;S.debits=d.debits||0;S.bestStreak=d.bestStreak||0;
+      S.achv=d.achv||{};S.roundsDone=d.roundsDone||{};S.bestScores=d.bestScores||{};
+      stateReady=true;
+      renderAchv();updateLedger();renderRounds();
+      toast("📂 Ledger reopened — progress restored");
+      return;
+    }
+  }catch(e){/* no saved state yet — fresh ledger */}
+  stateReady=true;
+}
+async function resetProgress(){
+  if(!confirm("Reset all progress? Credits, badges and best scores will be cleared."))return;
+  S.credits=0;S.debits=0;S.streak=0;S.bestStreak=0;S.achv={};S.roundsDone={};S.bestScores={};
+  if(store){try{await store.delete("ledger_game_ch1");}catch(e){}}
+  renderAchv();updateLedger();renderRounds();toast("Ledger cleared — fresh books");
+}
+
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
+function unlock(id){if(S.achv[id])return;S.achv[id]=true;const a=ACHV.find(x=>x.id===id);toast("🏅 Achievement unlocked: "+a.label);renderAchv();saveState();}
+function renderAchv(){$("achvList").innerHTML=ACHV.map(a=>`<span class="badge ${S.achv[a.id]?"on":""}" title="${a.desc}">${a.label}</span>`).join("");}
+function balance(){return Math.max(0,S.credits-S.debits);}
+function post(credit,amount){
+  if(credit){S.credits+=amount;S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak);
+    if(!S.achv.first)unlock("first"); if(S.streak>=5)unlock("streak5");}
+  else{S.debits+=amount;S.streak=0;}
+  updateLedger();
+}
+function updateLedger(){
+  $("creditVal").textContent=S.credits;$("debitVal").textContent=S.debits;
+  const xp=balance();$("balanceVal").textContent=xp;
+  $("streakChip").textContent="🔥 "+S.streak+" streak";
+  let rank=RANKS[0],next=null;
+  for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][0]){rank=RANKS[i];next=RANKS[i+1]||null;}}
+  $("rankName").textContent=rank[1];
+  $("profileBtn").textContent="👤 "+rank[1]+" · "+xp+" XP";
+  if(rank[1]==="CFO"||rank[1]==="Strategic Partner")unlock("cfo");
+  if(next){const span=next[0]-rank[0];$("xpFill").style.width=Math.min(100,((xp-rank[0])/span)*100)+"%";
+    $("nextRank").textContent=(next[0]-xp)+" XP to "+next[1];}
+  else{$("xpFill").style.width="100%";$("nextRank").textContent="Top of the org chart. Audit complete.";}
+  saveState();
+}
+
+/* ============ TABS ============ */
+document.querySelectorAll("nav [data-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("nav [data-tab]").forEach(b=>b.setAttribute("aria-selected","false"));
+    btn.setAttribute("aria-selected","true");
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    $("panel-"+btn.dataset.tab).classList.add("active");
+  });
+});
+
+/* ============ FLASHCARDS ============ */
+let deck=[...CARDS],fi=0;
+function showCard(){const c=deck[fi];$("flashFront").textContent=c.f;$("flashBack").textContent=c.b;
+  $("flashcard").classList.remove("flipped");$("flashCount").textContent="Card "+(fi+1)+" of "+deck.length;}
+$("flashcard").addEventListener("click",()=>$("flashcard").classList.toggle("flipped"));
+$("flashNext").addEventListener("click",()=>{fi=(fi+1)%deck.length;showCard();});
+$("flashPrev").addEventListener("click",()=>{fi=(fi-1+deck.length)%deck.length;showCard();});
+$("flashShuffle").addEventListener("click",()=>{deck.sort(()=>Math.random()-.5);fi=0;showCard();toast("Deck shuffled");});
+showCard();
+
+/* ============ QUIZ ROUNDS ============ */
+function renderRounds(){
+  $("roundGrid").innerHTML=Object.entries(BANK).filter(([k,r])=>r.ch===curCh).map(([k,r])=>{
+    const best=S.bestScores[k]!=null?`Best: ${S.bestScores[k]}/${r.qs.length}${S.bestScores[k]===r.qs.length?" ✦ perfect":""}`:"Not attempted";
+    return `<button class="round-card" data-round="${k}">
+      <span class="tag">${r.qs.length} questions</span>
+      <h3>${r.name}</h3><div class="best">${best}</div></button>`;}).join("");
+  document.querySelectorAll(".round-card").forEach(b=>b.addEventListener("click",()=>startRound(b.dataset.round)));
+}
+let R=null;
+function shuffleQ(qs){return qs.map(q=>{
+  const idx=q.o.map((_,i)=>i).sort(()=>Math.random()-.5);
+  return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});}
+function startRound(key){
+  R={key,name:BANK[key].name,qs:shuffleQ(BANK[key].qs),i:0,ok:0,results:[]};
+  $("quizHome").style.display="none";$("quizResult").style.display="none";$("quizPlay").style.display="block";
+  drawQ();
+}
+function drawDots(el,total,results,cur){
+  el.innerHTML=Array.from({length:total},(_,i)=>{
+    let c="dot";if(results[i]===true)c+=" done-ok";else if(results[i]===false)c+=" done-bad";
+    if(i===cur)c+=" now";return `<div class="${c}"></div>`;}).join("");
+}
+function drawQ(){
+  const q=R.qs[R.i];
+  $("qRound").textContent=R.name.toUpperCase();
+  $("qNum").textContent="Q "+(R.i+1)+" / "+R.qs.length;
+  drawDots($("qDots"),R.qs.length,R.results,R.i);
+  $("qText").textContent=q.q;
+  $("qExplain").style.display="none";$("qPosting").style.display="none";$("qNext").style.display="none";
+  $("qOpts").innerHTML=q.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+  document.querySelectorAll("#qOpts .opt").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.i)));
+}
+function answer(i){
+  const q=R.qs[R.i];const ok=i===q.a;
+  document.querySelectorAll("#qOpts .opt").forEach((b,j)=>{
+    b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i&&!ok)b.classList.add("wrong");});
+  const p=$("qPosting");p.style.display="block";
+  if(ok){R.ok++;const bonus=Math.min(10,S.streak*2);post(true,10+bonus);
+    p.className="posting credit";p.textContent="POSTED: Credit +"+(10+bonus)+" XP"+(bonus?" (streak bonus +"+bonus+")":"");}
+  else{post(false,3);p.className="posting debit";p.textContent="POSTED: Debit −3 XP";}
+  R.results[R.i]=ok;drawDots($("qDots"),R.qs.length,R.results,R.i);
+  $("qExplain").style.display="block";$("qExplain").textContent=q.e;
+  $("qNext").style.display="inline-block";
+  $("qNext").textContent=R.i===R.qs.length-1?"Close the books →":"Next question →";
+}
+$("qNext").addEventListener("click",()=>{
+  if(R.i<R.qs.length-1){R.i++;drawQ();}else endRound();
+});
+$("qQuit").addEventListener("click",()=>{$("quizPlay").style.display="none";$("quizHome").style.display="block";renderRounds();});
+function endRound(){
+  const total=R.qs.length,ok=R.ok,pct=Math.round(ok/total*100);
+  S.bestScores[R.key]=Math.max(S.bestScores[R.key]||0,ok);
+  S.roundsDone[R.key]=true;
+  saveState();
+  if(ok===total)unlock("perfect");
+  if(Object.keys(S.roundsDone).length===Object.keys(BANK).length)unlock("allrounds");
+  const grade=pct===100?"A+":pct>=80?"A":pct>=65?"B":pct>=50?"C":"D";
+  $("quizPlay").style.display="none";
+  $("quizResult").style.display="block";
+  $("quizResult").innerHTML=`<div class="card result">
+    <div class="muted">${R.name} — books closed</div>
+    <div class="grade ${pct>=65?"pass":"fail"}">${grade}</div>
+    <p style="font-family:var(--mono)">${ok} / ${total} correct · ${pct}%</p>
+    <p class="muted" style="margin-top:6px">${pct===100?"Zero debits. The auditors found nothing. ✦":pct>=80?"Solid balance. Review the missed entries in Learn.":"Reconcile with the Learn tab, then re-run the round."}</p>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="againBtn">Retry round</button>
+      <button class="btn ghost" id="backBtn">All rounds</button>
+    </div></div>`;
+  $("againBtn").addEventListener("click",()=>startRound(R.key));
+  $("backBtn").addEventListener("click",()=>{$("quizResult").style.display="none";$("quizHome").style.display="block";renderRounds();});
+}
+renderRounds();
+
+/* ============ RAPID SORT ============ */
+let sortRun=null,sortMode="ch1";
+function applySortMode(){
+  const m=SORT_MODES[sortMode];
+  $("sortMA").textContent=m.L;$("sortFA").textContent=m.R;
+  $("sortStatement").textContent="Press start when ready.";
+  $("sortFeed").textContent="";
+}
+$("sortModeSel").addEventListener("change",e=>{
+  if(sortRun)return; // don't switch mid-run
+  sortMode=e.target.value;applySortMode();
+});
+$("sortStart").addEventListener("click",()=>{
+  const m=SORT_MODES[sortMode];
+  sortRun={t:60,ok:0,pool:[...m.items].sort(()=>Math.random()-.5),i:0};
+  $("sortModeSel").disabled=true;
+  $("sortMA").disabled=false;$("sortFA").disabled=false;$("sortStart").style.display="none";
+  $("sortFeed").textContent="";nextSort();
+  sortRun.h=setInterval(()=>{sortRun.t--;$("sortTimer").textContent=sortRun.t;
+    if(sortRun.t<=0)endSort();},1000);
+});
+function nextSort(){
+  if(sortRun.i>=sortRun.pool.length){sortRun.pool.sort(()=>Math.random()-.5);sortRun.i=0;}
+  $("sortStatement").textContent=sortRun.pool[sortRun.i].s;
+}
+function sortAnswer(side){ // side: 0 = left button, 1 = right button
+  if(!sortRun||sortRun.t<=0)return;
+  const m=SORT_MODES[sortMode];
+  const item=sortRun.pool[sortRun.i];const ok=item.a===side;
+  if(ok){sortRun.ok++;post(true,5);$("sortFeed").innerHTML='<span style="color:var(--credit)">✓ Credit +5 — correct account</span>';}
+  else{post(false,2);$("sortFeed").innerHTML='<span style="color:var(--debit)">✗ Debit −2 — that belongs to '+(item.a===0?m.L:m.R)+'</span>';}
+  sortRun.i++;nextSort();
+}
+$("sortMA").addEventListener("click",()=>sortAnswer(0));
+$("sortFA").addEventListener("click",()=>sortAnswer(1));
+function endSort(){
+  clearInterval(sortRun.h);$("sortMA").disabled=true;$("sortFA").disabled=true;
+  $("sortTimer").textContent="0";
+  $("sortStatement").textContent="Time! You posted "+sortRun.ok+" entries to the right account.";
+  if(sortRun.ok>=10)unlock("sorter");
+  $("sortFeed").textContent=sortRun.ok>=10?"⚡ Badge earned — the front office is impressed.":"Run it again — 10+ earns the Speed Poster badge.";
+  $("sortStart").style.display="inline-block";$("sortStart").textContent="▶ Run again";
+  $("sortTimer").textContent="60";sortRun=null;$("sortModeSel").disabled=false;
+}
+
+/* ============ BOSS EXAM ============ */
+let B=null;
+$("bossStart").addEventListener("click",()=>{
+  const all=Object.values(BANK).filter(r=>r.ch===curCh).flatMap(r=>r.qs);
+  const pick=[...all].sort(()=>Math.random()-.5).slice(0,12);
+  B={qs:shuffleQ(pick),i:0,ok:0,results:[],misses:[]};
+  $("bossHome").style.display="none";$("bossResult").style.display="none";$("bossPlay").style.display="block";
+  drawB();
+});
+function drawB(){
+  const q=B.qs[B.i];
+  $("bNum").textContent="Q "+(B.i+1)+" / 12";
+  drawDots($("bDots"),12,B.results,B.i);
+  $("bText").textContent=q.q;
+  $("bOpts").innerHTML=q.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+  document.querySelectorAll("#bOpts .opt").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.i;const ok=i===q.a;
+    if(ok){B.ok++;post(true,10);}else{post(false,3);B.misses.push(q);}
+    B.results[B.i]=ok;
+    if(B.i<11){B.i++;drawB();}else endBoss();
+  }));
+}
+function endBoss(){
+  const pct=Math.round(B.ok/12*100);const pass=pct>=80;
+  if(pass){unlock("boss");S.credits+=30;updateLedger();}
+  $("bossPlay").style.display="none";$("bossResult").style.display="block";
+  $("bossResult").innerHTML=`<div class="card result">
+    <div class="muted">THE CFO REVIEWS YOUR FILE</div>
+    <div class="grade ${pass?"pass":"fail"}">${pct}%</div>
+    <p style="font-family:var(--mono)">${B.ok} / 12 correct ${pass?"· +30 XP audit bonus":""}</p>
+    <p class="muted" style="margin-top:6px">${pass?"\"Hired. Clean ledger, sharp judgment.\" 👔":"\"Come back when the accounts balance.\" Review the missed items below."}</p>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="bAgain">Retake exam</button>
+      <button class="btn ghost" id="bBack">Back</button>
+    </div></div>
+    ${B.misses.length?`<div class="card"><h3 style="margin-top:0">Entries to reconcile (${B.misses.length})</h3>${B.misses.map(m=>`<p style="margin-bottom:10px"><b>${m.q}</b><br><span class="muted">✓ ${m.o[m.a]} — ${m.e}</span></p>`).join("")}</div>`:""}`;
+  $("bAgain").addEventListener("click",()=>$("bossStart").click());
+  $("bBack").addEventListener("click",()=>{$("bossResult").style.display="none";$("bossHome").style.display="block";});
+}
+
+/* ============ LISTEN (enhanced text-to-speech for Learn sections) ============ */
+(function(){
+  if(!("speechSynthesis" in window))return; // browser doesn't support TTS
+  const bar=$("audioBar");bar.style.display="flex";
+  let current=null,stopped=true,hl=null,prefs={voiceURI:null,rate:0.95};
+
+  /* ---- voice & speed controls ---- */
+  function listVoices(){
+    const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("en"));
+    // best-sounding voices first
+    const score=v=>(/Natural|Neural|Premium|Enhanced/i.test(v.name)?3:0)+(/Google/i.test(v.name)?2:0)+(v.lang==="en-US"?1:0);
+    return vs.sort((a,b)=>score(b)-score(a));
+  }
+  function fillVoiceSel(){
+    const vs=listVoices();if(!vs.length)return;
+    $("voiceSel").innerHTML=vs.map(v=>`<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("");
+    if(prefs.voiceURI&&vs.some(v=>v.voiceURI===prefs.voiceURI))$("voiceSel").value=prefs.voiceURI;
+    else prefs.voiceURI=vs[0].voiceURI;
+  }
+  fillVoiceSel();
+  if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=fillVoiceSel;
+  $("voiceSel").addEventListener("change",e=>{prefs.voiceURI=e.target.value;});
+  $("rateSel").addEventListener("input",e=>{prefs.rate=+e.target.value;$("rateVal").textContent=prefs.rate.toFixed(2)+"×";});
+
+  function clean(t){
+    return t.replace(/\s+/g," ")
+      .replace(/·/g,",").replace(/[→▸►]/g,", then ")
+      .replace(/①/g,"First, ").replace(/②/g,"Second, ").replace(/③/g,"Third, ")
+      .replace(/④/g,"Fourth, ").replace(/⑤/g,"Fifth, ").replace(/⑥/g,"Sixth, ")
+      .replace(/vs\./gi,"versus").replace(/\be\.g\./gi,"for example,").replace(/\bi\.e\./gi,"that is,")
+      .replace(/&/g," and ").trim();
+  }
+
+  /* ---- build reading segments: one per heading / bullet / paragraph / table row ---- */
+  function buildSegments(d){
+    const segs=[];
+    const walk=root=>{
+      for(const el of root.children){
+        const tag=el.tagName;
+        if(tag==="H3")segs.push({el,t:clean(el.innerText),kind:"head"});
+        else if(tag==="P"&&el.innerText.trim())segs.push({el,t:clean(el.innerText),kind:"p"});
+        else if(tag==="UL")for(const li of el.children){
+          segs.push({el:li,t:clean(li.innerText),kind:"li"});
+        }
+        else if(tag==="TABLE"){
+          const rows=[...el.querySelectorAll("tr")];
+          const heads=[...rows[0].cells].map(c=>clean(c.innerText));
+          for(const r of rows.slice(1)){
+            const cs=[...r.cells].map(c=>clean(c.innerText));
+            let t=cs[0]+". ";
+            for(let i=1;i<cs.length;i++)t+=(heads[i]||"")+": "+cs[i]+". ";
+            segs.push({el:r,t,kind:"li"});
+          }
+        }
+      }
+    };
+    walk(d.querySelector(".body"));
+    return segs;
+  }
+
+  function unhighlight(){if(hl){hl.classList.remove("reading-now");hl=null;}}
+  function stopAll(){
+    stopped=true;speechSynthesis.cancel();unhighlight();
+    if(current){current.textContent="🔊 Listen";current.classList.remove("playing");current=null;}
+  }
+
+  /* ---- speak segments one by one, with pauses = rhythm ---- */
+  function speakSegs(segs,i){
+    if(stopped||i>=segs.length){stopAll();return;}
+    const seg=segs[i];
+    unhighlight();
+    hl=seg.el;hl.classList.add("reading-now");
+    hl.scrollIntoView({block:"center",behavior:"smooth"});
+    const u=new SpeechSynthesisUtterance(seg.t);
+    u.lang="en-US";
+    u.rate=seg.kind==="head"?prefs.rate*0.9:prefs.rate; // headings slower & weightier
+    u.pitch=seg.kind==="head"?0.9:1.0;
+    const v=speechSynthesis.getVoices().find(x=>x.voiceURI===prefs.voiceURI);
+    if(v){u.voice=v;u.lang=v.lang;}
+    const gap=seg.kind==="head"?650:seg.kind==="p"?400:300; // breathing room between ideas
+    u.onend=()=>{if(!stopped)setTimeout(()=>speakSegs(segs,i+1),gap);};
+    u.onerror=()=>stopAll();
+    speechSynthesis.speak(u);
+  }
+
+  document.querySelectorAll("#panel-learn details").forEach(d=>{
+    const sum=d.querySelector("summary");
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="listen-btn";btn.textContent="🔊 Listen";
+    btn.setAttribute("aria-label","Read this section aloud");
+    btn.addEventListener("click",e=>{
+      e.preventDefault();e.stopPropagation(); // don't toggle the accordion
+      if(current===btn){stopAll();return;}
+      stopAll();
+      d.open=true;
+      stopped=false;current=btn;
+      btn.textContent="■ Stop";btn.classList.add("playing");
+      const title=clean(sum.textContent.replace("🔊 Listen","").replace("■ Stop",""));
+      const segs=[{el:sum,t:title+".",kind:"head"},...buildSegments(d)];
+      speakSegs(segs,0);
+    });
+    sum.appendChild(btn);
+  });
+  // stop reading when switching tabs
+  document.querySelectorAll("nav [data-tab]").forEach(b=>b.addEventListener("click",stopAll));
+})();
+
+/* ============ SELECT-TO-TRANSLATE (English → Vietnamese via Claude) ============ */
+(function(){
+  const btn=$("transBtn"),pop=$("transPop"),cache=new Map();
+  let curText="";
+
+  function hideBtn(){btn.style.display="none";}
+  function hidePop(){pop.style.display="none";}
+  $("transClose").addEventListener("click",hidePop);
+
+  function selectionInfo(){
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+    // ignore selections inside the popup itself
+    if(pop.contains(sel.anchorNode)||pop.contains(sel.focusNode))return null;
+    const text=sel.toString().trim();
+    if(!text||text.length<2||text.length>400)return null;
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    if(!rect||(!rect.width&&!rect.height))return null;
+    return {text,rect};
+  }
+
+  function placeNear(el,rect,below){
+    const x=Math.max(8,Math.min(window.scrollX+rect.left+rect.width/2-el.offsetWidth/2,
+      window.scrollX+document.documentElement.clientWidth-el.offsetWidth-8));
+    const y=below?window.scrollY+rect.bottom+8:window.scrollY+rect.top-el.offsetHeight-8;
+    el.style.left=x+"px";el.style.top=Math.max(window.scrollY+4,y)+"px";
+  }
+
+  function onSelect(){
+    const info=selectionInfo();
+    if(!info){hideBtn();return;}
+    curText=info.text;
+    btn.style.display="block";
+    placeNear(btn,info.rect,false);
+  }
+  document.addEventListener("mouseup",()=>setTimeout(onSelect,10));
+  document.addEventListener("selectionchange",()=>{
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed)hideBtn();
+  });
+  document.addEventListener("touchend",()=>setTimeout(onSelect,150));
+  document.addEventListener("mousedown",e=>{
+    if(!pop.contains(e.target)&&e.target!==btn)hidePop();
+  });
+
+  async function translate(text){
+    if(cache.has(text))return cache.get(text);
+    const prompt="You are helping a Vietnamese MBA student read an English management accounting textbook. Translate the following English text into natural Vietnamese. If it is a technical accounting/business term, give the standard Vietnamese term used in Vietnamese universities, optionally with a very brief clarification in parentheses. Reply with ONLY the Vietnamese translation, nothing else.\n\nText: \""+text+"\"";
+    // 1) self-hosted proxy (Vercel serverless function with your own API key)
+    try{
+      const r=await fetch("/api/translate",{method:"POST",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+      if(r.ok){const d=await r.json();if(d.vi){cache.set(text,d.vi);return d.vi;}}
+    }catch(e){/* not self-hosted — fall through */}
+    // 2) direct call (works when the app runs inside Claude)
+    const r=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:prompt}]})
+    });
+    if(!r.ok)throw new Error("API "+r.status);
+    const data=await r.json();
+    const vi=(data.content||[]).filter(c=>c.type==="text").map(c=>c.text).join(" ").trim();
+    if(!vi)throw new Error("Empty response");
+    cache.set(text,vi);
+    return vi;
+  }
+
+  btn.addEventListener("click",async()=>{
+    const text=curText;if(!text)return;
+    const r=btn.getBoundingClientRect(); // capture anchor BEFORE hiding
+    const abs={left:r.left+window.scrollX,right:r.right+window.scrollX,
+               top:r.top+window.scrollY,bottom:r.bottom+window.scrollY,width:r.width,height:r.height};
+    const rel=()=>({left:abs.left-window.scrollX,right:abs.right-window.scrollX,
+                    top:abs.top-window.scrollY,bottom:abs.bottom-window.scrollY,width:abs.width,height:abs.height});
+    hideBtn();
+    $("transSrc").textContent=text.length>60?text.slice(0,57)+"…":text;
+    $("transVi").textContent="Đang dịch…";
+    pop.classList.add("loading");pop.style.display="block";
+    placeNear(pop,rel(),true);
+    try{
+      const vi=await translate(text);
+      pop.classList.remove("loading");
+      $("transVi").textContent=vi;
+      placeNear(pop,rel(),true); // re-anchor after content height changes
+    }catch(e){
+      pop.classList.remove("loading");
+      $("transVi").textContent="Không dịch được — nếu đang self-host, hãy cấu hình ANTHROPIC_API_KEY cho /api/translate (xem README); còn không thì mở app trong Claude.";
+      placeNear(pop,rel(),true);
+    }
+  });
+})();
+
+/* ============ SIDE MENU (Subject → Chapters) ============ */
+function renderMenu(){
+  const subj=SUBJECTS.sma;
+  $("chList").innerHTML=Object.entries(subj.chapters).map(([k,c])=>
+    `<button class="ch-item ${k===curCh?"active":""}" data-ch="${k}">${c.label}</button>`).join("");
+  document.querySelectorAll("#chList .ch-item").forEach(b=>b.addEventListener("click",()=>{
+    applyChapter(b.dataset.ch);closeMenu();
+  }));
+}
+function applyChapter(ch){
+  curCh=ch;
+  try{localStorage.setItem("ledger_game_chapter",ch);}catch(e){}
+  // Learn: show only this chapter's sections, fully expanded
+  document.querySelectorAll(".ch-group").forEach(g=>{
+    const on=g.dataset.ch===ch;
+    g.style.display=on?"":"none";
+    if(on)g.querySelectorAll("details").forEach(d=>d.open=true);
+  });
+  // Flashcards: rebuild deck
+  deck=CARDS.filter(c=>c.ch===ch);fi=0;
+  if(deck.length)showCard();
+  // Quiz rounds
+  renderRounds();
+  // Rapid Sort: rebuild deck list
+  if(sortRun)endSort();
+  const modes=Object.entries(SORT_MODES).filter(([k,m])=>m.ch===ch);
+  $("sortModeSel").innerHTML=modes.map(([k,m])=>`<option value="${k}">${m.name}</option>`).join("");
+  sortMode=modes[0][0];$("sortModeSel").value=sortMode;applySortMode();
+  renderMenu();
+}
+function closeMenu(){$("sideMenu").classList.remove("open");$("menuBackdrop").classList.remove("show");}
+$("menuToggle").addEventListener("click",()=>{
+  $("sideMenu").classList.add("open");$("menuBackdrop").classList.add("show");
+});
+$("menuBackdrop").addEventListener("click",closeMenu);
+$("subjToggle").addEventListener("click",()=>{
+  const list=$("chList"),open=list.style.display!=="none";
+  list.style.display=open?"none":"";
+  $("subjToggle").setAttribute("aria-expanded",String(!open));
+  $("subjToggle").querySelector(".chev").textContent=open?"▸":"▾";
+});
+
+/* ============ PROFILE DROPDOWN ============ */
+$("profileBtn").addEventListener("click",e=>{
+  e.stopPropagation();
+  const open=$("profileDrop").classList.toggle("open");
+  $("profileBtn").setAttribute("aria-expanded",String(open));
+});
+document.addEventListener("click",e=>{
+  if(!$("profileWrap").contains(e.target)){
+    $("profileDrop").classList.remove("open");
+    $("profileBtn").setAttribute("aria-expanded","false");
+  }
+});
+
+$("resetBtn").addEventListener("click",resetProgress);
+renderAchv();updateLedger();
+(function(){
+  let saved="ch1";
+  try{saved=localStorage.getItem("ledger_game_chapter")||"ch1";}catch(e){}
+  if(!SUBJECTS.sma.chapters[saved])saved="ch1";
+  applyChapter(saved);
+})();
+loadState();
+</script>
+</body>
+</html>
