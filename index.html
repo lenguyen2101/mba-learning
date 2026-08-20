@@ -1655,6 +1655,350 @@ td.neg{font-weight:700;color:var(--debit)}
 
   </div>
 
+  <div class="ch-group" data-ch="ch5">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📗 Chapter 5 — Decisions under Risk and Uncertainty</h3></div>
+
+  <details open>
+    <summary><span class="obj">C5·1</span> Rủi ro, bất định &amp; thái độ với rủi ro</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Risk khác Uncertainty ở đúng một chữ: XÁC SUẤT</span>
+        <p><b>Risk (rủi ro):</b> tình huống <b>có thể xảy ra hoặc không</b>, nhưng <span class="key">xác suất xảy ra tính được bằng thống kê</span> và tần suất dự đoán được từ dữ liệu quá khứ. Vì vậy <b>bảo hiểm xử lý rủi ro</b> — hãng bảo hiểm bán được sản phẩm chính là nhờ tính được xác suất.</p>
+        <p><b>Uncertainty (bất định):</b> sự kiện mà kết quả <span class="key">không dự đoán được với độ tin cậy thống kê</span> — không có xác suất để mà tính.</p>
+        <p><b>Mẹo phân biệt trong đề thi:</b> đề cho <b>xác suất</b> (0.3, 0.7…) → bài toán <b>risk</b> → dùng <b>expected value</b>. Đề chỉ cho các kịch bản mà <b>không có xác suất</b> → bài toán <b>uncertainty</b> → dùng <b>maximin / maximax / minimax regret</b>. Đây là câu hỏi ruột: chọn nhầm công cụ là mất hết điểm.</p>
+      </div>
+      <h3>Ba thái độ với rủi ro (risk preference)</h3>
+      <table>
+        <tr><th>Kiểu người ra quyết định</th><th>Hành xử</th><th>Quy tắc tương ứng</th></tr>
+        <tr><td><b>Risk seeker</b> (ưa rủi ro)</td><td>Chỉ quan tâm <b>kết quả tốt nhất</b>, bất kể cơ hội xảy ra nhỏ đến đâu</td><td><b>Maximax</b></td></tr>
+        <tr><td><b>Risk neutral</b> (trung lập)</td><td>Quan tâm <b>kết quả có khả năng xảy ra nhất</b> / giá trị trung bình</td><td><b>Expected value</b></td></tr>
+        <tr><td><b>Risk averse</b> (ngại rủi ro)</td><td>Hành động trên giả định <b>điều tệ nhất có thể xảy ra</b></td><td><b>Maximin</b></td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·2</span> Đối phó với bất định &amp; bảng pay-off</summary>
+    <div class="body">
+      <p>Kế toán quản trị hướng về <b>tương lai</b>, mà tương lai thì bất định — nên đã hình thành nhiều cách để đưa yếu tố bất định vào tính toán.</p>
+      <h3>Nghiên cứu thị trường — giảm bất định từ gốc</h3>
+      <ul>
+        <li><b>Market research:</b> quá trình <b>hệ thống</b> thu thập, phân tích và báo cáo dữ liệu về thị trường để điều tra, mô tả, đo lường, hiểu hoặc giải thích một tình huống / vấn đề mà tổ chức đang đối mặt.</li>
+        <li><b>Vai trò:</b> hiểu nhu cầu và ý kiến của khách hàng &amp; các bên liên quan → ra quyết định chất lượng hơn, sản phẩm và dịch vụ tốt hơn. Người ra quyết định cần dữ liệu để <b>giảm bất định và rủi ro</b> khi lập kế hoạch và để <b>theo dõi hiệu quả kinh doanh</b>.</li>
+      </ul>
+      <table>
+        <tr><th>Phân theo nguồn</th><th>Phân theo bản chất</th></tr>
+        <tr><td><b>Primary data</b> (sơ cấp): tự thu thập.<br><b>Secondary data</b> (thứ cấp) — còn gọi là <b>desk research</b> vì làm được ngay tại bàn.</td><td><b>Quantitative</b> (định lượng): làm việc với <b>con số</b> — <i>bao nhiêu</i> khách hàng / đối thủ hành xử theo cách nào; cho biết người ta <b>cần gì, mua ở đâu, khi nào, bằng cách nào</b>.<br><b>Qualitative</b> (định tính): cho biết <b>VÌ SAO</b> người tiêu dùng nghĩ / mua / hành động như vậy. Dùng cho consumer insight, media awareness, phát triển sản phẩm mới. Làm trên <b>mẫu nhỏ</b>, kỹ thuật <b>phi/bán cấu trúc</b>: phỏng vấn sâu cá nhân, thảo luận nhóm (<b>focus group</b>).</td></tr>
+      </table>
+      <h3>Ước lượng worst / most likely / best</h3>
+      <ul>
+        <li>Đo <b>kết quả khả dĩ nhất</b> cùng với <b>kết quả tệ nhất và tốt nhất</b> → thấy được <b>toàn bộ dải kết quả</b> của một quyết định.</li>
+        <li>Nhờ đó có thể <b>loại ngay</b> một phương án nếu kết quả tệ nhất của nó là mức lỗ <b>không chấp nhận được</b>.</li>
+        <li>Việc này đòi hỏi lập <b>pay-off table</b> — bảng ghi lại <b>mọi kết quả có thể</b> trong tình huống mà hành động đã chọn ảnh hưởng đến kết quả.</li>
+      </ul>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Omelette Co: chọn giá bán</span>
+        <p>Ba mức giá đang cân nhắc. Định phí <b>20,000</b>; biến phí <b>2/SP</b>.</p>
+        <table>
+          <tr><th>Sản lượng dự kiến</th><th class="num">Giá 4.00</th><th class="num">Giá 4.30</th><th class="num">Giá 4.40</th></tr>
+          <tr><td>Best possible</td><td class="num">16,000</td><td class="num">14,000</td><td class="num">12,500</td></tr>
+          <tr><td>Most likely</td><td class="num">14,000</td><td class="num">12,500</td><td class="num">12,000</td></tr>
+          <tr><td>Worst possible</td><td class="num">10,000</td><td class="num">8,000</td><td class="num">6,000</td></tr>
+        </table>
+        <div class="step"><span class="n">1</span><div>Số dư đảm phí đơn vị = giá − 2 → <b>2.00 · 2.30 · 2.40</b>. Lợi nhuận = sản lượng × CM/SP − 20,000:</div></div>
+        <table>
+          <tr><th>Pay-off (lợi nhuận)</th><th class="num">Giá 4.00</th><th class="num">Giá 4.30</th><th class="num">Giá 4.40</th></tr>
+          <tr><td>Best possible</td><td class="num">12,000</td><td class="num res">12,200</td><td class="num">10,000</td></tr>
+          <tr><td>Most likely</td><td class="num">8,000</td><td class="num">8,750</td><td class="num res">8,800</td></tr>
+          <tr class="total"><td>Worst possible</td><td class="num res">0</td><td class="num neg">(1,600)</td><td class="num neg">(5,600)</td></tr>
+        </table>
+        <div class="step"><span class="n">2</span><div>Đọc bảng theo <b>từng loại người ra quyết định</b>:
+          <ul>
+            <li><b>Ngại rủi ro</b> → chọn <b>4.00</b>: tệ nhất cũng chỉ <b>hoà vốn</b>, không bao giờ lỗ.</li>
+            <li><b>Trung lập</b> (nhìn most likely) → chọn <b>4.40</b> (8,800) — nhưng chênh với 4.30 chỉ 50, quá mong manh.</li>
+            <li><b>Ưa rủi ro</b> → chọn <b>4.30</b>: cơ hội cao nhất <b>12,200</b>.</li>
+          </ul>
+        </div></div>
+        <p class="wnote">Điểm mấu chốt: <b>4.40 gần như không đáng chọn</b> — nó chỉ hơn 4.30 đúng 50 ở kịch bản khả dĩ nhất, nhưng ở kịch bản xấu lại lỗ <b>5,600</b> so với 1,600. Pay-off table tồn tại là để thấy được sự đánh đổi đó, chứ không phải để ra một đáp án duy nhất.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·3</span> Xác suất &amp; giá trị kỳ vọng (Expected Value)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — EV là bình quân gia quyền, không phải dự báo</span>
+        <p>Khi gán được <b>xác suất</b> cho từng kết quả, ta đánh giá giá trị của một quyết định bằng <span class="key">expected value</span> — bình quân gia quyền của các kết quả. Nguyên tắc: có nhiều phương án, mỗi phương án có một dải kết quả → <b>chọn phương án có EV cao nhất</b>.</p>
+        <p><b>Cảnh báo quan trọng nhất của chương:</b> EV cho biết kết quả <b>về dài hạn khi lặp lại nhiều lần</b>. Với quyết định <b>một lần duy nhất</b>, <span class="key">EV sẽ không bao giờ thực sự xảy ra</span> — nó chỉ là con số trung bình của những thứ có thể xảy ra.</p>
+      </div>
+      <span class="ktx ktx-block">EV=\sum p x</span>
+      <p class="muted">Giá trị kỳ vọng của kết quả <i>x</i> = tổng các <b>tích</b> của mỗi giá trị x với xác suất tương ứng.</p>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Chọn giữa hai phương án loại trừ nhau</span>
+        <table>
+          <tr><th class="num">Option A — xác suất</th><th class="num">Lợi nhuận</th><th class="num">Option B — xác suất</th><th class="num">Lợi nhuận</th></tr>
+          <tr><td class="num">0.8</td><td class="num">5,000</td><td class="num">0.1</td><td class="num">(2,000)</td></tr>
+          <tr><td class="num">0.2</td><td class="num">6,000</td><td class="num">0.2</td><td class="num">5,000</td></tr>
+          <tr><td class="num"></td><td class="num"></td><td class="num">0.6</td><td class="num">7,000</td></tr>
+          <tr><td class="num"></td><td class="num"></td><td class="num">0.1</td><td class="num">8,000</td></tr>
+        </table>
+        <div class="step"><span class="n">A</span><div>
+          <span class="ktx ktx-block">EV_A=0.8(5{,}000)+0.2(6{,}000)=4{,}000+1{,}200=5{,}200</span>
+        </div></div>
+        <div class="step"><span class="n">B</span><div>
+          <span class="ktx ktx-block">EV_B=0.1(-2{,}000)+0.2(5{,}000)+0.6(7{,}000)+0.1(8{,}000)</span>
+          <span class="ktx ktx-block">=-200+1{,}000+4{,}200+800=5{,}800</span>
+        </div></div>
+        <p class="wnote">Theo EV thì chọn <b>B</b> (5,800 &gt; 5,200). Nhưng để ý: B có <b>10% khả năng LỖ 2,000</b>, còn A thì <b>chắc chắn lãi ít nhất 5,000</b>. Nếu đây là quyết định một lần và người quản lý ngại rủi ro, họ hoàn toàn có lý khi chọn A. EV <b>không</b> nói cho bạn điều đó.</p>
+      </div>
+
+      <h3>Năm hạn chế của Expected Value</h3>
+      <ul>
+        <li><b>Xác suất chỉ là ước tính</b> → có thể không đáng tin hoặc thiếu chính xác.</li>
+        <li><b>Là bình quân dài hạn</b> → không phù hợp với quyết định <b>một lần duy nhất</b>; chỉ có giá trị thật khi kết quả lặp lại nhiều lần.</li>
+        <li><b>Hàm ý thái độ trung lập với rủi ro</b> → bỏ qua toàn bộ <b>độ biến thiên</b> của dải kết quả.</li>
+        <li><b>Không xét thái độ với rủi ro</b> của những người tham gia quyết định → không phản ánh hết mọi yếu tố.</li>
+        <li><b>Có thể bỏ qua giá trị thời gian của tiền.</b></li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·4</span> Ba quy tắc quyết định: maximin · maximax · minimax regret</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Ba quy tắc cho tình huống KHÔNG có xác suất</span>
+        <ul>
+          <li><b>Maximin</b> — "chơi an toàn": <span class="key">maximise the minimum</span>. Lấy kết quả <b>tệ nhất</b> của từng phương án, rồi chọn phương án có cái tệ nhất <b>đỡ tệ nhất</b>.</li>
+          <li><b>Maximax</b> — "săn kết quả tốt nhất": <span class="key">maximise the maximum</span>. Lấy kết quả <b>tốt nhất</b> của từng phương án, rồi chọn cái cao nhất.</li>
+          <li><b>Minimax regret</b> — "tiếc ít nhất": tính <b>chi phí cơ hội của việc chọn sai</b>, rồi chọn phương án có mức tiếc nuối tối đa <b>nhỏ nhất</b>.</li>
+        </ul>
+        <p><b>Thủ tục làm bài không bao giờ sai:</b> maximin và maximax đọc <b>theo cột</b> (từng phương án); minimax regret phải <b>lập bảng regret riêng</b> — và regret luôn tính <b>theo hàng</b> (từng kịch bản).</p>
+      </div>
+      <span class="ktx ktx-block">\text{Regret}=\text{Best profit in those circumstances}-\text{Profit of the action chosen}</span>
+      <p class="muted">Tức: <b>lợi nhuận của phương án TỐT NHẤT trong kịch bản đó</b> trừ <b>lợi nhuận của phương án đã chọn</b>.</p>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Ba dự án D, E, F dưới ba kịch bản</span>
+        <table>
+          <tr><th>Kịch bản</th><th class="num">D</th><th class="num">E</th><th class="num">F</th></tr>
+          <tr><td>I</td><td class="num">100</td><td class="num">80</td><td class="num">60</td></tr>
+          <tr><td>II</td><td class="num">90</td><td class="num">120</td><td class="num">85</td></tr>
+          <tr><td>III</td><td class="num">(20)</td><td class="num">10</td><td class="num">85</td></tr>
+        </table>
+        <div class="step"><span class="n">Maximin</span><div>Kết quả tệ nhất từng dự án: D <b>(20)</b> · E <b>10</b> · F <b>85</b> → lấy cái lớn nhất trong ba số đó ⇒ <b>chọn F</b>.</div></div>
+        <div class="step"><span class="n">Maximax</span><div>Kết quả tốt nhất từng dự án: D <b>100</b> · E <b>120</b> · F <b>85</b> ⇒ <b>chọn E</b>.</div></div>
+        <div class="step"><span class="n">Regret</span><div>Mỗi hàng lấy số lớn nhất làm chuẩn rồi trừ ngược: kịch bản I chuẩn 100 (D), II chuẩn 120 (E), III chuẩn 85 (F):</div></div>
+        <table>
+          <tr><th>Bảng REGRET</th><th class="num">D</th><th class="num">E</th><th class="num">F</th></tr>
+          <tr><td>I &nbsp;(chuẩn 100)</td><td class="num">0</td><td class="num">20</td><td class="num">40</td></tr>
+          <tr><td>II (chuẩn 120)</td><td class="num">30</td><td class="num">0</td><td class="num">35</td></tr>
+          <tr><td>III (chuẩn 85)</td><td class="num">105</td><td class="num">75</td><td class="num">0</td></tr>
+          <tr class="total"><td>Regret lớn nhất</td><td class="num">105</td><td class="num">75</td><td class="num res">40</td></tr>
+        </table>
+        <div class="step"><span class="n">Chốt</span><div>Minimax regret: lấy <b>nhỏ nhất</b> trong ba số 105 · 75 · 40 ⇒ <b>chọn F</b>.</div></div>
+        <p class="wnote">Ba quy tắc, ba đáp án khác nhau (F · E · F) trên <b>cùng một bảng số</b>. Đó chính là thông điệp: <b>không có đáp án đúng tuyệt đối</b> khi không có xác suất — chỉ có đáp án phù hợp với <b>thái độ rủi ro</b> đã chọn.</p>
+      </div>
+
+      <h3>Phê phán các quy tắc</h3>
+      <table>
+        <tr><th>Maximin</th><th>Maximax</th></tr>
+        <tr><td>Phòng thủ và bảo thủ — nguyên tắc "an toàn trên hết", né kết quả xấu nhất mà <b>không xét cơ hội tối đa hoá lợi nhuận</b>. <b>Bỏ qua xác suất</b> của từng kết quả.</td><td><b>Bỏ qua xác suất</b> · <b>quá lạc quan</b>.</td></tr>
+      </table>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Bảng số dư đảm phí + áp dụng cả ba quy tắc</span>
+        <p>Nhu cầu sản phẩm X: <b>11,500</b> SP nếu giá 10 · <b>8,500</b> SP nếu giá 12 · <b>5,000</b> SP nếu giá 14. Biến phí ước tính <b>4, 5 hoặc 6</b>/SP. Cần chọn <b>giá bán</b>.</p>
+        <table>
+          <tr><th>Tổng SDĐP ($'000)</th><th class="num">VC = 4</th><th class="num">VC = 5</th><th class="num">VC = 6</th></tr>
+          <tr><td>Giá 10 (11,500 SP)</td><td class="num res">69.0</td><td class="num">57.5</td><td class="num">46.0</td></tr>
+          <tr><td>Giá 12 (8,500 SP)</td><td class="num">68.0</td><td class="num res">59.5</td><td class="num res">51.0</td></tr>
+          <tr><td>Giá 14 (5,000 SP)</td><td class="num">50.0</td><td class="num">45.0</td><td class="num">40.0</td></tr>
+        </table>
+        <p class="muted">Ví dụ ô đầu: 11,500 × (10 − 4) = 69,000. Ô tô đậm = phương án tốt nhất <b>trong từng cột</b> — dùng để lập bảng regret.</p>
+        <div class="step"><span class="n">Maximin</span><div>Tệ nhất từng giá: 10 → <b>46.0</b> · 12 → <b>51.0</b> · 14 → <b>40.0</b> ⇒ <b>chọn giá 12</b>.</div></div>
+        <div class="step"><span class="n">Maximax</span><div>Tốt nhất từng giá: 10 → <b>69.0</b> · 12 → <b>68.0</b> · 14 → <b>50.0</b> ⇒ <b>chọn giá 10</b>.</div></div>
+        <div class="step"><span class="n">Regret</span><div>Chuẩn từng cột: VC 4 → 69.0 · VC 5 → 59.5 · VC 6 → 51.0:</div></div>
+        <table>
+          <tr><th>REGRET ($'000)</th><th class="num">VC = 4</th><th class="num">VC = 5</th><th class="num">VC = 6</th><th class="num">Lớn nhất</th></tr>
+          <tr><td>Giá 10</td><td class="num">0</td><td class="num">2.0</td><td class="num">5.0</td><td class="num">5.0</td></tr>
+          <tr class="total"><td>Giá 12</td><td class="num">1.0</td><td class="num">0</td><td class="num">0</td><td class="num res">1.0</td></tr>
+          <tr><td>Giá 14</td><td class="num">19.0</td><td class="num">14.5</td><td class="num">11.0</td><td class="num">19.0</td></tr>
+        </table>
+        <div class="step"><span class="n">Chốt</span><div>⇒ <b>chọn giá 12</b> (regret tối đa chỉ 1.0).</div></div>
+        <p class="wnote"><b>Giá 12 thắng 2/3 quy tắc</b> và không bao giờ tệ — đây là dạng câu hỏi thi phổ biến: đề bắt lập bảng contribution trước (đôi khi là bảng lợi nhuận nếu có cho định phí), rồi mới áp quy tắc.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·5</span> Phân tích độ nhạy (Sensitivity analysis)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Câu hỏi "sai bao nhiêu thì đổi quyết định?"</span>
+        <p><b>Sensitivity analysis</b> là bất kỳ kỹ thuật nào <span class="key">thử độ tổn thương của phương án trước thay đổi của một biến số</span> — sản lượng, giá bán, chi phí NVL, chi phí nhân công. Bản chất: tính một lần với bộ giá trị gốc, rồi <b>thay từng giá trị khác vào</b> xem kết quả tổng thể đổi thế nào.</p>
+        <p>Bạn đã gặp nó dưới các tên khác: <b>what-if analysis</b> trên bảng tính · phân tích khoảng biến động của ràng buộc trong <b>quy hoạch tuyến tính</b> · <b>dự toán linh hoạt</b> (flexible budgeting) cũng là một dạng phân tích độ nhạy.</p>
+      </div>
+      <h3>Ba cách tiếp cận</h3>
+      <ul>
+        <li>Ước tính chi phí và doanh thu <b>phải lệch bao nhiêu</b> so với giá trị dự tính thì <b>quyết định mới thay đổi</b>.</li>
+        <li>Ước tính xem quyết định <b>có đổi không</b> nếu chi phí cao hơn <b>x%</b> hoặc doanh thu thấp hơn <b>y%</b> so với dự tính.</li>
+        <li>Ước tính chi phí / doanh thu phải lệch bao nhiêu để người ra quyết định <b>bàng quan giữa hai phương án</b>.</li>
+      </ul>
+      <span class="ktx ktx-block">\text{Sensitivity}=\dfrac{\text{Profit}}{\text{Value of the item concerned}}</span>
+      <p class="muted"><b>Độ nhạy</b> = lợi nhuận ÷ giá trị của khoản mục đang xét.</p>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Sensivite: sản phẩm mới</span>
+        <table>
+          <tr><td>Doanh thu (2,000 SP)</td><td class="num">4,000</td></tr>
+          <tr><td>Biến phí — NVL</td><td class="num">2,000</td></tr>
+          <tr><td>Biến phí — nhân công</td><td class="num">1,000</td></tr>
+          <tr><td>Số dư đảm phí</td><td class="num">1,000</td></tr>
+          <tr><td>Định phí tăng thêm</td><td class="num">800</td></tr>
+          <tr class="total"><td>Lợi nhuận</td><td class="num res">200</td></tr>
+        </table>
+        <div class="step"><span class="n">Cách</span><div>Với mỗi khoản mục: <b>lợi nhuận ÷ giá trị khoản mục đó</b> = phần trăm mà nó được phép lệch trước khi lợi nhuận về 0.</div></div>
+        <table>
+          <tr><th>Khoản mục</th><th class="num">Giá trị</th><th class="num">Độ nhạy</th><th>Nghĩa là</th></tr>
+          <tr class="total"><td><b>Doanh thu (giá bán)</b></td><td class="num">4,000</td><td class="num res">5%</td><td>Giá giảm quá <b>5%</b> là hết lãi — <b>yếu nhất</b></td></tr>
+          <tr><td>Chi phí NVL</td><td class="num">2,000</td><td class="num">10%</td><td>NVL tăng quá 10% là hết lãi</td></tr>
+          <tr><td>Chi phí nhân công</td><td class="num">1,000</td><td class="num">20%</td><td>Nhân công tăng quá 20% là hết lãi</td></tr>
+          <tr><td>Sản lượng</td><td class="num">1,000 <span class="muted">(SDĐP)</span></td><td class="num">20%</td><td>Sản lượng giảm quá 20% là hết lãi</td></tr>
+          <tr><td>Định phí</td><td class="num">800</td><td class="num">25%</td><td>Định phí tăng quá 25% là hết lãi — <b>khoẻ nhất</b></td></tr>
+        </table>
+        <p class="wnote"><b>Kết luận:</b> dự án nhạy nhất với <b>giá bán</b> (chỉ 5%). Quản trị phải dồn nỗ lực bảo vệ giá, và phải ước tính giá bán thật cẩn thận trước khi duyệt dự án. Lưu ý mẫu số của <b>sản lượng</b> là <b>số dư đảm phí</b> (1,000), không phải doanh thu.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·6</span> Mô hình mô phỏng (Simulation models)</summary>
+    <div class="body">
+      <ul>
+        <li>Khi chỉ có <b>vài</b> yếu tố bất định → phân tích xác suất và EV là đủ. Nhưng thực tế thường có <b>quá nhiều</b> biến bất định, EV không còn cho thấy đúng dải biến động của kết quả.</li>
+        <li><b>Simulation model:</b> mô hình trong đó giá trị của các biến được <b>chọn ngẫu nhiên</b>. Đây là bài toán lý tưởng cho <b>máy tính</b> (khối lượng dữ liệu lớn, sinh số ngẫu nhiên).</li>
+        <li>Thuật ngữ "simulation" thường ám chỉ mô hình dùng <b>số ngẫu nhiên</b> — tức phương pháp <b>Monte Carlo</b>. Trong kinh doanh dùng cho các bài toán <b>tồn kho, xếp hàng (queuing), lập lịch (scheduling) và dự báo</b>.</li>
+        <li><b>Cách gán số ngẫu nhiên:</b> phân bổ số ngẫu nhiên cho từng giá trị khả dĩ của biến <span class="key">theo tỷ lệ với xác suất</span> — xác suất 0.1 thì nhận <b>10%</b> tổng lượng số cần gán.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·7</span> Cây quyết định (Decision trees) &amp; rollback</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Vẽ xuôi, tính ngược</span>
+        <p><b>Decision tree</b> là cách <b>vẽ</b> một chuỗi quyết định liên quan nhau và kết quả kỳ vọng của chúng, có thể gắn cả <b>xác suất</b> lẫn <b>giá trị</b> của các kết quả.</p>
+        <p><b>Hai ký hiệu bắt buộc nhớ:</b> <span class="key">hình vuông ▢ = điểm quyết định</span> (bạn chọn) · <span class="key">hình tròn ◯ = điểm kết quả</span> (may rủi quyết). Xác suất chỉ được ghi trên nhánh đi ra từ <b>hình tròn</b>.</p>
+        <p><b>Quy tắc vàng:</b> <span class="key">vẽ từ TRÁI sang PHẢI theo thứ tự thời gian, nhưng TÍNH từ PHẢI sang TRÁI</span> — gọi là <b>rollback analysis</b>. Ở mỗi hình tròn tính EV; ở mỗi hình vuông chọn nhánh có giá trị cao nhất rồi mang con số đó lùi tiếp sang trái.</p>
+      </div>
+      <h3>Hai giai đoạn lập cây</h3>
+      <ul>
+        <li><b>① Vẽ cây</b> — thể hiện mọi lựa chọn và mọi kết quả. Nếu kết quả của một lựa chọn là <b>chắc chắn</b>, nhánh đó dừng luôn. Nếu <b>không chắc chắn</b>, cắm một điểm kết quả (hình tròn) rồi tách các nhánh con kèm xác suất.</li>
+        <li><b>② Điền số</b> — xác suất, giá trị kết quả và EV.</li>
+        <li>Khi quyết định hôm nay dẫn tới quyết định trong tương lai → vẽ <b>cây hai giai đoạn</b>, quyết định <b>sớm hơn về thời gian đặt bên trái</b>.</li>
+      </ul>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Beethoven &amp; sản phẩm "vylin" (đơn vị: nghìn $)</span>
+        <p>Hai lựa chọn hiện tại: <b>test market</b> (chi phí <b>100</b>) hoặc <b>bỏ luôn</b>. Bỏ sản phẩm <b>ở bất kỳ thời điểm nào</b> đều thu được <b>+50</b> từ bán thanh lý. Kết quả test: <b>tích cực 0.6</b> / <b>tiêu cực 0.4</b>.</p>
+        <ul>
+          <li>Nếu <b>tích cực</b> → được chọn tiếp: bỏ sản phẩm (+50) hoặc <b>tung ra thị trường toàn diện</b>: cầu thấp <b>(200)</b> p 0.2 · cầu trung bình <b>200</b> p 0.5 · cầu cao <b>1,000</b> p 0.3.</li>
+          <li>Nếu <b>tiêu cực</b> mà vẫn tung ra → lỗ ước tính <b>(600)</b>.</li>
+        </ul>
+        <div class="step"><span class="n">1</span><div>Bắt đầu từ <b>bên phải nhất</b> — EV của việc tung ra toàn diện sau kết quả tích cực:
+          <span class="ktx ktx-block">EV=0.2(-200)+0.5(200)+0.3(1{,}000)=-40+100+300=360</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>Tại điểm quyết định sau kết quả <b>tích cực</b>: tung ra <b>360</b> so với bỏ <b>50</b> ⇒ <b>tung ra toàn diện</b>, mang số <b>360</b> lùi về.</div></div>
+        <div class="step"><span class="n">3</span><div>Tại điểm quyết định sau kết quả <b>tiêu cực</b>: tung ra <b>(600)</b> so với bỏ <b>50</b> ⇒ <b>bỏ sản phẩm</b>, mang số <b>50</b> lùi về.</div></div>
+        <div class="step"><span class="n">4</span><div>Tại hình tròn kết quả test market:
+          <span class="ktx ktx-block">EV=0.6(360)+0.4(50)=216+20=236</span>
+        </div></div>
+        <div class="step"><span class="n">5</span><div>Trừ chi phí test market: <b>236 − 100 = 136</b>. So với bỏ ngay bây giờ là <b>50</b>:
+          <span class="ktx ktx-block">136&gt;50\ \Rightarrow\ \textbf{test market}</span>
+        </div></div>
+        <table>
+          <tr><th>Điểm trên cây</th><th class="num">Giá trị</th><th>Quyết định</th></tr>
+          <tr><td>◯ Tung ra toàn diện (sau tích cực)</td><td class="num">360</td><td>—</td></tr>
+          <tr><td>▢ Sau kết quả tích cực</td><td class="num res">360</td><td>Tung ra (360 &gt; 50)</td></tr>
+          <tr><td>▢ Sau kết quả tiêu cực</td><td class="num res">50</td><td>Bỏ sản phẩm (50 &gt; −600)</td></tr>
+          <tr><td>◯ Kết quả test market</td><td class="num">236</td><td>—</td></tr>
+          <tr class="total"><td>▢ Quyết định hôm nay</td><td class="num res">136</td><td><b>Test market</b> (136 &gt; 50)</td></tr>
+        </table>
+        <p class="wnote">Chi tiết dễ mất điểm: chi phí test market <b>100 chỉ trừ MỘT LẦN</b> ở cuối, sau khi đã tính EV của cả nhánh — đừng trừ vào từng kết quả con. Và nhánh "tiêu cực" <b>không phải</b> lỗ 600: vì có quyền bỏ sản phẩm nên giá trị của nó là <b>+50</b>.</p>
+      </div>
+
+      <h3>Bốn hạn chế của cây quyết định</h3>
+      <ul>
+        <li>Có thể <b>không tính đến giá trị thời gian của tiền</b>.</li>
+        <li><b>Không phù hợp</b> với tình huống phức tạp.</li>
+        <li>Phương án có <b>EV cao nhất lại có thể rủi ro lớn nhất</b> — nhà quản lý có thể không muốn nhận rủi ro dẫn tới lỗ.</li>
+        <li>Xác suất trên các nhánh <b>chỉ là ước tính</b>, có thể sai.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C5·8</span> Giá trị của thông tin (Value of information)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Thông tin đáng giá bao nhiêu tiền?</span>
+        <p><b>Perfect information</b> (thông tin hoàn hảo): dự báo tương lai <span class="key">chính xác 100%</span> — xoá sạch nghi ngờ và bất định, cho phép chọn đúng phương án tối ưu trong mọi tình huống. <b>Imperfect information</b>: tốt hơn không có gì, nhưng <b>vẫn có thể sai</b>.</p>
+        <p><span class="key">Giá trị của thông tin hoàn hảo = EV khi CÓ thông tin − EV khi KHÔNG có thông tin.</span> Nếu chi phí mua thông tin <b>thấp hơn</b> con số này thì nên mua.</p>
+      </div>
+      <span class="ktx ktx-block">\text{VOPI}=EV_{\text{with perfect information}}-EV_{\text{without information}}</span>
+      <h3>Ba bước</h3>
+      <ul>
+        <li><b>Bước 1 —</b> Không có thông tin: chọn phương án có <b>EV lợi nhuận cao nhất</b>. Phương án này <b>không phải lúc nào cũng đúng</b> — có một xác suất nhất định là ta đã chọn nhầm so với diễn biến thực tế.</li>
+        <li><b>Bước 2 —</b> Có thông tin hoàn hảo: <b>luôn</b> chọn được phương án tốt nhất cho từng tình huống. Tính EV bằng cách lấy xác suất của <b>từng dự báo</b> nhân với lợi nhuận của phương án tốt nhất trong tình huống đó.</li>
+        <li><b>Bước 3 —</b> Lấy hiệu hai EV.</li>
+      </ul>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Ivor Ore: hai dự án A và B</span>
+        <table>
+          <tr><th></th><th class="num">Cầu MẠNH (p 0.3)</th><th class="num">Cầu YẾU (p 0.7)</th></tr>
+          <tr><td>Dự án A</td><td class="num">4,000</td><td class="num neg">(1,000)</td></tr>
+          <tr><td>Dự án B</td><td class="num">1,500</td><td class="num">500</td></tr>
+        </table>
+        <div class="step"><span class="n">B1</span><div>EV khi <b>không</b> có thông tin:
+          <span class="ktx ktx-block">EV_A=0.3(4{,}000)+0.7(-1{,}000)=1{,}200-700=500</span>
+          <span class="ktx ktx-block">EV_B=0.3(1{,}500)+0.7(500)=450+350=800</span>
+          ⇒ chọn <b>B</b> (800). Nhưng nếu cầu hoá ra <b>mạnh</b> — 30% khả năng — thì A mới là dự án đúng.
+        </div></div>
+        <div class="step"><span class="n">B2</span><div>EV khi <b>có</b> thông tin hoàn hảo — dự báo yếu thì chọn B, dự báo mạnh thì chọn A:</div></div>
+        <table>
+          <tr><th>Dự báo</th><th class="num">Xác suất</th><th>Chọn</th><th class="num">Lợi nhuận</th><th class="num">EV</th></tr>
+          <tr><td>Cầu yếu</td><td class="num">0.7</td><td>B</td><td class="num">500</td><td class="num">350</td></tr>
+          <tr><td>Cầu mạnh</td><td class="num">0.3</td><td>A</td><td class="num">4,000</td><td class="num">1,200</td></tr>
+          <tr class="total"><td colspan="4">EV lợi nhuận khi có thông tin hoàn hảo</td><td class="num res">1,550</td></tr>
+        </table>
+        <div class="step"><span class="n">B3</span><div>
+          <span class="ktx ktx-block">\text{VOPI}=1{,}550-800=750</span>
+          Miễn là thu thập thông tin <b>tốn không quá 750</b> thì đáng để mua.
+        </div></div>
+        <p class="wnote">Thông tin hoàn hảo <b>không</b> làm cầu mạnh lên — nó chỉ giúp ta <b>không chọn nhầm</b>. Toàn bộ 750 đến từ đúng một chỗ: 30% số lần, ta đổi từ B (1,500) sang A (4,000), tức <b>0.3 × 2,500 = 750</b>.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Mở rộng — Đưa việc mua thông tin vào cây quyết định</span>
+        <p>Giả sử chi phí mua thông tin hoàn hảo là <b>400</b>. Việc "có mua thông tin hay không" chính là một <b>điểm quyết định</b> nữa, vẽ được như mọi quyết định khác:</p>
+        <table>
+          <tr><th>Nhánh</th><th class="num">EV lợi nhuận</th><th class="num">Trừ chi phí thông tin</th><th class="num">Ròng</th></tr>
+          <tr><td>Không mua thông tin → luôn chọn B</td><td class="num">800</td><td class="num">—</td><td class="num">800</td></tr>
+          <tr class="total"><td>Mua thông tin → chọn theo dự báo</td><td class="num">1,550</td><td class="num">(400)</td><td class="num res">1,150</td></tr>
+        </table>
+        <p class="wnote">1,150 &gt; 800 ⇒ <b>nên mua</b>. Kiểm tra nhanh bằng VOPI: chi phí 400 &lt; giá trị 750 ⇒ mua. Hai cách luôn cho cùng kết luận.</p>
+      </div>
+    </div>
+  </details>
+
+  </div>
+
   <div class="ch-group" data-ch="ch7">
   <div class="card" style="padding:14px 22px"><h3 style="margin:0">📘 Chapter 7 — Financial Performance Measurement of Responsibility Centers (ROI · RI · EVA)</h3></div>
 
@@ -2040,6 +2384,253 @@ td.neg{font-weight:700;color:var(--debit)}
         </table>
         <p class="wnote">Cả ba đều <b>EVA &gt; 0</b> ⇒ đều tạo ra giá trị. Nhưng <b>nhà máy chế biến</b> tạo giá trị lớn nhất dù tài sản nhỏ nhất, còn <b>Store A</b> gần như hoà vốn kinh tế: 82,400 trên 19.6 triệu vốn — chỉ nhỉnh hơn chi phí vốn một chút. Nếu chỉ nhìn EBIT (Store B lớn nhất) sẽ kết luận sai.</p>
       </div>
+    </div>
+  </details>
+
+  </div>
+
+  <div class="ch-group" data-ch="ch8">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📕 Chapter 8 — Transfer Pricing &amp; Multinational Issues</h3></div>
+
+  <details open>
+    <summary><span class="obj">C8·1</span> Giá chuyển giao là gì &amp; bốn mục đích</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Một con số, hai bộ phận, lợi ích ngược nhau</span>
+        <p><b>Transfer price</b> = giá tính cho sản phẩm / dịch vụ <span class="key">chuyển giao giữa các bộ phận trong CÙNG một công ty</span>. Với công ty mẹ thì nó chỉ là bút toán nội bộ — <b>cộng vào rồi trừ ra, lợi nhuận tập đoàn không đổi</b>. Nhưng với hai nhà quản lý thì nó là <b>doanh thu của người bán</b> và <b>chi phí của người mua</b>: giá cao thì bên bán đẹp điểm, bên mua xấu điểm, và ngược lại.</p>
+        <p>Vì vậy giá chuyển giao tác động trực tiếp tới <b>quyền ra quyết định, trách nhiệm, thành quả và lợi ích</b> của từng bộ phận lẫn của cả công ty. Chương này nối thẳng với chương 7: đây chính là <b>yếu tố thứ ③ làm méo segment margin</b>.</p>
+      </div>
+      <h3>Bốn mục đích của giá chuyển giao</h3>
+      <ul>
+        <li><b>① Hỗ trợ ra quyết định quản trị hiệu quả</b> — cung cấp thông tin <b>thích hợp</b> giúp nhà quản lý ra quyết định kinh tế đúng, cải thiện khả năng sinh lời của <b>cả bộ phận lẫn toàn công ty</b>.</li>
+        <li><b>② Đánh giá thành quả bộ phận và nhà quản lý</b> — giá chuyển giao là cơ sở đo lợi nhuận bộ phận. <span class="key">Giá chuyển giao không phù hợp → đánh giá sai thành quả quản lý.</span></li>
+        <li><b>③ Bảo toàn quyền tự chủ của nhà quản lý</b> — giữ tính độc lập và trách nhiệm của giám đốc bộ phận trong việc ra quyết định.</li>
+        <li><b>④ Điều phối và phân bổ lợi nhuận giữa các bộ phận / quốc gia</b> — phân bổ lợi nhuận hợp lý, <b>quản trị chi phí thuế</b> và nâng hiệu quả chung của tập đoàn.</li>
+      </ul>
+      <p class="wnote">⚠️ Bốn mục đích này <b>xung đột nhau</b>. Tối ưu thuế (④) thường phá hỏng sự công bằng khi đánh giá quản lý (②); ép giá theo ý công ty mẹ thì mất tự chủ (③). Đề thi hay hỏi đúng chỗ mâu thuẫn này.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C8·2</span> Ba phương pháp xác định giá chuyển giao</summary>
+    <div class="body">
+      <h3>① Cost-based — dựa trên chi phí</h3>
+      <p>Giá chuyển giao xác định theo <b>chi phí thực tế phát sinh của bộ phận bán</b>.</p>
+      <span class="ktx ktx-block">\text{Absorption costing: TP/u}=\text{Mfg cost/u}+\text{Non-mfg cost/u}</span>
+      <span class="ktx ktx-block">\text{Marginal costing: TP/u}=\text{VC/u}+\text{Allocated FC/u}</span>
+      <table>
+        <tr><th>Ưu điểm</th><th>Nhược điểm</th></tr>
+        <tr><td>Dễ tính, đơn giản khi áp dụng · phù hợp khi <b>không có thị trường bên ngoài</b> hoặc khi công ty muốn khuyến khích hợp tác nội bộ.</td><td>Có thể <b>không phản ánh hiệu quả quản lý</b> và <b>làm giảm động lực kiểm soát chi phí</b> (chi phí cao thì cứ chuyển hết sang bên mua) · có thể <b>bóp méo quyết định nội bộ</b> nếu phần chi phí phân bổ quá lớn.</td></tr>
+      </table>
+
+      <h3>② Market-based — dựa trên giá thị trường</h3>
+      <span class="ktx ktx-block">\text{Minimum TP/u}=\text{VC/u}+\text{Opportunity cost/u}</span>
+      <p class="muted"><b>Giá tối thiểu</b> — mức bên <b>bán</b> chấp nhận.</p>
+      <span class="ktx ktx-block">\text{Maximum TP/u}=\text{Current external purchase price/u}</span>
+      <p class="muted"><b>Giá tối đa</b> — mức bên <b>mua</b> chấp nhận.</p>
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Công thức quan trọng nhất chương 8</span>
+        <p><b>Bên bán</b> không bao giờ chịu bán dưới <span class="key">biến phí + phần lợi nhuận đã mất khi phải hy sinh khách hàng ngoài</span>. <b>Bên mua</b> không bao giờ chịu trả cao hơn <span class="key">giá họ mua được ngoài thị trường</span>. Mọi con số nằm <b>giữa hai mốc đó</b> đều làm cả hai bên tốt lên → tập đoàn tốt lên.</p>
+        <p><b>Bẫy số 1:</b> chi phí cơ hội <b>bằng 0</b> nếu bộ phận bán <b>còn công suất nhàn rỗi đủ dùng</b> — khi đó TP tối thiểu chỉ bằng biến phí. Chỉ khi phải <b>cắt bớt doanh số bên ngoài</b> mới có chi phí cơ hội.</p>
+        <p><b>Bẫy số 2:</b> biến phí <b>bán ra ngoài</b> và biến phí <b>chuyển nội bộ</b> thường <b>khác nhau</b> — hoa hồng bán hàng không phát sinh khi chuyển nội bộ.</p>
+      </div>
+      <table>
+        <tr><th>Ưu điểm</th><th>Nhược điểm</th></tr>
+        <tr><td>Phản ánh đúng <b>thành quả hoạt động và lợi ích kinh tế</b> của các bộ phận · thúc đẩy minh bạch và cạnh tranh nội bộ · <b>giảm rủi ro đánh giá thành quả bị bóp méo</b>.</td><td>Khó áp dụng khi <b>không có thị trường bên ngoài</b> hoặc sản phẩm độc quyền / đặc thù công nghệ · có thể gây <b>xung đột lợi ích</b> giữa bên bán và bên mua khi giá thị trường biến động mạnh.</td></tr>
+      </table>
+
+      <h3>③ Negotiated — thương lượng</h3>
+      <span class="ktx ktx-block">\text{TP/u}=\text{Mfg cost/u or VC/u}+\text{Negotiated mark-up/u}</span>
+      <table>
+        <tr><th>Ưu điểm</th><th>Nhược điểm</th></tr>
+        <tr><td>Linh hoạt, cân bằng lợi ích hai bộ phận · khắc phục được một phần hạn chế của hai phương pháp kia · khuyến khích <b>hợp tác và chia sẻ trách nhiệm</b>.</td><td><b>Tốn thời gian</b>, dễ phát sinh xung đột nếu không thoả thuận được · đòi hỏi <b>hệ thống thông tin minh bạch</b> và kỹ năng đàm phán tốt.</td></tr>
+      </table>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Công ty X bán cho Công ty Y (cùng tập đoàn ABC)</span>
+        <table>
+          <tr><td>Giá bán ra ngoài của sản phẩm A</td><td class="num">50 /SP</td></tr>
+          <tr><td>Giá vốn hàng bán (gồm 10 định phí sản xuất)</td><td class="num">30 /SP</td></tr>
+          <tr><td>Chi phí bán hàng &amp; quản lý: hoa hồng 10% giá bán · biến phí khác · định phí</td><td class="num">5 + 2.5 + 7.5 = 15 /SP</td></tr>
+          <tr><td>Sản lượng bán ngoài hiện tại · công suất tối đa</td><td class="num">110,000 · 125,000</td></tr>
+          <tr class="total"><td>Công ty Y muốn mua</td><td class="num res">20,000 SP @ 35</td></tr>
+        </table>
+        <p class="muted">Công ty Y hiện đang mua sản phẩm A <b>bên ngoài với giá 50</b>/SP.</p>
+
+        <div class="step"><span class="n">1</span><div><b>Tách chi phí</b> — chìa khoá của cả bài. Hoa hồng 5/SP <b>không phát sinh</b> khi chuyển nội bộ:
+          <span class="ktx ktx-block">\text{VC external sale}=20+5+2.5=27.5\qquad \text{VC internal transfer}=20+2.5=22.5</span>
+          <span class="ktx ktx-block">\text{Allocated fixed cost}=10+7.5=17.5</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div><b>Cost-based</b>:
+          <span class="ktx ktx-block">\text{Absorption}=30+15=45\qquad \text{Marginal}=22.5+17.5=40</span>
+          Cả hai đều <b>&gt; 35</b> ⇒ theo quy tắc giá dựa trên chi phí, <b>đề xuất bị từ chối</b>.
+        </div></div>
+        <div class="step"><span class="n">3</span><div><b>Market-based</b> — tính chi phí cơ hội:
+          <span class="ktx ktx-block">\text{Spare capacity}=125{,}000-110{,}000=15{,}000</span>
+          <span class="ktx ktx-block">\text{External sales displaced}=20{,}000-15{,}000=5{,}000\ \text{units}</span>
+          <span class="ktx ktx-block">\text{Contribution lost}=5{,}000\times(50-27.5)=5{,}000\times22.5=112{,}500</span>
+          <span class="ktx ktx-block">\text{Opportunity cost per unit transferred}=\dfrac{112{,}500}{20{,}000}=5.625</span>
+        </div></div>
+        <div class="step"><span class="n">4</span><div><b>Khoảng giá chấp nhận được</b>:
+          <span class="ktx ktx-block">\text{TP}_{\min}=22.5+5.625=28.125\qquad \text{TP}_{\max}=50</span>
+          <span class="ktx ktx-block">28.125\le 35\le 50</span>
+          <b>⇒ CHẤP NHẬN.</b>
+        </div></div>
+        <div class="step"><span class="n">5</span><div><b>Ai được gì</b> (giả định tập đoàn ABC chỉ gồm X và Y):</div></div>
+        <table>
+          <tr><th></th><th class="num">Thay đổi lợi nhuận</th><th>Giải thích</th></tr>
+          <tr><td>Công ty X (bên bán)</td><td class="num res">+137,500</td><td>SDĐP nội bộ 20,000 × (35 − 22.5) = 250,000 <b>−</b> SDĐP ngoài mất 112,500</td></tr>
+          <tr><td>Công ty Y (bên mua)</td><td class="num res">+300,000</td><td>Tiết kiệm 20,000 × (50 − 35) = 300,000</td></tr>
+          <tr class="total"><td>Tập đoàn ABC</td><td class="num res">+437,500</td><td>Kiểm tra: 20,000×50 − 20,000×22.5 − 112,500 = 437,500 ✓</td></tr>
+        </table>
+        <div class="step"><span class="n">6</span><div><b>Negotiated</b> — giá 35 chính là một giá thương lượng, đọc theo hai cơ sở:
+          <span class="ktx ktx-block">35=\underbrace{22.5}_{\text{VC}}+12.5\qquad 35=\underbrace{30}_{\text{Mfg cost}}+5</span>
+        </div></div>
+        <p class="wnote"><b>Bài học lớn nhất:</b> cùng một đề xuất 35 — <b>cost-based nói KHÔNG, market-based nói CÓ</b>, mà market-based mới đúng: giao dịch này làm tập đoàn giàu thêm <b>437,500</b>. Giá dựa trên chi phí <b>bắt bên mua gánh cả định phí phân bổ</b> của bên bán, dẫn tới quyết định <b>không tối ưu cho toàn công ty</b>.</p>
+      </div>
+
+      <h3>Hệ quả với thành quả quản lý (theo slide)</h3>
+      <table>
+        <tr><th></th><th>Cost-based</th><th>Market-based</th></tr>
+        <tr><td><b>Bên bán (X)</b></td><td>Chỉ thu hồi đúng chi phí phân bổ <b>40</b>/SP · giá <b>không phản ánh điều kiện thị trường</b> · gần như <b>không có lợi nhuận</b> từ giao dịch nội bộ · <b>làm yếu động lực kiểm soát chi phí</b></td><td>Đưa được <b>cả chi phí lẫn giá thị trường</b> vào quyết định · <b>ghi nhận lợi ích kinh tế</b> của giao dịch nội bộ · hỗ trợ đo lường và đánh giá thành quả <b>đúng hơn</b> · làm cơ sở lập &amp; điều chỉnh chiến lược bộ phận</td></tr>
+        <tr><td><b>Bên mua (Y)</b></td><td>Rất <b>ít ảnh hưởng</b> tới giá được ấn định · có thể muốn <b>mua ngoài</b> nếu giá nội bộ không hấp dẫn · <b>thành quả báo cáo bị chi phối bởi một mức giá họ không kiểm soát được</b></td><td>So sánh được mua ngoài với mua nội bộ · ghi nhận lợi ích kinh tế của giao dịch nội bộ · hỗ trợ đánh giá thành quả đúng hơn</td></tr>
+        <tr><td><b>Tập đoàn</b></td><td>Thành quả bộ phận <b>không phản ánh đúng</b> thành quả quản lý → có thể dẫn tới quyết định <b>không tối ưu cho toàn công ty</b></td><td>Cho <b>bức tranh đầy đủ hơn</b> về lợi ích và thành quả của từng bộ phận lẫn cả công ty</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C8·3</span> Tác động lên đo lường &amp; đánh giá thành quả quản lý</summary>
+    <div class="body">
+      <p>Vẫn là Công ty ABC quen thuộc từ chương 7, nhưng nay bổ sung <b>vốn đầu tư</b> và <b>tỷ suất sinh lợi tối thiểu</b> cho từng bộ phận để tính được <b>ROI và RI</b>.</p>
+      <table>
+        <tr><th>Chỉ tiêu</th><th class="num">Product A</th><th class="num">Product B</th><th class="num">Product C</th></tr>
+        <tr><td>Vốn đầu tư <span class="muted">($'000)</span></td><td class="num">4,000</td><td class="num">6,000</td><td class="num">20,000</td></tr>
+        <tr><td>Tỷ suất sinh lợi tối thiểu</td><td class="num">10%</td><td class="num">10%</td><td class="num">8%</td></tr>
+        <tr><td>Sản lượng · giá bán · biến phí đơn vị</td><td class="num">1,000 · 1,000 · 600</td><td class="num">1,000 · 3,000 · 1,500</td><td class="num">1,000 · 4,000 · 1,800</td></tr>
+        <tr><td>Định phí trực tiếp · lãi vay · thuế TNDN</td><td class="num">200,000 · 100,000 · 10,000</td><td class="num">400,000 · 150,000 · 140,000</td><td class="num">500,000 · 300,000 · 250,000</td></tr>
+        <tr><td>Định phí chung toàn công ty</td><td class="num" colspan="3">1,050,000</td></tr>
+        <tr><td>Vốn ở cấp quản trị công ty · tỷ suất yêu cầu của công ty</td><td class="num" colspan="3">10,000 ($'000) · 6%</td></tr>
+      </table>
+      <p class="wnote">⚠️ Hai lưu ý về số liệu: <b>(a)</b> vốn đầu tư tính bằng <b>nghìn $</b> — nếu hiểu là $4,000 thì ROI sẽ thành 13,000%, vô lý. <b>(b)</b> thuế của sản phẩm B ở đề chương 8 là <b>140,000</b>, còn ở đề chương 7 là 160,000 — dùng đúng số của từng đề.</p>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Câu 1 — Báo cáo bộ phận theo nhà quản lý (chưa có chuyển giao nội bộ)</span>
+        <p>Manager AB phụ trách A và B, Manager C phụ trách C, cả hai <b>chỉ chịu trách nhiệm chi phí hoạt động</b>; giám đốc công ty chịu <b>toàn bộ</b> chi phí.</p>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">Manager AB</th><th class="num">Manager C</th><th class="num">Giám đốc công ty</th></tr>
+          <tr><td>1. Doanh thu</td><td class="num">4,000,000</td><td class="num">4,000,000</td><td class="num">8,000,000</td></tr>
+          <tr><td>2. Biến phí</td><td class="num">2,100,000</td><td class="num">1,800,000</td><td class="num">3,900,000</td></tr>
+          <tr><td>3. Số dư đảm phí</td><td class="num">1,900,000<br>(47.5%)</td><td class="num">2,200,000<br>(55%)</td><td class="num">4,100,000<br>(51.25%)</td></tr>
+          <tr><td>4. Định phí kiểm soát được</td><td class="num">600,000</td><td class="num">500,000</td><td class="num">1,100,000</td></tr>
+          <tr class="total"><td>5. Controllable segment margin</td><td class="num res">1,300,000</td><td class="num res">1,700,000</td><td class="num">3,000,000</td></tr>
+          <tr><td>6. Chi phí do công ty kiểm soát<br><span class="muted">lãi vay 550,000 · thuế 400,000 · định phí chung 1,050,000</span></td><td class="num">—</td><td class="num">—</td><td class="num">2,000,000</td></tr>
+          <tr class="total"><td>7. Lợi nhuận công ty</td><td class="num">—</td><td class="num">—</td><td class="num res">1,000,000</td></tr>
+          <tr><td>8. Vốn đầu tư <span class="muted">($'000)</span></td><td class="num">10,000</td><td class="num">20,000</td><td class="num">40,000</td></tr>
+          <tr><td>9. <b>ROI</b></td><td class="num res">13.0%</td><td class="num res">8.5%</td><td class="num neg">2.5%</td></tr>
+          <tr class="total"><td>10. <b>RI</b> <span class="muted">(10% · 8% · 6%)</span></td><td class="num res">300,000</td><td class="num res">100,000</td><td class="num neg">(1,400,000)</td></tr>
+        </table>
+        <p class="wnote">Vốn của công ty = 10,000 + 20,000 + <b>10,000 vốn ở cấp quản trị</b> = 40,000 ($'000). Kết quả đáng chú ý: <b>cả hai nhà quản lý đều vượt ngưỡng yêu cầu</b> (RI dương), nhưng <b>công ty thì không</b> (RI −1,400,000) — vì định phí chung và vốn ở cấp quản trị không thuộc về ai cả. Đúng tinh thần chương 7: đừng phân bổ định phí chung cho bộ phận.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Câu 2 — Giá chuyển giao tối thiểu cho sản phẩm A</span>
+        <p>Công suất tối đa của A: <b>1,600</b> SP · nhu cầu bên ngoài kỳ tới: <b>1,000</b> SP · Manager C hiện <b>mua A bên ngoài giá 900</b>/SP và cần <b>1,000</b> SP · giá mua nội bộ tối đa chấp nhận được: <b>860</b>/SP.</p>
+        <div class="step"><span class="n">1</span><div>
+          <span class="ktx ktx-block">\text{Spare capacity}=1{,}600-1{,}000=600\ \text{units}</span>
+          <span class="ktx ktx-block">\text{External sales displaced}=1{,}000-600=400\ \text{units}</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>
+          <span class="ktx ktx-block">\text{Contribution lost}=400\times(1{,}000-600)=400\times400=160{,}000</span>
+          <span class="ktx ktx-block">\text{Opportunity cost per unit transferred}=\dfrac{160{,}000}{1{,}000}=160</span>
+        </div></div>
+        <div class="step"><span class="n">3</span><div>
+          <span class="ktx ktx-block">\text{TP}_{\min}=600+160=760\qquad \text{TP}_{\max}=860</span>
+          <span class="ktx ktx-block">760\le 860\le 860</span>
+          <b>⇒ giá đề xuất 860 được chấp nhận.</b>
+        </div></div>
+        <p class="wnote">860 nằm <b>đúng ở mép trên</b> của khoảng → toàn bộ phần lợi ích tăng thêm rơi về <b>bên bán</b>; bên mua chỉ hoà (860 = mức tối đa họ chịu). Đây là ví dụ điển hình cho việc <b>giá chuyển giao phân chia lợi nhuận</b> giữa hai bộ phận như thế nào.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Câu 2 (tiếp) — Báo cáo bộ phận SAU khi chuyển giao nội bộ ở giá 860</span>
+        <p>Sản phẩm A: bán ngoài còn 600 SP, chuyển nội bộ 1,000 SP, sản xuất hết công suất 1,600 SP. Sản phẩm C: biến phí đơn vị giảm từ 1,800 xuống <b>1,760</b> (mua A rẻ hơn 40/SP).</p>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">Manager AB</th><th class="num">Manager C</th><th class="num">Giám đốc công ty</th></tr>
+          <tr><td>3. Số dư đảm phí</td><td class="num">2,000,000<br><span class="muted">(trước: 1,900,000)</span></td><td class="num">2,240,000<br><span class="muted">(trước: 2,200,000)</span></td><td class="num">4,240,000<br><span class="muted">(trước: 4,100,000)</span></td></tr>
+          <tr><td>4. Định phí kiểm soát được</td><td class="num">600,000</td><td class="num">500,000</td><td class="num">1,100,000</td></tr>
+          <tr class="total"><td>5. Controllable segment margin</td><td class="num res">1,400,000</td><td class="num res">1,740,000</td><td class="num">3,140,000</td></tr>
+          <tr class="total"><td>7. Lợi nhuận công ty</td><td class="num">—</td><td class="num">—</td><td class="num res">1,140,000</td></tr>
+          <tr><td>9. ROI</td><td class="num res">14.0%<br><span class="muted">(13.0%)</span></td><td class="num res">8.7%<br><span class="muted">(8.5%)</span></td><td class="num">2.85%<br><span class="muted">(2.5%)</span></td></tr>
+          <tr class="total"><td>10. RI</td><td class="num res">400,000<br><span class="muted">(300,000)</span></td><td class="num res">140,000<br><span class="muted">(100,000)</span></td><td class="num neg">(1,260,000)<br><span class="muted">(−1,400,000)</span></td></tr>
+        </table>
+        <div class="step"><span class="n">✓</span><div>Kiểm tra lợi ích tập đoàn — <b>không cần lập lại cả báo cáo</b>:
+          <span class="ktx ktx-block">1{,}000\times900-1{,}000\times600-160{,}000=140{,}000</span>
+          đúng bằng mức tăng lợi nhuận công ty (1,140,000 − 1,000,000).
+        </div></div>
+        <p class="wnote">Cả ba đều tốt lên — <b>đó là dấu hiệu của một giá chuyển giao đúng</b>. Nếu một bên tốt lên còn bên kia xấu đi mà tổng không đổi thì giá chuyển giao đang <b>chuyển lợi nhuận</b> chứ không <b>tạo ra</b> lợi nhuận. Ở báo cáo này thuế được giữ nguyên theo số đề cho.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C8·4</span> Giá chuyển giao quốc tế trong công ty đa quốc gia</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Khi hai bộ phận nằm ở hai mức thuế suất khác nhau</span>
+        <p>Trong nước, giá chuyển giao chỉ <b>di chuyển lợi nhuận</b> giữa hai bộ phận, tổng không đổi. Nhưng khi hai bộ phận ở <b>hai quốc gia có thuế suất khác nhau</b>, việc di chuyển đó <span class="key">làm thay đổi số thuế thực nộp của cả tập đoàn</span> — lợi nhuận sau thuế của tập đoàn thật sự tăng lên.</p>
+        <p><b>Nguyên tắc một câu:</b> đẩy lợi nhuận <span class="key">RA KHỎI nước thuế cao, VÀO nước thuế thấp</span>. Hàng đi từ nước thuế <b>cao</b> sang nước thuế <b>thấp</b> ⇒ đặt giá chuyển giao <b>THẤP</b>.</p>
+      </div>
+      <h3>Bốn nhóm nội dung</h3>
+      <ul>
+        <li><b>Bối cảnh:</b> công ty đa quốc gia hoạt động ở nhiều nước có <b>thuế suất, quy định và tỷ giá khác nhau</b> → giá chuyển giao ảnh hưởng trực tiếp tới lợi nhuận báo cáo và nghĩa vụ thuế.</li>
+        <li><b>Mục tiêu:</b> tối ưu lợi nhuận toàn cầu · <b>giảm chi phí thuế</b> bằng cách phân bổ lợi nhuận hợp lý giữa các nước · <b>tuân thủ quy định thuế quốc tế</b>, gồm yêu cầu của <b>OECD</b> và <b>BEPS</b>, để giảm rủi ro pháp lý và thuế.</li>
+        <li><b>Tác động lên đo lường thành quả:</b> khó so sánh giữa các công ty con hơn vì khác biệt về <b>tỷ giá, thuế và chính sách giá chuyển giao</b> · các thước đo <b>ROI, RI, EVA có thể phải điều chỉnh</b> để phản ánh đúng thành quả kinh tế thực.</li>
+        <li><b>Thách thức quản trị:</b> cân bằng giữa <b>hiệu quả thuế</b> và <b>đánh giá thành quả quản lý công bằng</b> · duy trì <b>minh bạch và nhất quán</b> trong chính sách giá chuyển giao toàn cầu.</li>
+      </ul>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Tập đoàn ABC đa quốc gia</span>
+        <p><b>Nước X</b> — Manager A phụ trách sản phẩm A và B · thuế suất <b>30%</b> · công suất A tối đa 1,600 SP, cầu bên ngoài 1,000 SP.<br>
+        <b>Nước Y</b> — Manager B phụ trách sản phẩm C · thuế suất <b>20%</b> · trụ sở tập đoàn đặt tại đây · hiện <b>mua A bên ngoài giá 1,000</b>/SP.<br>
+        Vốn: nước X 10,000 · nước Y 20,000 · cấp tập đoàn 10,000 ($'000). Tỷ suất yêu cầu: X 10% · Y 8% · tập đoàn 6%. Định phí chung tập đoàn 1,050,000.</p>
+        <p class="muted"><b>Giả định trình bày:</b> định phí chung của tập đoàn tính vào <b>nước Y</b> vì trụ sở đặt ở đó; ROI và RI tính trên <b>lợi nhuận sau thuế</b> theo đúng thứ tự dòng của mẫu báo cáo.</p>
+
+        <div class="step"><span class="n">Q1</span><div><b>Báo cáo thành quả theo quốc gia — chưa chuyển giao nội bộ</b> (nước Y mua ngoài giá 1,000):</div></div>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">Nước X</th><th class="num">Nước Y</th><th class="num">Tập đoàn</th></tr>
+          <tr><td>1. Doanh thu</td><td class="num">4,000,000</td><td class="num">4,000,000</td><td class="num">8,000,000</td></tr>
+          <tr><td>2. Biến phí</td><td class="num">2,100,000</td><td class="num">1,800,000</td><td class="num">3,900,000</td></tr>
+          <tr><td>3. Số dư đảm phí</td><td class="num">1,900,000</td><td class="num">2,200,000</td><td class="num">4,100,000</td></tr>
+          <tr><td>4. Định phí · lãi vay · định phí chung</td><td class="num">600,000 · 250,000</td><td class="num">500,000 · 300,000 · 1,050,000</td><td class="num">1,100,000 · 550,000 · 1,050,000</td></tr>
+          <tr class="total"><td>5. Lợi nhuận trước thuế</td><td class="num res">1,050,000</td><td class="num res">350,000</td><td class="num res">1,400,000</td></tr>
+          <tr><td>6. Thuế TNDN <span class="muted">(30% · 20%)</span></td><td class="num">315,000</td><td class="num">70,000</td><td class="num">385,000</td></tr>
+          <tr class="total"><td>7. Lợi nhuận sau thuế</td><td class="num res">735,000</td><td class="num res">280,000</td><td class="num res">1,015,000</td></tr>
+          <tr><td>8. ROI</td><td class="num">7.35%</td><td class="num">1.40%</td><td class="num">2.54%</td></tr>
+          <tr><td>9. RI</td><td class="num neg">(265,000)</td><td class="num neg">(1,320,000)</td><td class="num neg">(1,385,000)</td></tr>
+        </table>
+
+        <div class="step"><span class="n">Q2</span><div><b>Nên chọn hướng giá chuyển giao nào để giảm thuế của tập đoàn?</b> Hàng đi <b>từ nước X (30%) sang nước Y (20%)</b>. Mỗi đồng lợi nhuận chuyển từ X sang Y tiết kiệm được <b>30% − 20% = 10%</b> thuế ⇒ <b>đặt giá chuyển giao THẤP</b>, tức chọn <b>market-based ở mép dưới</b> hoặc <b>cost-based</b>, thay vì mép trên 860.</div></div>
+
+        <div class="step"><span class="n">Q3</span><div><b>Giảm giá chuyển giao từ 860 xuống 800</b> cho 1,000 SP:</div></div>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">TP = 860</th><th class="num">TP = 800</th><th class="num">Chênh lệch</th></tr>
+          <tr><td>Nước X — lợi nhuận trước thuế</td><td class="num">1,150,000</td><td class="num">1,090,000</td><td class="num neg">(60,000)</td></tr>
+          <tr><td>Nước X — thuế (30%)</td><td class="num">345,000</td><td class="num">327,000</td><td class="num">(18,000)</td></tr>
+          <tr><td>Nước X — lợi nhuận sau thuế</td><td class="num">805,000</td><td class="num">763,000</td><td class="num neg">(42,000)</td></tr>
+          <tr><td>Nước Y — lợi nhuận trước thuế</td><td class="num">490,000</td><td class="num">550,000</td><td class="num">+60,000</td></tr>
+          <tr><td>Nước Y — thuế (20%)</td><td class="num">98,000</td><td class="num">110,000</td><td class="num">+12,000</td></tr>
+          <tr><td>Nước Y — lợi nhuận sau thuế</td><td class="num">392,000</td><td class="num">440,000</td><td class="num">+48,000</td></tr>
+          <tr><td>Tập đoàn — lợi nhuận trước thuế</td><td class="num">1,640,000</td><td class="num">1,640,000</td><td class="num">0</td></tr>
+          <tr class="total"><td>Tập đoàn — <b>thuế</b></td><td class="num">443,000</td><td class="num">437,000</td><td class="num res">(6,000)</td></tr>
+          <tr class="total"><td>Tập đoàn — <b>lợi nhuận sau thuế</b></td><td class="num">1,197,000</td><td class="num">1,203,000</td><td class="num res">+6,000</td></tr>
+        </table>
+        <div class="step"><span class="n">✓</span><div>Kiểm tra nhanh, không cần lập lại bảng:
+          <span class="ktx ktx-block">\text{Tax saved}=60{,}000\times(30\%-20\%)=6{,}000</span>
+        </div></div>
+        <p class="wnote"><b>Đây là câu chốt của cả chương 8:</b> lợi nhuận <b>trước thuế</b> của tập đoàn <b>không đổi</b> (1,640,000) — giá chuyển giao không tạo ra một đồng giá trị kinh tế nào. Cái duy nhất thay đổi là <b>số thuế</b>. Nhưng cái giá phải trả: Manager A ở nước X thấy lợi nhuận sau thuế <b>giảm 42,000</b>, ROI giảm 8.05% → 7.63%, RI xấu đi — <b>dù họ không làm gì sai</b>. Đó chính là mâu thuẫn giữa mục đích ④ (tối ưu thuế) và mục đích ② (đánh giá công bằng), và là lý do thành quả của Manager A phải được đo bằng <b>chỉ tiêu trước thuế / trước giá chuyển giao áp đặt</b> — nối thẳng về nguyên tắc ① công bằng ở mục C7·2.</p>
+      </div>
+      <p class="wnote">⚠️ Nhắc về pháp lý: chuyển giá để né thuế bị <b>OECD</b> và chương trình <b>BEPS</b> kiểm soát chặt; giá chuyển giao phải chứng minh được theo <b>nguyên tắc giá thị trường (arm's length)</b>. Bài thi thường yêu cầu nêu cả lợi ích thuế <b>lẫn</b> rủi ro tuân thủ.</p>
     </div>
   </details>
 
@@ -2550,7 +3141,88 @@ const BANK = {
      o:["Order receipt time + delivery time","Waiting time + production time","Order receipt time + production time","Production time + delivery time"],a:1,
      e:"Order placed → received (order receipt time) → set up & produced (production lead time = waiting + production time) → delivered (delivery time)."},
   ]},
-  ch7a: { ch:"ch7", name:"Round 15 · Ch7 Responsibility Centres & Segment Reporting", qs:[
+  ch5a: { ch:"ch5", name:"Round 15 · Ch5 Risk, Uncertainty & Expected Values", qs:[
+    {q:"What separates RISK from UNCERTAINTY?",
+     o:["Risk always involves a loss; uncertainty may involve a gain","With risk the probability of occurrence can be calculated statistically; with uncertainty it cannot","Risk applies to the short term, uncertainty to the long term","Risk is measurable in money; uncertainty is not"],a:1,
+     e:"Risk = events whose probability can be calculated statistically and whose frequency is predictable from past records — which is why INSURANCE deals with risk. Uncertain events cannot be predicted with statistical confidence."},
+    {q:"An exam question gives you three scenarios but NO probabilities. Which toolkit applies?",
+     o:["Expected values","Maximin, maximax and minimax regret","Sensitivity analysis only","Simulation with random numbers"],a:1,
+     e:"No probabilities → uncertainty → the decision rules. Probabilities given → risk → expected values. Picking the wrong toolkit costs the whole question."},
+    {q:"A decision maker who acts on the assumption that the worst outcome might occur is…",
+     o:["A risk seeker, using maximax","Risk neutral, using expected values","Risk averse, using maximin","A risk seeker, using minimax regret"],a:2,
+     e:"Risk seeker → interested in the best outcomes however unlikely → maximax. Risk neutral → the most likely outcome → EV. Risk averse → assumes the worst → maximin."},
+    {q:"Omelette Co: fixed costs $20,000, variable cost $2/unit. At a price of $4.40 the worst possible volume is 6,000 units. The worst-case profit is…",
+     o:["$0","$(5,600)","$(1,600)","$8,800"],a:1,
+     e:"6,000 × (4.40 − 2) − 20,000 = 14,400 − 20,000 = (5,600). Compare with price $4.00, whose worst case is exactly breakeven ($0) — that is why a risk-averse manager prefers $4.00."},
+    {q:"Option A: 0.8 chance of $5,000 and 0.2 of $6,000. Option B: 0.1 of $(2,000), 0.2 of $5,000, 0.6 of $7,000, 0.1 of $8,000. Which has the higher EV?",
+     o:["A, at $5,200","B, at $5,800","A, at $5,500","They are equal"],a:1,
+     e:"EV(A) = 4,000 + 1,200 = 5,200. EV(B) = −200 + 1,000 + 4,200 + 800 = 5,800. But B carries a 10% chance of a LOSS while A guarantees at least 5,000 — EV alone does not tell you that."},
+    {q:"Which is NOT a limitation of expected values?",
+     o:["The probabilities used are usually estimates and may be unreliable","They are long-run averages, unsuitable for one-off decisions","They cannot be calculated when more than two outcomes are possible","They assume a risk-neutral attitude and ignore variability"],a:2,
+     e:"EV handles any number of outcomes. The real limitations: estimated probabilities, long-run averages unsuitable for one-off decisions, risk-neutral bias, ignoring people's attitudes to risk, and possibly ignoring the time value of money."},
+    {q:"Why is the expected value of a genuinely one-off decision problematic?",
+     o:["It is mathematically undefined for a single event","The expected value will never actually occur — it is only a weighted average","It always overstates the profit","It requires at least 30 observations to be valid"],a:1,
+     e:"EV indicates what an outcome is likely to be in the long term WITH REPETITION. For a once-only choice between A and B it has severe limitations as a decision rule: the weighted average itself is not one of the possible outcomes."},
+    {q:"Qualitative research is characterised by…",
+     o:["Large samples and structured questionnaires producing numbers","Small samples and unstructured or semi-structured techniques such as in-depth interviews and focus groups","Data collected from a desk without contacting respondents","Counting how many customers buy in each channel"],a:1,
+     e:"Qualitative tells us WHY consumers think, buy or act as they do — small samples, unstructured/semi-structured techniques. Quantitative deals with numbers: what people need, and where, when and how they buy. Desk research = SECONDARY data."},
+  ]},
+  ch5b: { ch:"ch5", name:"Round 16 · Ch5 Decision Rules & Sensitivity", qs:[
+    {q:"Projects D, E, F give worst outcomes of (20), 10 and 85. Under maximin you choose…",
+     o:["D","E","F","Cannot tell without probabilities"],a:2,
+     e:"Maximin = maximise the MINIMUM. The three worst cases are (20), 10 and 85; the biggest of them is 85 → project F."},
+    {q:"With the same table, best outcomes are D 100, E 120, F 85. Under maximax you choose…",
+     o:["F","E","D","F, because it is safest"],a:1,
+     e:"Maximax = maximise the MAXIMUM → E at 120. Note maximin said F and maximax says E — same numbers, different answers, because the two rules encode different attitudes to risk."},
+    {q:"Regret for a given action in a given scenario equals…",
+     o:["Profit for the best action in those circumstances − profit for the action actually chosen","Profit for the action chosen − the lowest profit in that scenario","Expected value − actual profit","The maximum profit in the table − the minimum profit in the table"],a:0,
+     e:"Regret is the opportunity lost by having chosen wrongly. Build the regret table ROW by ROW (per scenario), taking the best figure in that row as the benchmark."},
+    {q:"Maximum regrets are D 105, E 75, F 40. The minimax regret rule selects…",
+     o:["D, because its regret is zero in scenario I","E, the middle option","F, with the smallest maximum regret","Any of them — the rule cannot discriminate"],a:2,
+     e:"Minimax regret = minimise the MAXIMUM regret → F at 40. Both maximin and minimax regret pick F here, while maximax picks E."},
+    {q:"Which pair of criticisms belongs to MAXIMIN?",
+     o:["Over-optimistic; ignores probabilities","Defensive and conservative; ignores probabilities","Requires probabilities; too complex","Only works with two options; ignores fixed costs"],a:1,
+     e:"Maximin is a 'safety first' principle that avoids the worst outcomes without considering opportunities to maximise profit, and it ignores probabilities. Maximax is criticised for ignoring probabilities and being over-optimistic."},
+    {q:"Contribution table: price $10 gives 69.0/57.5/46.0, price $12 gives 68.0/59.5/51.0 and price $14 gives 50.0/45.0/40.0 ($'000) at variable costs of $4/$5/$6. Under maximin the price chosen is…",
+     o:["$10","$12","$14","$10 or $12 — they tie"],a:1,
+     e:"Worst outcome per price: $10 → 46.0, $12 → 51.0, $14 → 40.0. The best of the worst is 51.0 → price $12. (Maximax would pick $10 at 69.0; minimax regret also picks $12, with a maximum regret of only 1.0.)"},
+    {q:"Sensivite: sales $4,000 (2,000 units), materials $2,000, labour $1,000, contribution $1,000, fixed costs $800, profit $200. Which variable is the project MOST sensitive to?",
+     o:["Fixed costs, at 25%","Labour cost, at 20%","Materials cost, at 10%","Sales revenue, at 5%"],a:3,
+     e:"Sensitivity = profit ÷ the item's value. Sales 200/4,000 = 5%; materials 200/2,000 = 10%; labour 200/1,000 = 20%; fixed costs 200/800 = 25%. The SMALLEST percentage is the most sensitive item."},
+    {q:"When calculating the sensitivity of SALES VOLUME, the denominator is…",
+     o:["Sales revenue","Contribution","Variable costs","Fixed costs"],a:1,
+     e:"Volume sensitivity = profit ÷ contribution = 200/1,000 = 20%, because losing a unit costs you its contribution, not its full selling price."},
+  ]},
+  ch5c: { ch:"ch5", name:"Round 17 · Ch5 Decision Trees & Value of Information", qs:[
+    {q:"On a decision tree, a square and a circle represent…",
+     o:["A square = outcome point, a circle = decision point","A square = decision point, a circle = outcome point","A square = the start, a circle = the end","A square = profit, a circle = loss"],a:1,
+     e:"Square = decision point (you choose). Circle = outcome point (chance decides) — probabilities are written only on branches leaving a CIRCLE."},
+    {q:"Rollback analysis means…",
+     o:["Drawing the tree right to left in reverse chronological order","Working from the right-hand side back to the left, calculating EVs at each outcome point","Recalculating the tree after the outcome is known","Discounting all cash flows back to present value"],a:1,
+     e:"Draw the tree LEFT to right in chronological order, but evaluate RIGHT to left. At each circle compute the EV; at each square pick the highest branch and carry that figure further left."},
+    {q:"Beethoven's vylin: full-scale launch after a positive test gives (200) at p 0.2, 200 at p 0.5 and 1,000 at p 0.3 ($'000). Its EV is…",
+     o:["333","360","1,000","236"],a:1,
+     e:"0.2(−200) + 0.5(200) + 0.3(1,000) = −40 + 100 + 300 = 360. Since abandoning yields only 50, the company would launch full scale after a positive test."},
+    {q:"Same example: test marketing costs 100, the response is positive with p 0.6 (worth 360) and negative with p 0.4. If the response is negative, marketing would lose 600 but abandoning yields 50. The EV of 'test market' is…",
+     o:["236","136","216","96"],a:1,
+     e:"After a negative test the company abandons, so that branch is worth +50, not −600. EV at the outcome point = 0.6(360) + 0.4(50) = 236; less the 100 test cost = 136 > 50, so test marketing is worthwhile."},
+    {q:"In that tree, when is the $100,000 test-marketing cost deducted?",
+     o:["From each individual outcome before weighting","Once, from the EV of the whole test-marketing branch","From the abandon branch as well, for consistency","It is ignored because it is a sunk cost"],a:1,
+     e:"Deduct it ONCE at the end, after the EV of the branch has been computed. Deducting it inside each outcome double-counts it, and it never touches the 'abandon now' branch."},
+    {q:"Which is NOT a limitation of decision trees?",
+     o:["The time value of money may not be taken into account","They are unsuitable for complex situations","The probabilities on the branches are only estimates","They cannot handle more than one decision point"],a:3,
+     e:"Two-stage (and multi-stage) trees are exactly how sequential decisions are modelled. The genuine limitations: time value of money, complexity, the highest-EV option possibly carrying the greatest risk, and estimated probabilities."},
+    {q:"Ivor Ore: project A earns 4,000 in strong demand (p 0.3) and (1,000) in weak (p 0.7); project B earns 1,500 and 500. Without any information, which is chosen and at what EV?",
+     o:["A, at 500","B, at 800","A, at 1,200","B, at 1,550"],a:1,
+     e:"EV(A) = 1,200 − 700 = 500. EV(B) = 450 + 350 = 800 → choose B. But if demand turns out strong — a 30% chance — A would have been better."},
+    {q:"Continuing: with perfect information the EV of profit is 1,550. The value of perfect information is…",
+     o:["1,550","750","1,050","350"],a:1,
+     e:"1,550 − 800 = 750. It all comes from one place: 30% of the time you switch from B (1,500) to A (4,000), i.e. 0.3 × 2,500 = 750. Provided the information costs less than 750, it is worth buying."},
+    {q:"Perfect information about demand costs 400. Should Ivor Ore buy it?",
+     o:["No — 400 is more than the 350 EV of the weak-demand branch","Yes — net EV becomes 1,150 versus 800 without it","No — perfect information cannot be bought in practice","Yes, but only if the company is risk averse"],a:1,
+     e:"1,550 − 400 = 1,150 > 800, so buy. The shortcut gives the same answer: cost 400 < value 750. Note perfect information does not make demand stronger — it only stops you choosing wrongly."},
+  ]},
+  ch7a: { ch:"ch7", name:"Round 18 · Ch7 Responsibility Centres & Segment Reporting", qs:[
     {q:"An investment centre differs from a profit centre because it is also responsible for…",
      o:["Revenues as well as costs","Capital investment, and possibly financing","Meeting the group's tax obligations","Preparing the external financial statements"],a:1,
      e:"Cost centre → costs. Revenue centre → revenues. Profit centre → both. Investment centre → profit centre PLUS responsibility for capital investment and possibly financing; it usually contains several profit centres."},
@@ -2585,7 +3257,7 @@ const BANK = {
      o:["Contribution margin; segment margin","Controllable segment margin $3,000,000; profit before tax $1,400,000","Segment margin $2,030,000; profit after tax $980,000","Profit before tax $1,400,000; profit after tax $980,000"],a:1,
      e:"CM 4,100,000 − controllable traceable fixed 1,100,000 = 3,000,000 (Managers AB and C stop here). − common fixed 1,050,000 − interest 550,000 = 1,400,000 PBT (the company manager). − tax 420,000 = 980,000 PAT (the company's own result)."},
   ]},
-  ch7b: { ch:"ch7", name:"Round 16 · Ch7 ROI & its limitations", qs:[
+  ch7b: { ch:"ch7", name:"Round 19 · Ch7 ROI & its limitations", qs:[
     {q:"ROI decomposes into…",
      o:["Margin × Turnover","Turnover × Required rate of return","Margin × Capital employed","Operating income × Turnover"],a:0,
      e:"ROI = (Operating income ÷ Sales) × (Sales ÷ Average operating assets) = Margin × Turnover. DuPont Powder popularised ROI in 1903 to allocate resources across different lines of business."},
@@ -2611,7 +3283,7 @@ const BANK = {
      o:["Total company profit and total company assets","The profit and assets within the manager's responsibility and authority","The profit generated by the activity and all assets it employs","Net profit after tax and capital employed"],a:1,
      e:"For OPERATIONAL performance use the profit generated by the activity and the operating assets it employs; for MANAGERIAL performance narrow both to what the manager actually controls."},
   ]},
-  ch7c: { ch:"ch7", name:"Round 17 · Ch7 RI & EVA", qs:[
+  ch7c: { ch:"ch7", name:"Round 20 · Ch7 RI & EVA", qs:[
     {q:"Residual income is calculated as…",
      o:["Operating income ÷ average operating assets","Operating income − (average operating assets × minimum required rate of return)","NOPAT − (capital employed × WACC)","(Operating income ÷ sales) × (sales ÷ assets)"],a:1,
      e:"That third option is EVA — a refined form of RI using NOPAT and WACC instead of operating income and a required rate."},
@@ -2639,6 +3311,84 @@ const BANK = {
     {q:"Company D will pay a dividend of $0.30 next year, growing at 15% a year; the share price is $5. Under the CDGM the cost of equity is…",
      o:["6%","15%","21%","18.2%"],a:2,
      e:"Ke = D₁/P₀ + g = 0.30/5 + 15% = 6% + 15% = 21%. (The PDGM answer of 18.2% belongs to the Wuhan example, where g = 60% × 17% = 10.2%.)"},
+  ]},
+  ch8a: { ch:"ch8", name:"Round 21 · Ch8 Purposes & Methods", qs:[
+    {q:"A transfer price is…",
+     o:["The price a division charges an external customer","The price charged for products or services transferred between divisions within the same company","The price at which a company acquires a subsidiary","The arm's length price required by the tax authorities"],a:1,
+     e:"It is an internal price. To the group it nets out, but to the two managers it is the seller's REVENUE and the buyer's COST — which is why it changes their measured performance."},
+    {q:"Which is NOT one of the four purposes of transfer pricing?",
+     o:["Supporting effective managerial decision-making","Evaluating divisional and managerial performance","Preserving managerial autonomy","Eliminating the need for segment reports"],a:3,
+     e:"The fourth purpose is coordinating and allocating profits across divisions or countries (tax-cost management). Transfer prices feed segment reports rather than replacing them — they are factor ③ that distorts segment margin in Ch.7."},
+    {q:"Under the cost-based method with ABSORPTION costing, the transfer price per unit equals…",
+     o:["Variable cost per unit + allocated fixed cost per unit","Manufacturing cost per unit + non-manufacturing cost per unit","Variable cost per unit + opportunity cost per unit","The current external purchase price"],a:1,
+     e:"Absorption basis: mfg cost + non-mfg cost. Marginal basis: VC + allocated FC. The last two options are the market-based minimum and maximum."},
+    {q:"The MINIMUM transfer price acceptable to the selling division is…",
+     o:["Total cost per unit","Variable cost per unit + opportunity cost per unit","The external market price","Manufacturing cost + a negotiated mark-up"],a:1,
+     e:"The seller must at least cover its variable cost plus any contribution given up by displacing external sales. The buyer's MAXIMUM is the price it can pay outside. Any figure between the two makes both divisions better off."},
+    {q:"When is the opportunity cost component of the minimum transfer price ZERO?",
+     o:["When the selling division has enough spare capacity to meet the internal demand","When the buying division has no external supplier","When the two divisions are in different countries","When fixed costs are fully absorbed"],a:0,
+     e:"Opportunity cost only arises when external sales must be sacrificed. With enough spare capacity, the minimum transfer price is simply the variable cost of the internal transfer."},
+    {q:"Which is a stated disadvantage of COST-BASED transfer pricing?",
+     o:["It is difficult to calculate","It may fail to reflect managerial efficiency and reduces incentives for cost control","It requires an active external market","Negotiation between divisions is time-consuming"],a:1,
+     e:"Its advantages are simplicity and suitability where no external market exists. Its disadvantages: it may not reflect managerial efficiency, weakens cost-control incentives, and can distort internal decisions if allocated costs are too high."},
+    {q:"Which drawback belongs to NEGOTIATED transfer pricing?",
+     o:["It ignores the buying division's alternatives","Negotiation is time-consuming and conflicts may arise if no agreement is reached","It cannot be used when spare capacity exists","It always produces a price below variable cost"],a:1,
+     e:"Negotiated pricing is flexible and encourages cooperation, but it takes time, can cause conflict, and needs transparent information systems plus negotiation skill."},
+    {q:"Which method is described as reducing the risk of DISTORTED performance evaluation?",
+     o:["Cost-based, because everyone recovers their costs","Market-based, because it reflects actual operating performance and economic benefit","Negotiated, because both parties agree","All three equally"],a:1,
+     e:"Market-based prices reflect real operating performance and economic benefit and promote transparency and internal competition — but they are hard to apply with no external market or a proprietary product."},
+  ]},
+  ch8b: { ch:"ch8", name:"Round 22 · Ch8 Transfer Price Calculations", qs:[
+    {q:"Company X sells at $50. COGS $30 (including $10 fixed mfg); S&A $15 = $5 commission + $2.50 other variable + $7.50 fixed. What is the variable cost of an INTERNAL transfer per unit?",
+     o:["$27.50","$22.50","$20.00","$30.00"],a:1,
+     e:"Variable mfg 20 + other variable S&A 2.50 = 22.50. The $5 sales commission is NOT incurred on an internal transfer — that distinction drives the whole question. External variable cost is 27.50."},
+    {q:"Same data. Capacity 125,000 units, current external sales 110,000, internal demand 20,000. External sales must be cut by…",
+     o:["20,000 units","15,000 units","5,000 units","None — there is enough spare capacity"],a:2,
+     e:"Spare capacity = 125,000 − 110,000 = 15,000. Internal demand 20,000 exceeds it by 5,000 units, which must come out of external sales."},
+    {q:"Continuing: contribution lost per displaced external unit is 50 − 27.50 = $22.50. The opportunity cost per unit TRANSFERRED is…",
+     o:["$22.50","$5.625","$28.125","$112,500"],a:1,
+     e:"Total contribution lost = 5,000 × 22.50 = 112,500, spread over the 20,000 units transferred = $5.625 each. Note the denominator is the units TRANSFERRED, not the units displaced."},
+    {q:"So the acceptable transfer price range for Company X and Company Y is…",
+     o:["$40.00 to $50.00","$28.125 to $50.00","$22.50 to $35.00","$28.125 to $45.00"],a:1,
+     e:"Minimum = 22.50 + 5.625 = 28.125; maximum = the $50 Y currently pays outside. The proposed $35 sits inside the range, so it is acceptable — even though cost-based pricing ($40 or $45) would have rejected it."},
+    {q:"At a transfer price of $35 for 20,000 units, the gain to the GROUP is…",
+     o:["$300,000","$137,500","$437,500","$250,000"],a:2,
+     e:"X gains 250,000 − 112,500 = 137,500; Y saves 20,000 × 15 = 300,000; group = 437,500. Check independently: 20,000×50 avoided purchase − 20,000×22.50 internal VC − 112,500 lost contribution = 437,500."},
+    {q:"ABC Company: Product A has capacity 1,600 units, external demand 1,000 units, price 1,000, variable cost 600. Manager C needs 1,000 units. The minimum transfer price is…",
+     o:["600","760","860","900"],a:1,
+     e:"Spare capacity 600, so 400 external units are displaced; contribution lost = 400 × 400 = 160,000; opportunity cost per transferred unit = 160,000/1,000 = 160. Minimum = 600 + 160 = 760. The maximum is 860, the most Manager C will pay."},
+    {q:"At a transfer price of 860, Manager AB's controllable segment margin and Manager C's both rise. The company's profit rises by…",
+     o:["40,000","100,000","140,000","240,000"],a:2,
+     e:"1,000 × 900 avoided external purchase − 1,000 × 600 internal variable cost − 160,000 lost contribution = 140,000. Profit goes from 1,000,000 to 1,140,000. When a transfer price is right, seller, buyer AND group all improve."},
+    {q:"Why is 860 described as sitting at the very top of the acceptable range?",
+     o:["Because it exceeds the seller's total cost","Because it equals the maximum the buying division will pay, so the seller captures all the extra benefit","Because it equals the external market price of 900","Because it is above the group's required rate of return"],a:1,
+     e:"The range is 760–860. At 860 the buyer is exactly indifferent between buying internally and its own ceiling, so the whole gain from the transfer lands with the selling division. The transfer price DIVIDES the benefit; it does not create it."},
+  ]},
+  ch8c: { ch:"ch8", name:"Round 23 · Ch8 International Transfer Pricing", qs:[
+    {q:"Goods move from Country X (tax 30%) to Country Y (tax 20%). To minimise the group's tax bill the transfer price should be…",
+     o:["As high as possible, to reward the exporting division","As low as possible, to shift profit out of the high-tax country","Equal to full cost, to be neutral","Set by the buying division alone"],a:1,
+     e:"Push profit OUT of the high-tax country and INTO the low-tax one. Goods flowing from high tax to low tax → set a LOW transfer price. Every dollar moved saves the difference in rates."},
+    {q:"Cutting the transfer price from 860 to 800 on 1,000 units moves 60,000 of profit from Country X (30%) to Country Y (20%). The group's tax saving is…",
+     o:["60,000","18,000","12,000","6,000"],a:3,
+     e:"60,000 × (30% − 20%) = 6,000. Country X's tax falls 18,000 and Country Y's rises 12,000; the net saving of 6,000 flows straight to group profit after tax (1,197,000 → 1,203,000)."},
+    {q:"What happens to the GROUP's profit BEFORE tax when the transfer price changes from 860 to 800?",
+     o:["It falls by 60,000","It rises by 6,000","It is unchanged at 1,640,000","It rises by 60,000"],a:2,
+     e:"A transfer price is internal: one division's revenue is the other's cost, so group pre-tax profit is invariant. Transfer pricing MOVES profit, it does not CREATE it — only the tax bill actually changes."},
+    {q:"After the cut to 800, Manager A in Country X sees profit after tax fall by 42,000 and ROI fall from 8.05% to 7.63%. What is the management accounting problem?",
+     o:["Manager A has clearly underperformed and should be replaced","Manager A is penalised for a price set by group tax policy, which conflicts with fairness in performance evaluation","ROI should never be used in multinational groups","Country Y's manager should be penalised instead"],a:1,
+     e:"This is purpose ④ (tax optimisation) colliding with purpose ② (fair performance evaluation), and it breaks principle ① from Ch.7: measure only what the manager controls. Evaluate Manager A before the imposed transfer price, or before tax."},
+    {q:"Why does international transfer pricing make performance comparison between subsidiaries harder?",
+     o:["Because subsidiaries use different accounting software","Because of differences in exchange rates, taxation and transfer pricing policies","Because ROI cannot be calculated outside the home country","Because segment reports are prohibited across borders"],a:1,
+     e:"Those three differences distort reported results, so ROI, RI and EVA may need adjusting to reflect the underlying ECONOMIC performance rather than the reported one."},
+    {q:"Which framework constrains aggressive international transfer pricing?",
+     o:["IFRS 15 and IFRS 16","OECD guidelines and the BEPS programme","The CIMA code of ethics","VAS 21"],a:1,
+     e:"Objectives of international transfer pricing include complying with international tax regulations — OECD and BEPS requirements — to minimise legal and tax risk. Prices must be defensible on an arm's length basis."},
+    {q:"With no internal transfer, Country X earns pre-tax profit 1,050,000 and Country Y 350,000. After transferring Product A internally at 860, group pre-tax profit rises to 1,640,000. The 240,000 increase comes from…",
+     o:["The tax saving from shifting profit to Country Y","Avoiding the external purchase price of 1,000, net of the internal variable cost of 600 and the 160,000 contribution given up","Charging Country Y a higher price than the market","An increase in Product A's external sales"],a:1,
+     e:"1,000 × 1,000 − 1,000 × 600 − 400 × 400 = 240,000. This is a REAL economic gain from internal sourcing, and it exists at any transfer price inside the acceptable range — unlike the 6,000 tax saving, which depends purely on where the price is set."},
+    {q:"A management challenge listed for multinational transfer pricing is to…",
+     o:["Maximise the transfer price in every country","Balance tax efficiency against fair managerial performance evaluation","Eliminate all internal transfers","Report all subsidiaries in a single currency at historical rates"],a:1,
+     e:"The two stated challenges: balance tax efficiency with fair evaluation of managers, and maintain transparency and consistency in the global transfer pricing policy."},
   ]},
 };
 
@@ -2783,6 +3533,64 @@ const SORT_MODES = {
     {s:"Improved by reducing the minimum required rate of return", a:1},
     {s:"The formula contains no minimum required rate of return at all", a:0},
   ]},
+  ch5r: { ch:"ch5", name:"Ch5 · Maximin or Maximax?", L:"Maximin", R:"Maximax", items:[
+    {s:"Maximise the minimum achievable profit", a:0},
+    {s:"Maximise the maximum achievable profit", a:1},
+    {s:"The 'play it safe' basis for decision making", a:0},
+    {s:"Looks for the best possible result", a:1},
+    {s:"The rule a RISK AVERSE decision maker uses", a:0},
+    {s:"The rule a RISK SEEKER uses", a:1},
+    {s:"Criticised as defensive and conservative", a:0},
+    {s:"Criticised as over-optimistic", a:1},
+    {s:"Read the WORST figure in each column, then take the highest", a:0},
+    {s:"Read the BEST figure in each column, then take the highest", a:1},
+    {s:"With projects D (20 worst), E (10 worst), F (85 worst) it picks F", a:0},
+    {s:"With projects D (100 best), E (120 best), F (85 best) it picks E", a:1},
+    {s:"In the contribution table it picks price $12", a:0},
+    {s:"In the contribution table it picks price $10", a:1},
+  ]},
+  ch5d: { ch:"ch5", name:"Ch5 · Quantitative or Qualitative data?", L:"Quantitative", R:"Qualitative", items:[
+    {s:"Deals with numbers", a:0},
+    {s:"Tells us WHY consumers think, buy or act the way they do", a:1},
+    {s:"Tells us how many customers or competitors act in a certain way", a:0},
+    {s:"Carried out on relatively small samples", a:1},
+    {s:"Uses unstructured or semi-structured techniques", a:1},
+    {s:"Focus groups and in-depth individual interviews", a:1},
+    {s:"Tells us where, when and how people buy goods", a:0},
+    {s:"Used for consumer insight and media awareness studies", a:1},
+    {s:"Used in new product development studies", a:1},
+    {s:"Its specific purpose is uncovering thought and opinion", a:1},
+  ]},
+  ch8m: { ch:"ch8", name:"Ch8 · Cost-based or Market-based?", L:"Cost-based", R:"Market-based", items:[
+    {s:"Transfer price = manufacturing cost + non-manufacturing cost", a:0},
+    {s:"Minimum price = variable cost + opportunity cost", a:1},
+    {s:"Maximum price = the current external purchase price", a:1},
+    {s:"Easy to calculate and simple to apply", a:0},
+    {s:"Suitable when there is no external market at all", a:0},
+    {s:"Reflects the actual operating performance of the divisions", a:1},
+    {s:"May reduce the selling division's incentive to control costs", a:0},
+    {s:"Promotes transparency and internal competition", a:1},
+    {s:"Reduces the risk of distorted performance evaluation", a:1},
+    {s:"Hard to apply when the product is proprietary or technologically unique", a:1},
+    {s:"May distort internal decisions if allocated fixed costs are too high", a:0},
+    {s:"Rejects the $35 offer because the allocated cost is $40", a:0},
+    {s:"Accepts the $35 offer because the range is $28.125 to $50", a:1},
+  ]},
+  ch8s: { ch:"ch8", name:"Ch8 · Selling or Buying division?", L:"Selling", R:"Buying", items:[
+    {s:"Sets the MINIMUM acceptable transfer price", a:0},
+    {s:"Sets the MAXIMUM acceptable transfer price", a:1},
+    {s:"Bears the opportunity cost of displaced external sales", a:0},
+    {s:"Compares the internal price with what it can pay outside", a:1},
+    {s:"Records the transfer price as REVENUE", a:0},
+    {s:"Records the transfer price as COST", a:1},
+    {s:"Prefers the transfer price to be as HIGH as possible", a:0},
+    {s:"Prefers the transfer price to be as LOW as possible", a:1},
+    {s:"Company X in the $35 proposal", a:0},
+    {s:"Company Y in the $35 proposal", a:1},
+    {s:"Captures the whole gain when the price is set at 860, the top of the range", a:0},
+    {s:"In Country X (30% tax) when the group lowers the price to shift profit", a:0},
+    {s:"In Country Y (20% tax), the country the profit is shifted INTO", a:1},
+  ]},
 };
 
 /* Flashcards */
@@ -2866,6 +3674,27 @@ const CARDS = [
   {ch:"ch7", f:"Ch7 · The measurement waterfall (Company ABC)", b:"CM 4,100,000 − controllable traceable fixed 1,100,000 = controllable segment margin 3,000,000 ← Managers AB & C stop here. − common fixed 1,050,000 − interest 550,000 = PBT 1,400,000 ← the company manager. − tax 420,000 = PAT 980,000 ← the company's result. Authority decides where you stop."},
   {ch:"ch7", f:"Ch7 · Which centre is measured by what", b:"Cost centre → cost variance (actual − budget). Revenue centre → revenue variance. Profit centre → controllable segment margin (the manager) or segment margin (the operation). Investment centre → ROI · RI · EVA, i.e. profit set against the capital employed."},
   {ch:"ch7", f:"Ch7 · Company S EVA — the numbers", b:"After-tax cost of debt 10%×0.72 = 7.2%; WACC = ½(7.2%) + ½(14%) = 10.6%. Store A: NOPAT 2,160,000 − 19,600,000×10.6% = 82,400. Store B: 4,860,000 − 44,400,000×10.6% = 153,600. Plant: 2,592,000 − 17,000,000×10.6% = 790,000."},
+  {ch:"ch5", f:"Ch5 · Risk vs Uncertainty — and which toolkit", b:"RISK: may or may not occur, but the probability CAN be calculated statistically from past records (which is why insurance deals with risk). UNCERTAINTY: the outcome cannot be predicted with statistical confidence. Probabilities given → expected values. No probabilities → maximin / maximax / minimax regret."},
+  {ch:"ch5", f:"Ch5 · Three risk preferences", b:"Risk seeker: wants the best outcome however small its chance → MAXIMAX. Risk neutral: concerned with the most likely outcome → EXPECTED VALUE. Risk averse: acts as though the worst will happen → MAXIMIN."},
+  {ch:"ch5", f:"Ch5 · Pay-off table (Omelette Co)", b:"Profit = volume × (price − 2) − 20,000. Price 4.00 → 12,000 / 8,000 / 0. Price 4.30 → 12,200 / 8,750 / (1,600). Price 4.40 → 10,000 / 8,800 / (5,600). Risk averse picks 4.00 (worst case breaks even); risk seeker picks 4.30; most-likely basis picks 4.40 by a margin of only 50."},
+  {ch:"ch5", f:"Ch5 · Expected value + its five limitations", b:"EV = Σpx; pick the highest. Limitations: probabilities are estimates · it is a LONG-RUN average, wrong for one-off decisions (the EV will never actually occur) · it assumes risk neutrality and ignores variability · it ignores people's attitudes to risk · it may ignore the time value of money."},
+  {ch:"ch5", f:"Ch5 · Primary/secondary and quantitative/qualitative data", b:"Primary = collected yourself; secondary = 'desk research'. QUANTITATIVE = numbers: how many, and where/when/how people buy. QUALITATIVE = WHY they think, buy or act that way — small samples, unstructured or semi-structured techniques (in-depth interviews, focus groups), used for consumer insight, media awareness and new product development."},
+  {ch:"ch5", f:"Ch5 · The three decision rules on one table (D/E/F)", b:"Worst: D (20), E 10, F 85 → MAXIMIN picks F. Best: D 100, E 120, F 85 → MAXIMAX picks E. Max regret: D 105, E 75, F 40 → MINIMAX REGRET picks F. Same numbers, different answers — the rule encodes the attitude to risk."},
+  {ch:"ch5", f:"Ch5 · Regret — formula and how to build the table", b:"Regret = profit of the BEST action in those circumstances − profit of the action actually chosen. Build it ROW by row (one benchmark per scenario), then take each option's MAXIMUM regret and choose the smallest. Criticisms: maximin is defensive and ignores probabilities; maximax ignores probabilities and is over-optimistic."},
+  {ch:"ch5", f:"Ch5 · Sensitivity analysis — formula and the Sensivite answer", b:"Sensitivity = profit ÷ the item's value. Sales 200/4,000 = 5% · materials 10% · labour 20% · VOLUME 200/1,000 = 20% (denominator is CONTRIBUTION) · fixed costs 25%. Smallest % = most sensitive → the selling price."},
+  {ch:"ch5", f:"Ch5 · Simulation / Monte Carlo", b:"For problems with too many uncertain variables for EV to be meaningful. Values are selected at RANDOM; random numbers are allocated to each possible value IN PROPORTION to its probability (probability 0.1 gets 10% of the numbers). Used for inventory, queuing, scheduling and forecasting."},
+  {ch:"ch5", f:"Ch5 · Decision tree symbols & rollback", b:"SQUARE = decision point (you choose); CIRCLE = outcome point (chance decides, probabilities go on branches leaving a circle). Draw LEFT to right in chronological order, evaluate RIGHT to left ('rollback'): EV at every circle, pick the best branch at every square. Limitations: time value of money, complexity, highest EV may carry the greatest risk, probabilities are estimates."},
+  {ch:"ch5", f:"Ch5 · Beethoven vylin — the rollback numbers", b:"Full-scale after a positive test: 0.2(−200) + 0.5(200) + 0.3(1,000) = 360 > abandon 50 → launch. After a negative test: −600 vs abandon 50 → abandon, so that branch is worth +50. EV at the test outcome point = 0.6(360) + 0.4(50) = 236; less the 100 test cost = 136 > 50 → TEST MARKET. Deduct the 100 once, at the end."},
+  {ch:"ch5", f:"Ch5 · Value of perfect information (Ivor Ore)", b:"Step 1 without info: EV(A) = 500, EV(B) = 800 → choose B. Step 2 with info: 0.7 × 500 (B if weak) + 0.3 × 4,000 (A if strong) = 1,550. Step 3: VOPI = 1,550 − 800 = 750 — all of it from the 30% of times you switch B→A: 0.3 × 2,500. Buy the information if it costs less than 750 (at a cost of 400, net EV 1,150 > 800)."},
+  {ch:"ch8", f:"Ch8 · Transfer price — definition and why it matters", b:"The price charged for products or services transferred between divisions of the SAME company. It nets out for the group but is the seller's revenue and the buyer's cost, so it changes decision-making authority, responsibility, performance and interests. It is factor ③ that distorts segment margin in Ch.7."},
+  {ch:"ch8", f:"Ch8 · Four purposes of transfer pricing", b:"① Support effective managerial decision-making ② evaluate divisional and managerial performance (a bad transfer price → a wrong assessment of the manager) ③ preserve managerial autonomy ④ coordinate and allocate profits across divisions/countries, manage tax cost. They CONFLICT: ④ routinely damages ②."},
+  {ch:"ch8", f:"Ch8 · The three methods and their formulas", b:"COST-BASED: absorption = mfg cost + non-mfg cost; marginal = VC + allocated FC. MARKET-BASED: minimum = VC + opportunity cost; maximum = current external purchase price. NEGOTIATED: mfg cost or VC + a negotiated mark-up."},
+  {ch:"ch8", f:"Ch8 · The two traps in a transfer price question", b:"① Opportunity cost is ZERO while spare capacity covers the internal demand — it only appears once external sales must be sacrificed. ② The variable cost of an internal transfer differs from that of an external sale: sales commission is not incurred internally (22.50 vs 27.50 in the Company X case)."},
+  {ch:"ch8", f:"Ch8 · Company X → Company Y, the full chain", b:"VC internal 22.50, VC external 27.50, allocated FC 17.50. Cost-based: 45 (absorption) or 40 (marginal) → rejects 35. Spare capacity 15,000 vs demand 20,000 → cut 5,000 external × 22.50 = 112,500 lost; ÷ 20,000 = 5.625 opportunity cost. Range 28.125–50 → 35 ACCEPTED. X +137,500, Y +300,000, group +437,500."},
+  {ch:"ch8", f:"Ch8 · ABC Company — minimum transfer price for Product A", b:"Capacity 1,600, external demand 1,000 → spare 600; internal need 1,000 → displace 400 units × (1,000 − 600) = 160,000 lost; ÷ 1,000 transferred = 160. Minimum = 600 + 160 = 760; maximum = 860. At 860 the seller captures the entire gain. Company profit rises 1,000,000 → 1,140,000 (= 900 − 600 per unit × 1,000 − 160,000)."},
+  {ch:"ch8", f:"Ch8 · ABC Company ROI and RI by manager", b:"Capital is in $'000. Manager AB: CSM 1,300,000 on 10,000 → ROI 13%, RI 300,000 (10%). Manager C: 1,700,000 on 20,000 → ROI 8.5%, RI 100,000 (8%). Company: profit 1,000,000 on 40,000 (incl. 10,000 corporate capital) → ROI 2.5%, RI (1,400,000) at 6%. Both managers clear their hurdle; the company does not."},
+  {ch:"ch8", f:"Ch8 · International transfer pricing — the one rule", b:"Shift profit OUT of high-tax countries and INTO low-tax ones. Goods flowing from Country X (30%) to Country Y (20%) → set a LOW transfer price. Cutting 860 → 800 on 1,000 units moves 60,000 and saves 60,000 × (30% − 20%) = 6,000 of tax. Group PRE-TAX profit is unchanged at 1,640,000 — only the tax bill moves."},
+  {ch:"ch8", f:"Ch8 · The cost of tax-driven transfer prices", b:"After the cut to 800, Country X's after-tax profit falls 42,000, ROI 8.05% → 7.63%, RI worsens — though Manager A did nothing wrong. Purpose ④ (tax) collides with purpose ② (fair evaluation) and breaks Ch.7's principle ① (measure only what the manager controls). Constrained by OECD/BEPS and the arm's length principle."},
 ];
 
 /* ============ STATE ============ */
@@ -2889,7 +3718,9 @@ const SUBJECTS={
     ch2:{label:"Ch.2 · Pricing & Profitability"},
     ch3:{label:"Ch.3 · Activity-Based Costing"},
     ch4:{label:"Ch.4 · Suppliers & Customers"},
+    ch5:{label:"Ch.5 · Risk & Uncertainty"},
     ch7:{label:"Ch.7 · Responsibility Centers"},
+    ch8:{label:"Ch.8 · Transfer Pricing"},
   }},
 };
 
