@@ -270,6 +270,9 @@ table td.num,table th.num{text-align:right;font-family:var(--mono);font-size:14p
 table th.num{text-align:right}
 td.res,th.res{background:var(--credit-soft)}
 td.res{font-weight:700;color:var(--credit)}
+/* negative result (a loss) — same emphasis as .res but in the debit colour */
+td.neg,th.neg{background:var(--debit-soft)}
+td.neg{font-weight:700;color:var(--debit)}
 .worked table tr.total td{border-top:2px solid var(--ink);font-weight:700}
 
 /* formula blocks (KaTeX display) */
@@ -1357,6 +1360,650 @@ td.res{font-weight:700;color:var(--credit)}
 
   </div>
 
+  <div class="ch-group" data-ch="ch4">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📕 Chapter 4 — Managing Suppliers &amp; Customers</h3></div>
+
+  <details open>
+    <summary><span class="obj">C4·1</span> Supply chain &amp; supply chain management</summary>
+    <div class="body">
+      <ul>
+        <li><b>Supply chain:</b> the <b>interlinked organisations</b> involved in the creation, distribution and sale of goods or services — it demonstrates material movement from the <b>original supplier</b> through to the <b>ultimate customer</b>.</li>
+        <li><b>Supply chain management (SCM):</b> the management of the <b>key business processes that extend across that supply chain</b>, from original suppliers to ultimate customers.</li>
+        <li><b>eCommerce:</b> using <b>electronic data</b> to conduct business transactions — the main way technology enhances SCM.</li>
+      </ul>
+      <h3>Software used in supply chain management</h3>
+      <table>
+        <tr><th>Abbrev.</th><th>System</th><th>Abbrev.</th><th>System</th></tr>
+        <tr><td>ERP</td><td>Enterprise Resource Planning</td><td>SCM</td><td>Supply Chain Management</td></tr>
+        <tr><td>PS</td><td>Procurement Systems</td><td>IMS</td><td>Inventory Management Systems</td></tr>
+        <tr><td>APS</td><td>Advanced Planning &amp; Scheduling</td><td>MES</td><td>Manufacturing Execution Systems</td></tr>
+        <tr><td>TPS</td><td>Transportation Planning Systems</td><td>TSS</td><td>Transportation Scheduling Systems</td></tr>
+        <tr><td>DP</td><td>Demand Planning</td><td>WMS</td><td>Warehouse Management Systems</td></tr>
+        <tr><td>CRM</td><td>Customer Relationship Management</td><td>SFA</td><td>Sales Force Automation</td></tr>
+      </table>
+      <p class="muted">The chapter has five parts: ① supply chain management ② managing suppliers ③ managing inventory ④ managing customers ⑤ managing time.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C4·2</span> Managing suppliers — relationships, selection &amp; total cost of ownership</summary>
+    <div class="body">
+      <h3>Supplier relationship management — goals map onto strategy</h3>
+      <table>
+        <tr><th>Goal</th><th>Strategy it supports</th></tr>
+        <tr><td>Minimise supplier-related costs</td><td rowspan="2"><b>Low-cost strategy</b></td></tr>
+        <tr><td>Minimise inventory-related costs</td></tr>
+        <tr><td>Enhance product quality</td><td rowspan="2"><b>Differentiation strategy</b></td></tr>
+        <tr><td>Improve production lead time</td></tr>
+      </table>
+      <p>→ All four point the same way: <b>develop and strengthen supplier relationships</b>.</p>
+      <h3>Criteria for selecting a supplier</h3>
+      <p>Price · quality · delivery · <b>supplier's performance history</b> · capacity · communication systems · geographical location. → Then <b>sign a long-term contract with a reputable supplier</b>.</p>
+
+      <h3>Total cost of ownership (TCO) — four cost buckets</h3>
+      <p>TCO = all costs associated with dealing with <b>a particular supplier</b>, not just the invoice price.</p>
+      <table>
+        <tr><th>Cost bucket</th><th>What it includes</th></tr>
+        <tr><td>Costs of <b>purchasing</b></td><td>Cost of materials, ordering inventory, delivery, receiving and inspection</td></tr>
+        <tr><td>Costs of <b>holding</b> inventory (carrying costs)</td><td>Storage, insurance, obsolescence, <b>opportunity cost</b> of holding inventory</td></tr>
+        <tr><td>Costs of <b>poor quality</b></td><td>Rework, scrap, returning defective material to suppliers, downtime caused by low-quality material</td></tr>
+        <tr><td>Costs of <b>delivery failure</b></td><td>Expediting costs, extra labour to receive late/early deliveries, downtime, <b>lost CM from lost sales</b></td></tr>
+      </table>
+      <p class="wnote">⚠️ Exam angle: many of these costs are <b>hidden inside overhead</b> in a traditional costing system even though they are significant and <b>vary between suppliers</b> → they must be surfaced (via ABC) when selecting suppliers.</p>
+
+      <h3>Three levels of supplier activities (buying organisation's view)</h3>
+      <table>
+        <tr><th>Unit level</th><th>Order level</th><th>Supplier level</th></tr>
+        <tr><td>Related to <b>faulty or late delivery</b> → internal &amp; external failure costs.<br><i>Internal:</i> extra machine set-up, rework, scrap. <i>External:</i> replacing a faulty product a customer already bought.</td><td>Related to <b>each order</b> → ordering, receiving &amp; inspecting; processing &amp; paying. Independent of the number of units in the order.</td><td>Related to <b>a contract / the supplier as a whole</b> → quality audits to appraise the supplier's quality processes, R&amp;D to understand the supplier's manufacturing processes.</td></tr>
+      </table>
+
+      <h3>Supplier Performance Index (SPI)</h3>
+      <span class="ktx ktx-block">\text{SPI}=\dfrac{\text{Total supplier activity costs}}{\text{Total purchase price}}</span>
+      <p>Compare SPIs across suppliers to select one. A <b>lower SPI</b> means fewer hidden activity costs per dollar of purchase price → the cheaper invoice price is not always the cheaper supplier.</p>
+
+      <h3>Supplier performance measures</h3>
+      <table>
+        <tr><th>Criterion</th><th>Examples of measures</th></tr>
+        <tr><td>Delivery</td><td>% orders delivered on time · average lead time for delivery</td></tr>
+        <tr><td>Quality</td><td>% orders rejected · achievement of quality certification</td></tr>
+        <tr><td>Cost</td><td>% reduction in price of materials supplied · manufacturing cost reduction targets</td></tr>
+        <tr><td>Organisational change</td><td>Implementation of team structures · adoption of EDI system</td></tr>
+        <tr><td>Relationship</td><td>Supplier satisfaction surveys · number of disputes resolved within 7 days</td></tr>
+        <tr><td>Workplace relations</td><td>Number of days of downtime due to industrial action</td></tr>
+      </table>
+      <p class="muted">Other measures: number of reliable suppliers · number of new suppliers contracted · number of suppliers that improve and innovate products · time to respond to supplier inquiries · timely ordering information provided to suppliers · % of orders placed through e-commerce · reducing the number of suppliers · number of orders expedited quickly.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C4·3</span> Managing inventory — EOQ, reorder point &amp; control levels</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Tồn kho là bài toán đánh đổi 3 loại chi phí</span>
+        <p>Giữ kho <b>nhiều</b> → <span class="key">holding costs</span> tăng (lãi vay, hư hỏng, lỗi thời, kho bãi, bảo hiểm, mất cắp). Giữ kho <b>ít</b> → phải đặt hàng nhiều lần → <span class="key">ordering costs</span> tăng; và rủi ro <span class="key">stockout costs</span> (mất doanh thu, dừng sản xuất, công nhân ngồi chơi). EOQ chính là điểm cân bằng giữa <b>ordering</b> và <b>holding</b>.</p>
+      </div>
+      <h3>Why hold inventories?</h3>
+      <ul>
+        <li>Coping with <b>uncertainties</b> in customer demand and in the production process.</li>
+        <li>Qualifying for <b>discounts</b> available on large orders.</li>
+        <li>Avoiding future <b>price increases</b> in raw materials.</li>
+        <li>Avoiding the costs of placing <b>numerous small orders</b> with suppliers.</li>
+      </ul>
+      <h3>The three cost families</h3>
+      <table>
+        <tr><th>Ordering costs</th><th>Holding (carrying) costs</th><th>Stockout (shortage) costs</th></tr>
+        <tr><td><b>Purchased inventory:</b> finding suitable suppliers, clerical cost of preparing the purchase order, transportation, receiving (unloading &amp; inspecting), processing the invoice, expediting orders.<br><b>Manufactured in-house:</b> preparing the work order, setting up for production, preparing equipment &amp; facilities, wages of idle workers during setup, cost of idle machines during setup, test runs.</td><td>Storage (warehouse), handling, insurance, spoilage and obsolescence, theft, <b>opportunity cost</b> of committing resources to inventory.</td><td>Lost sales (current <b>and future</b>), interrupted production when raw materials are unavailable, wages of idle workers, extra machinery setup costs, costs of expediting, loss of customer goodwill.</td></tr>
+      </table>
+
+      <h3>Four inventory control levels</h3>
+      <p><b>Reorder level (ROP)</b> · <b>Reorder quantity (EOQ)</b> · <b>Minimum level</b> · <b>Maximum level</b>. The two questions they answer: <b>when</b> to reorder, and <b>how much</b> to reorder.</p>
+      <span class="ktx ktx-block">Q=\sqrt{\dfrac{2cd}{h}}</span>
+      <p class="muted"><b>Q</b> = economic order quantity · <b>h</b> = cost of holding one unit for a year · <b>c</b> = cost of ordering one consignment · <b>d</b> = annual demand.</p>
+      <span class="ktx ktx-block">\text{Total annual cost}=\dfrac{d}{Q}\times c+\dfrac{Q}{2}\times h</span>
+      <span class="ktx ktx-block">\text{Reorder point}=\text{Average usage}\times\text{Average lead time}</span>
+      <span class="ktx ktx-block">\text{ROP with safety stock}=\text{Average usage}\times\text{Average lead time}+\text{Safety inventory}</span>
+      <span class="ktx ktx-block">\text{Minimum level}=\text{Reorder level}-(\text{Average usage}\times\text{Average lead time})</span>
+      <span class="ktx ktx-block">\text{Maximum level}=\text{Reorder level}+\text{Reorder quantity}-(\text{Minimum usage}\times\text{Minimum lead time})</span>
+      <p><b>Lead time</b> = for purchased inventory, the period between <b>placing</b> and <b>receiving</b> the purchase order; for finished goods, between placing the work order and completing the goods.<br><b>Safety inventory</b> = extra inventory to cover <b>above-average</b> usage: it increases holding costs but minimises potential stockout costs.</p>
+
+      <div class="worked">
+        <span class="wlabel">Worked example</span>
+        <div class="wtitle">Plastic pellets — EOQ, total cost, reorder point</div>
+        <p>Pellets come in 25 kg bags; <b>4,800 bags</b> are used each year; each bag costs $10. Ordering cost <b>$60</b> per order; annual carrying cost <b>$2.50</b> per bag. Lead time = <b>2 weeks</b>.</p>
+        <div class="step"><span class="n">EOQ</span><div>
+          <span class="ktx ktx-block">Q=\sqrt{\dfrac{2\times 60\times 4{,}800}{2.5}}=\sqrt{230{,}400}=480\ \text{bags}</span>
+        </div></div>
+        <div class="step"><span class="n">Cost</span><div>Ordering + holding, at Q = 480:
+          <span class="ktx ktx-block">\dfrac{4{,}800}{480}\times 60+\dfrac{480}{2}\times 2.5=600+600=1{,}200</span>
+          <span class="wnote">At the EOQ the two halves are <b>equal</b> ($600 = $600) — a fast way to check your answer.</span>
+        </div></div>
+        <div class="step"><span class="n">ROP</span><div>Average weekly usage = 4,800 ÷ 52 ≈ 92.3 bags:
+          <span class="ktx ktx-block">\text{ROP}=92.3\times 2\approx 185\ \text{bags}</span>
+        </div></div>
+        <div class="step"><span class="n">Safety</span><div>If weekly usage fluctuates between <b>86 and 106</b> bags, cover the maximum:
+          <span class="ktx ktx-block">\text{Safety stock}=(106-92.3)\times 2\approx 27\ \text{bags}</span>
+          <span class="ktx ktx-block">\text{ROP}=185+27=212\ \text{bags}\ \ (=106\times 2)</span>
+        </div></div>
+        <div class="step"><span class="n">Min/Max</span><div>
+          <span class="ktx ktx-block">\text{Min}=212-185=27\ \text{bags}</span>
+          <span class="ktx ktx-block">\text{Max}=212+480-(86\times 2)=520\ \text{bags}</span>
+        </div></div>
+      </div>
+
+      <h3>Assumptions underlying EOQ</h3>
+      <ul>
+        <li>Inventory usage / customer demand is <b>known and constant</b>.</li>
+        <li>Ordering costs are known and <b>constant per order</b>.</li>
+        <li>Acquisition cost per unit is constant.</li>
+        <li>The <b>entire order is delivered at one time</b>.</li>
+        <li>Carrying cost is known and constant per unit.</li>
+        <li>On average, <b>one-half</b> of the order quantity is in stock at any one time.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C4·4</span> Just-in-time (JIT)</summary>
+    <div class="body">
+      <ul>
+        <li><b>What it is:</b> a comprehensive system for controlling the flow of manufacturing in a <b>multistage</b> production environment; it simplifies the production process by <b>removing non-value-added activities</b>.</li>
+        <li><b>Non-value-added activity:</b> does not add value to the product from the <b>customer's</b> perspective (or for the business) → can be eliminated.</li>
+        <li><b>Pull system:</b> production and purchasing are driven by the <b>actual demand of the final customer</b> — demand at each stage signals the stage before it (Sales → Packaging → Assembly → Plastic Moulding → Purchasing) → significantly reduces inventory.</li>
+      </ul>
+      <h3>Key features of JIT production</h3>
+      <ul>
+        <li>A <b>pull method</b> of coordinating production between production and purchasing departments.</li>
+        <li>Simplified production processes; purchase of materials and manufacture of sub-assemblies in <b>small lots</b>.</li>
+        <li><b>Quick and inexpensive setups</b> of production machinery.</li>
+        <li>High quality levels for raw materials, components and finished products.</li>
+        <li>Effective <b>preventive maintenance</b> of equipment; flexible work teams.</li>
+      </ul>
+      <h3>Key features of JIT purchasing</h3>
+      <p>Purchase raw materials <b>only as they are needed</b> → avoid costly inventory build-ups. Achieved by: reducing the number of suppliers · entering <b>long-term contracts</b> with preferred suppliers · specifying quality targets in the contract so deliveries need not all be inspected · using e-commerce to order electronically, give suppliers on-line access to inventory files, and pay supplier invoices.</p>
+      <table>
+        <tr><th>Costs of JIT</th><th>Benefits of JIT</th></tr>
+        <tr><td>Increases the risk of <b>inventory shortage</b>; may lead to disrupted production, costly expediting of materials, and lost sales.</td><td>Reduced storage &amp; handling costs, lower insurance, fewer losses from spoilage/obsolescence/theft · eliminates <b>all</b> non-value-added activity, not just excess inventory · improves productivity, manufacturing lead times and quality · customer needs satisfied faster and more effectively.</td></tr>
+      </table>
+      <p class="wnote">Role of the management accountant: JIT requires a range of <b>non-financial</b> performance measures linked to business strategy to supplement the traditional, largely financial measures.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C4·5</span> Managing customers — CRM &amp; customer profitability analysis</summary>
+    <div class="body">
+      <ul>
+        <li><b>CRM:</b> collecting &amp; analysing data to understand customers' behaviour patterns and needs, and developing strong relationships. An effective CRM system → improved customer service, <b>retention</b> of existing customers, <b>acquisition</b> of new ones, more effective marketing &amp; sales → increased sales revenue and customer profitability.</li>
+        <li><b>E-commerce from the customer's perspective:</b> the relationship is electronic; transactions are initiated and processed over the internet; customers avoid the expense of raising and processing purchase orders.</li>
+        <li><b>Customer profitability analysis (CPA):</b> accumulating and comparing the <b>costs of all activities used to support a customer (group)</b> with the <b>revenue generated</b> by that customer (group) — using <b>ABC</b>. Customers can be grouped by size, industry, market or <b>distribution channel</b>.</li>
+      </ul>
+      <h3>How do customers differ?</h3>
+      <table>
+        <tr><th>Differences in revenues</th><th>Differences in costs</th></tr>
+        <tr><td>Different prices (different distribution channels, different discounts) · different sales volumes · different products</td><td>Customisation of products · marketing &amp; selling activities · distribution channels · customer support activities</td></tr>
+      </table>
+      <h3>Why calculate customer profitability?</h3>
+      <ul>
+        <li>Which customers generate the <b>greatest</b> profits — and how do we <b>retain</b> them?</li>
+        <li>Which generate the <b>lowest</b> profits — and what can we do to make them more profitable?</li>
+        <li>Which types of customers should we <b>focus</b> on to maximise profitability?</li>
+        <li>Improves cost performance relative to competitors, gives a different perspective from product profitability, and identifies areas for <b>cost control &amp; cost reduction</b>.</li>
+      </ul>
+      <h3>Hierarchy of customer-driven activities</h3>
+      <p><b>Order level</b> (processing an order, delivering the product) · <b>Customer level</b> (sales calls, handling complaints) · <b>Market level</b> (market research, advertising).</p>
+
+      <div class="worked">
+        <span class="wlabel">Worked example</span>
+        <div class="wtitle">Hardy Saucepans — customer profitability by channel</div>
+        <p>Two products: standard set (price $160, mfg cost $30) and premium set (price $240, mfg cost $60). Three customer groups. Seven customer-driven activities cost <b>$1,166,040</b> in total.</p>
+        <table>
+          <tr><th>Activity driver data</th><th class="num">Direct</th><th class="num">Small ret.</th><th class="num">Large ret.</th></tr>
+          <tr><td>Standard sets sold</td><td class="num">1,800</td><td class="num">600</td><td class="num">3,600</td></tr>
+          <tr><td>Premium sets sold</td><td class="num">1,200</td><td class="num">3,000</td><td class="num">5,800</td></tr>
+          <tr><td>Sales orders</td><td class="num">2,100</td><td class="num">72</td><td class="num">120</td></tr>
+          <tr><td>Deliveries</td><td class="num">2,200</td><td class="num">110</td><td class="num">140</td></tr>
+          <tr><td>Sales calls</td><td class="num">—</td><td class="num">100</td><td class="num">70</td></tr>
+          <tr><td>Complaints</td><td class="num">95</td><td class="num">80</td><td class="num">25</td></tr>
+        </table>
+        <div class="step"><span class="n">1</span><div>Activity rates — total activity cost ÷ total driver volume:
+          <span class="ktx ktx-block">\text{Order processing}=\dfrac{561{,}540}{2{,}292}=245\text{/order}\qquad \text{Delivery}=\dfrac{269{,}500}{2{,}450}=110\text{/delivery}</span>
+          <span class="ktx ktx-block">\text{Sales call}=\dfrac{136{,}000}{170}=800\text{/call}\qquad \text{Complaint}=\dfrac{24{,}000}{200}=120\text{/complaint}</span>
+          <span class="wnote">Market-level costs are <b>not</b> driver-rated: market research $80,000 splits <b>equally</b> between the two retail groups; trade-magazine advertising $70,000 splits <b>29% / 71%</b>; consumer-magazine advertising $25,000 is a <b>direct assignment</b> to direct customers.</span>
+        </div></div>
+        <table>
+          <tr><th>Customer costs</th><th class="num">Direct</th><th class="num">Small ret.</th><th class="num">Large ret.</th></tr>
+          <tr><td>Processing an order</td><td class="num">514,500</td><td class="num">17,640</td><td class="num">29,400</td></tr>
+          <tr><td>Delivering the product</td><td class="num">242,000</td><td class="num">12,100</td><td class="num">15,400</td></tr>
+          <tr><td>Sales calls</td><td class="num">0</td><td class="num">80,000</td><td class="num">56,000</td></tr>
+          <tr><td>Handling complaints</td><td class="num">11,400</td><td class="num">9,600</td><td class="num">3,000</td></tr>
+          <tr><td>Market research</td><td class="num">—</td><td class="num">40,000</td><td class="num">40,000</td></tr>
+          <tr><td>Trade-magazine ads</td><td class="num">—</td><td class="num">20,300</td><td class="num">49,700</td></tr>
+          <tr><td>Consumer-magazine ads</td><td class="num">25,000</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr class="total"><td>Total customer costs</td><td class="num">792,900</td><td class="num">179,640</td><td class="num">193,500</td></tr>
+        </table>
+        <table>
+          <tr><th>Customer profitability</th><th class="num">Direct</th><th class="num">Small ret.</th><th class="num">Large ret.</th><th class="num">Total</th></tr>
+          <tr><td>Sales revenue</td><td class="num">576,000</td><td class="num">816,000</td><td class="num">1,968,000</td><td class="num">3,360,000</td></tr>
+          <tr><td>Cost of goods sold</td><td class="num">126,000</td><td class="num">198,000</td><td class="num">456,000</td><td class="num">780,000</td></tr>
+          <tr><td>Gross margin</td><td class="num">450,000</td><td class="num">618,000</td><td class="num">1,512,000</td><td class="num">2,580,000</td></tr>
+          <tr><td>Customer costs</td><td class="num">792,900</td><td class="num">179,640</td><td class="num">193,500</td><td class="num">1,166,040</td></tr>
+          <tr class="total"><td>Contribution to profits</td><td class="num neg">(342,900)</td><td class="num">438,360</td><td class="num">1,318,500</td><td class="num">1,414,960</td></tr>
+          <tr><td>% contribution</td><td class="num neg">(24%)</td><td class="num">31%</td><td class="num">93%</td><td class="num">100%</td></tr>
+        </table>
+        <p class="wnote">The punchline: <b>direct customers destroy profit</b> — they generate 17% of revenue but soak up <b>2,100 of the 2,292 sales orders</b> and 2,200 of the 2,450 deliveries. Gross margin says they are fine; only <b>customer-level activity costs</b> reveal the loss.</p>
+      </div>
+
+      <h3>Core customer measures</h3>
+      <table>
+        <tr><th>Measure</th><th>Definition</th><th>Example measures</th></tr>
+        <tr><td>Market share</td><td>Proportion of an organisation's sales to total industry sales</td><td>% of sales to major retailers vs total industry sales to those retailers · change in market share each quarter</td></tr>
+        <tr><td>Customer acquisition</td><td>Rate at which the organisation attracts and wins <b>new</b> customers</td><td>Number of new customers · sales to new customers as a proportion of total sales</td></tr>
+        <tr><td>Customer retention</td><td>Rate at which the business <b>retains</b> ongoing relationships</td><td>Sales to existing customers as a proportion of total sales</td></tr>
+        <tr><td>Customer satisfaction</td><td>Satisfaction in terms of specific criteria</td><td>Satisfaction surveys on product reliability, technical support, product features</td></tr>
+        <tr><td>Customer profitability</td><td>Profit attributable to a customer or customer group</td><td>Change in customer profitability per quarter · proportion of loss-making vs profitable customers</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C4·6</span> Managing time — time-based management &amp; break-even time</summary>
+    <div class="body">
+      <p><b>Why time is a driver of both costs and revenue:</b> time dictates the rate at which products are produced and revenue is generated · determines how long resources are tied up during processing · time delays cause a build-up of inventories and carrying costs · time to develop new products decides whether you reach the market first.</p>
+      <p><b>Time-based management</b> = focus on <b>compressing the time</b> taken by all business processes, and treat time as a <b>primary focus</b> for managers' decisions → lower costs and better quality.</p>
+      <h3>Two measures of time</h3>
+      <ul>
+        <li><b>Time to market</b> (new product development time): from identification of the <b>initial concept</b> through to <b>release for sale</b>.</li>
+        <li><b>Break-even time (BET):</b> from identification of the initial concept through to when the product has been introduced <b>and has generated enough profit to pay back the original investment</b>.</li>
+        <li><b>Reliability</b> in meeting scheduled delivery dates, plus the time taken to <b>fulfil a customer order</b>.</li>
+      </ul>
+
+      <div class="worked">
+        <span class="wlabel">Worked example</span>
+        <div class="wtitle">Hardy Saucepans "Super Grill" — break-even time</div>
+        <table>
+          <tr><th></th><th class="num">Initial investment</th><th class="num">Cumulative investment</th><th class="num">Profit</th><th class="num">Yet to be recovered</th></tr>
+          <tr><td>Year 1</td><td class="num">800,000</td><td class="num">800,000</td><td class="num">—</td><td class="num">800,000</td></tr>
+          <tr><td>Year 2</td><td class="num">1,700,000</td><td class="num">2,500,000</td><td class="num">750,000</td><td class="num">1,750,000</td></tr>
+          <tr><td>Year 3 — January</td><td class="num"></td><td class="num"></td><td class="num">265,250</td><td class="num">1,484,750</td></tr>
+          <tr><td>February</td><td class="num"></td><td class="num"></td><td class="num">238,000</td><td class="num">1,246,750</td></tr>
+          <tr><td>March</td><td class="num"></td><td class="num"></td><td class="num">250,200</td><td class="num">996,550</td></tr>
+          <tr><td>April</td><td class="num"></td><td class="num"></td><td class="num">375,000</td><td class="num">621,550</td></tr>
+          <tr><td>May</td><td class="num"></td><td class="num"></td><td class="num">373,000</td><td class="num">248,550</td></tr>
+          <tr class="total"><td>June</td><td class="num"></td><td class="num"></td><td class="num">382,000</td><td class="num res">0</td></tr>
+        </table>
+        <p><b>BET = 2 years 6 months</b> — from the start of Year 1 (initial concept) to the end of June in Year 3, when the cumulative $2,500,000 investment is fully recovered.</p>
+        <p class="wnote">⚠️ Limitation: BET can encourage <b>incremental projects rather than major innovation</b> — projects with lower development costs that return more quickly, easily and predictably beat projects with longer life cycles whose later sales significantly exceed early sales.</p>
+      </div>
+
+      <h3>Time taken to fulfil a customer order</h3>
+      <table>
+        <tr><th>Order placed → received</th><th>Order received → produced</th><th>Order produced → delivered</th></tr>
+        <tr><td><b>Order receipt time</b></td><td><b>Production lead (cycle) time</b> = waiting time + production time</td><td><b>Delivery time</b></td></tr>
+      </table>
+
+      <h3>Managing the drivers of time</h3>
+      <table>
+        <tr><th>Driver</th><th>Management approach</th></tr>
+        <tr><td>Poorly structured order processes</td><td>Value analysis to identify and remove <b>non-value-added</b> activities · continuous improvement · business process re-engineering</td></tr>
+        <tr><td>Bottlenecks in order, production and delivery</td><td>Manage <b>throughput</b> by identifying and resolving bottleneck resources · minimise unpredictability in customer demand</td></tr>
+        <tr><td>Poor quality</td><td>Develop a <b>TQM</b> culture supported by measures of quality costs and quality drivers</td></tr>
+        <tr><td>Inefficient inventory management</td><td>Improve <b>supply chain management</b> to minimise delays from inadequate and poor-quality supplies</td></tr>
+        <tr><td>Poorly structured R&amp;D processes</td><td>Use <b>target costing</b> to manage design &amp; development · ensure <b>value engineering</b> minimises production <i>time</i> as well as cost</td></tr>
+      </table>
+      <p class="wnote">Managing the drivers of time → better time management → better <b>cost</b> management (production lead time even works as an allocation base).</p>
+    </div>
+  </details>
+
+  </div>
+
+  <div class="ch-group" data-ch="ch7">
+  <div class="card" style="padding:14px 22px"><h3 style="margin:0">📘 Chapter 7 — Financial Performance Measurement of Responsibility Centers (ROI · RI · EVA)</h3></div>
+
+  <details open>
+    <summary><span class="obj">C7·1</span> Trung tâm trách nhiệm (Responsibility centres)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Trung tâm trách nhiệm là gì</span>
+        <p><b>Responsibility centre</b> = <span class="key">bất kỳ bộ phận nào của tổ chức mà hiệu quả hoạt động đo lường được</span>, và hiệu quả đó thuộc trách nhiệm trực tiếp của <b>một nhà quản lý cụ thể</b>. Kế toán trách nhiệm là hệ thống <b>tách doanh thu và chi phí về từng vùng trách nhiệm cá nhân</b> để theo dõi và đánh giá từng phần của tổ chức.</p>
+        <p><b>Logic phân loại rất đơn giản:</b> nhà quản lý được giao quyền tới đâu thì chịu trách nhiệm tới đó. Kiểm soát <b>chi phí</b> → cost centre. Kiểm soát <b>doanh thu</b> → revenue centre. Kiểm soát <b>cả hai</b> → profit centre. Kiểm soát cả <b>vốn đầu tư</b> → investment centre.</p>
+        <p>Nhà quản lý nào cũng cần trả lời 3 câu: <i>Nguồn lực của tôi là gì? Nguồn lực đang bị tiêu hao với tốc độ nào? Nguồn lực đang được sử dụng tốt đến đâu?</i></p>
+      </div>
+      <h3>Bốn loại trung tâm trách nhiệm</h3>
+      <table>
+        <tr><th>Trung tâm</th><th>Định nghĩa</th><th>Có thể là</th><th>Thông tin thu thập</th></tr>
+        <tr><td><b>Cost centre</b><br>(chi phí)</td><td>Bộ phận mà <b>chi phí</b> có thể tách riêng được</td><td>Một phòng ban · một máy hoặc nhóm máy · một dự án · một sản phẩm mới · một con người</td><td>Chi phí thực tế − chi phí dự toán = <b>biến động chi phí</b></td></tr>
+        <tr><td><b>Revenue centre</b><br>(doanh thu)</td><td>Bộ phận mà <b>doanh thu</b> có thể tách riêng được</td><td>Phòng ban · sản phẩm · dòng sản phẩm · thương hiệu · dịch vụ</td><td>Doanh thu thực tế − doanh thu dự toán = <b>biến động doanh thu</b></td></tr>
+        <tr><td><b>Profit centre</b><br>(lợi nhuận)</td><td>Bộ phận được giao <b>cả doanh thu lẫn chi phí</b> để đo lợi nhuận; thường <b>gồm nhiều cost centre</b></td><td>Cả một bộ phận (division) · sản phẩm · dòng sản phẩm · thương hiệu · dịch vụ</td><td>Chênh lệch doanh thu trên chi phí → lập kế hoạch lợi nhuận, kiểm soát chi phí &amp; doanh thu, đánh giá quản lý</td></tr>
+        <tr><td><b>Investment centre</b><br>(đầu tư)</td><td>Profit centre <b>cộng thêm</b> trách nhiệm về <b>vốn đầu tư</b> (và có thể cả tài trợ vốn); thường gồm nhiều profit centre</td><td>Bộ phận xác định được chi phí, doanh thu <b>và tài sản</b></td><td>Chi phí, doanh thu &amp; lợi nhuận <b>trong tương quan với giá trị tài sản dài hạn và vốn lưu động</b></td></tr>
+      </table>
+      <p class="wnote">Quyết định đầu tư giá trị lớn thường do <b>quản lý cấp cao</b> nắm; investment centre vì thế là cơ sở kiểm soát ở cấp rất cao. Hiệu quả của nhà quản lý investment centre được đánh giá theo <b>mức lợi nhuận đạt được so với giá trị tài sản / vốn sử dụng</b> để tạo ra lợi nhuận đó.</p>
+      <h3>Vốn đầu tư của investment centre — suy từ bảng cân đối</h3>
+      <span class="ktx ktx-block">\text{Total assets}=\text{Total liabilities}+\text{Owner's equity}</span>
+      <span class="ktx ktx-block">(\text{Current A}-\text{Current L})+\text{Non-current A}=\text{Non-current L}+\text{OE}</span>
+      <span class="ktx ktx-block">\underbrace{\text{Current A}-\text{Current L}}_{\text{Working capital}}+\text{Non-current A}=\text{Capital employed}</span>
+      <p class="wnote">Đây chính là lý do <b>capital employed</b> (dùng cho ROI/EVA) = vốn lưu động + tài sản dài hạn, chứ không phải tổng tài sản.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C7·2</span> Thành quả quản lý vs thành quả hoạt động</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Hai thước đo dễ nhầm nhất chương này</span>
+        <p><b>Managerial performance</b> (thành quả quản lý): kết quả đạt được và <span class="key">mức hiệu quả của NHÀ QUẢN LÝ</span> khi thực thi quyền hạn và trách nhiệm được giao → chỉ tính doanh thu, chi phí, lợi nhuận, tài sản <b>trong tầm kiểm soát của người đó</b>.</p>
+        <p><b>Operational performance</b> (thành quả hoạt động): mức hiệu quả của <span class="key">BẢN THÂN HOẠT ĐỘNG</span> của trung tâm trách nhiệm → tính <b>toàn bộ</b> doanh thu, chi phí, lợi nhuận, tài sản gắn với hoạt động đó.</p>
+        <p><b>Câu chốt để nhớ:</b> một bộ phận có thể <b>hoạt động rất tốt</b> nhưng nếu nhà quản lý không sử dụng nguồn lực hiệu quả thì <b>thành quả quản lý vẫn kém</b> — và ngược lại. Vì vậy khi đánh giá luôn phải tách bạch hai loại.</p>
+      </div>
+      <p>Theo <b>CIMA</b>, có hai cách thông dụng để đo thành quả quản lý: dựa trên <b>lợi nhuận trước thuế</b> hoặc <b>lợi nhuận sau thuế</b>.</p>
+      <h3>Ba nguyên tắc đánh giá</h3>
+      <ul>
+        <li><b>① Công bằng (fairness):</b> chỉ đo những yếu tố <b>nằm trong tầm kiểm soát</b> của nhà quản lý.</li>
+        <li><b>② Phản ánh đầy đủ hoạt động:</b> mỗi trung tâm phải chịu trách nhiệm về <b>toàn bộ</b> doanh thu tạo ra và chi phí phát sinh từ hoạt động của chính nó.</li>
+        <li><b>③ Độc lập trong đánh giá:</b> mỗi trung tâm được xem như <b>một đơn vị kinh doanh độc lập</b>, tự chịu trách nhiệm về doanh thu, chi phí và kết quả của mình như thể là một doanh nghiệp riêng.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C7·3</span> Báo cáo bộ phận (Segment reporting)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — Báo cáo bộ phận lập theo dạng số dư đảm phí</span>
+        <p>Báo cáo bộ phận trình bày và phân tích thành quả của <b>từng trung tâm trách nhiệm</b>. Một "bộ phận" có thể là một cost centre, một phòng ban, một đơn vị kinh doanh, hoặc <b>một nhà quản lý</b>. Báo cáo lập theo <span class="key">contribution margin format</span> và có thể chia theo sản phẩm, khu vực địa lý, khách hàng hoặc <b>cấp quản lý</b>.</p>
+        <p><b>Quy tắc vàng:</b> muốn đánh giá <b>nhà quản lý</b> → chỉ đưa vào những khoản <b>người đó kiểm soát được</b> → dừng ở dòng <span class="key">Controllable segment margin</span>. Muốn đánh giá <b>hoạt động</b> → đưa hết chi phí trực tiếp của bộ phận → dừng ở dòng <span class="key">Segment margin</span>.</p>
+      </div>
+      <h3>Bốn khái niệm chi phí phải phân biệt</h3>
+      <table>
+        <tr><th>Loại chi phí</th><th>Nội dung</th></tr>
+        <tr><td><b>Segment costs</b><br>(chi phí bộ phận)</td><td>Phát sinh <b>trong</b> và <b>gắn trực tiếp</b> với một trung tâm trách nhiệm. Nếu bộ phận có người quản lý cụ thể thì thường nằm trong tầm kiểm soát của người đó; có thể thuộc hoạt động hoặc thuộc chức năng quản lý.</td></tr>
+        <tr><td><b>Common costs</b><br>(chi phí chung)</td><td>Phát sinh <b>ngoài</b> từng bộ phận, phục vụ <b>nhiều bộ phận cùng lúc</b> → nói chung <b>không</b> nhà quản lý riêng lẻ nào kiểm soát được.</td></tr>
+        <tr><td><b>Controllable costs</b></td><td>Chi phí mà nhà quản lý <b>có quyền tác động hoặc ra quyết định</b>.</td></tr>
+        <tr><td><b>Uncontrollable costs</b></td><td>Chi phí nhà quản lý <b>không có quyền</b> tác động.</td></tr>
+      </table>
+      <p class="wnote">⚠️ <b>Bẫy thi:</b> một khoản chi phí có thể <b>kiểm soát được ở cấp quản lý này nhưng không kiểm soát được ở cấp khác</b> — phụ thuộc quyền hạn và trách nhiệm của từng người.</p>
+      <h3>Segment margin &amp; thành quả quản lý</h3>
+      <ul>
+        <li>Segment margin phản ánh thành quả của <b>hoặc</b> nhà quản lý <b>hoặc</b> hoạt động của trung tâm.</li>
+        <li>Segment margin <b>sau khi trừ định phí trực tiếp không kiểm soát được</b> đã vượt ra ngoài tầm ảnh hưởng của nhà quản lý → đánh giá nhà quản lý phải dùng <b>controllable segment margin</b>.</li>
+        <li>Định phí chung <b>không nên phân bổ</b> cho từng trung tâm: nhà quản lý bộ phận không kiểm soát được, và <b>không có tiêu thức phân bổ nào đúng cho mọi trường hợp</b>.</li>
+      </ul>
+      <h3>Ba yếu tố làm méo segment margin</h3>
+      <ul>
+        <li><b>① Bỏ sót chi phí (omission of costs):</b> không ghi nhận chi phí phát sinh <b>trước hoặc sau</b> quá trình sản xuất → bóp méo kết quả bộ phận.</li>
+        <li><b>② Phân bổ chi phí sai (inappropriate cost assignment):</b> ghi nhận / phân bổ theo <b>tiêu thức không phù hợp</b> → sai lệch khả năng sinh lời giữa các trung tâm.</li>
+        <li><b>③ Giá chuyển giao nội bộ (transfer pricing):</b> cách xác định giá chuyển giao <b>trực tiếp</b> ảnh hưởng doanh thu, chi phí và lợi nhuận của từng trung tâm.</li>
+      </ul>
+      <table>
+        <tr><th>Dùng báo cáo bộ phận để…</th><th>Đánh giá thành quả hoạt động</th><th>Đánh giá thành quả quản lý</th></tr>
+        <tr><td>Quyết định</td><td>Ngắn hạn</td><td>Dài hạn</td></tr>
+        <tr><td>Chỉ tiêu dừng lại ở</td><td><b>Contribution margin</b></td><td><b>Segment margin / Controllable segment margin</b></td></tr>
+      </table>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — Công ty ABC: hai báo cáo bộ phận</span>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">Product A</th><th class="num">Product B</th><th class="num">Product C</th></tr>
+          <tr><td>Sản lượng (units)</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+          <tr><td>Giá bán ($/unit)</td><td class="num">1,000</td><td class="num">3,000</td><td class="num">4,000</td></tr>
+          <tr><td>Biến phí ($/unit)</td><td class="num">600</td><td class="num">1,500</td><td class="num">1,800</td></tr>
+          <tr><td>Định phí trực tiếp</td><td class="num">200,000</td><td class="num">400,000</td><td class="num">500,000</td></tr>
+          <tr><td>Chi phí lãi vay</td><td class="num">100,000</td><td class="num">150,000</td><td class="num">300,000</td></tr>
+          <tr><td>Chi phí thuế TNDN</td><td class="num">10,000</td><td class="num">160,000</td><td class="num">250,000</td></tr>
+          <tr><td>Định phí chung toàn công ty</td><td class="num" colspan="3">1,050,000</td></tr>
+        </table>
+        <p>Manager AB phụ trách sản phẩm A và B; Manager C phụ trách sản phẩm C; cả hai <b>chỉ chịu trách nhiệm về chi phí hoạt động</b>.</p>
+
+        <div class="step"><span class="n">BC 1</span><div><b>Theo hoạt động kinh doanh</b> — đánh giá thành quả <b>hoạt động</b> (% tính trên doanh thu):</div></div>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">Product A</th><th class="num">Product B</th><th class="num">Product C</th><th class="num">Công ty ABC</th></tr>
+          <tr><td>1. Doanh thu</td><td class="num">1,000,000</td><td class="num">3,000,000</td><td class="num">4,000,000</td><td class="num">8,000,000</td></tr>
+          <tr><td>2. Biến phí</td><td class="num">600,000</td><td class="num">1,500,000</td><td class="num">1,800,000</td><td class="num">3,900,000</td></tr>
+          <tr><td>3. Số dư đảm phí</td><td class="num">400,000<br>(40%)</td><td class="num">1,500,000<br>(50%)</td><td class="num">2,200,000<br>(55%)</td><td class="num">4,100,000<br>(51.25%)</td></tr>
+          <tr><td>4a. Định phí trực tiếp</td><td class="num">200,000</td><td class="num">400,000</td><td class="num">500,000</td><td class="num">1,100,000</td></tr>
+          <tr><td>4b. Chi phí lãi vay</td><td class="num">100,000</td><td class="num">150,000</td><td class="num">300,000</td><td class="num">550,000</td></tr>
+          <tr><td>4c. Chi phí thuế TNDN</td><td class="num">10,000</td><td class="num">160,000</td><td class="num">250,000</td><td class="num">420,000</td></tr>
+          <tr class="total"><td>5. Segment margin</td><td class="num">90,000<br>(9%)</td><td class="num">790,000<br>(26.3%)</td><td class="num">1,150,000<br>(28.75%)</td><td class="num res">2,030,000</td></tr>
+          <tr><td>6. Định phí chung</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">1,050,000</td></tr>
+          <tr class="total"><td>7. Lợi nhuận hoạt động</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num res">980,000<br>(12.25%)</td></tr>
+        </table>
+
+        <div class="step"><span class="n">BC 2</span><div><b>Theo nhà quản lý</b> — đánh giá thành quả <b>quản lý</b>: lãi vay và thuế <b>không</b> thuộc quyền của Manager AB và C nên bị đẩy lên cấp công ty:</div></div>
+        <table>
+          <tr><th>Chỉ tiêu</th><th class="num">Manager AB</th><th class="num">Manager C</th><th class="num">Giám đốc công ty</th></tr>
+          <tr><td>1. Doanh thu</td><td class="num">4,000,000</td><td class="num">4,000,000</td><td class="num">8,000,000</td></tr>
+          <tr><td>2. Biến phí</td><td class="num">2,100,000</td><td class="num">1,800,000</td><td class="num">3,900,000</td></tr>
+          <tr><td>3. Số dư đảm phí</td><td class="num">1,900,000<br>(47.5%)</td><td class="num">2,200,000<br>(55%)</td><td class="num">4,100,000<br>(51.25%)</td></tr>
+          <tr><td>4. Chi phí kiểm soát được<br>(định phí trực tiếp)</td><td class="num">600,000</td><td class="num">500,000</td><td class="num">1,100,000</td></tr>
+          <tr class="total"><td>5. Controllable segment margin</td><td class="num res">1,300,000<br>(32.5%)</td><td class="num res">1,700,000<br>(42.5%)</td><td class="num">3,000,000<br>(37.5%)</td></tr>
+          <tr><td>6. Chi phí thuộc trách nhiệm giám đốc công ty:<br>lãi vay 550,000 · thuế 420,000 · định phí chung 1,050,000</td><td class="num">—</td><td class="num">—</td><td class="num">2,020,000</td></tr>
+          <tr class="total"><td>7. Lợi nhuận</td><td class="num">—</td><td class="num">—</td><td class="num res">980,000<br>(12.25%)</td></tr>
+        </table>
+        <p class="wnote">Đọc kết quả: theo <b>thành quả quản lý</b>, Manager C tốt hơn (42.5% &gt; 32.5%). Nhưng lưu ý sản phẩm C cũng gánh lãi vay lớn nhất (300,000) — khoản đó <b>không</b> tính cho Manager C vì nằm ngoài quyền hạn. Hai con số cuối cùng bằng nhau (980,000) ở cả hai báo cáo — luôn dùng điều này để kiểm tra bài.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C7·4</span> ROI — Return on Investment</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — ROI và cách "bẻ" ROI thành hai đòn bẩy</span>
+        <p>Đầu những năm 1900 doanh nghiệp chỉ dùng <b>lợi nhuận hoạt động</b> để đánh giá bộ phận. Năm <b>1903, DuPont Powder</b> cần một cách phân bổ nguồn lực hiệu quả giữa các ngành kinh doanh → ROI phổ biến từ đó.</p>
+        <p><span class="key">ROI = Margin × Turnover</span>. Tách như vậy để biết muốn cải thiện thì kéo đòn bẩy nào: <b>margin</b> (bán được giá / tiết kiệm chi phí) hay <b>turnover</b> (một đồng tài sản quay ra bao nhiêu đồng doanh thu).</p>
+      </div>
+      <span class="ktx ktx-block">\text{ROI}=\dfrac{\text{Operating income}}{\text{Average operating assets}}</span>
+      <span class="ktx ktx-block">\text{ROI}=\underbrace{\dfrac{\text{Operating income}}{\text{Sales}}}_{\text{Margin}}\times\underbrace{\dfrac{\text{Sales}}{\text{Average operating assets}}}_{\text{Turnover}}</span>
+      <p><b>Ba cách tăng ROI:</b> ① tăng doanh thu ② giảm chi phí hoạt động ③ giảm tài sản hoạt động.</p>
+      <h3>Chọn đúng "đầu vào" cho ROI</h3>
+      <table>
+        <tr><th>Mục đích đánh giá</th><th>Lợi nhuận dùng</th><th>Tài sản dùng</th></tr>
+        <tr><td>Thành quả <b>hoạt động</b></td><td>Lợi nhuận do hoạt động kinh doanh tạo ra</td><td>Tài sản hoạt động mà hoạt động đó sử dụng</td></tr>
+        <tr><td>Thành quả <b>quản lý</b></td><td>Lợi nhuận <b>thuộc trách nhiệm</b> nhà quản lý</td><td>Tài sản <b>thuộc quyền hạn</b> nhà quản lý</td></tr>
+      </table>
+      <h3>Bốn hạn chế của ROI</h3>
+      <ul>
+        <li><b>① Khó bảo đảm chính xác và công bằng:</b> ROI chỉ phản ánh mặt tài chính, không bao quát hết quyền hạn &amp; trách nhiệm của nhà quản lý.</li>
+        <li><b>② Khuyến khích hành vi ngắn hạn:</b> nhà quản lý có thể <b>từ chối dự án dài hạn có lời</b> nếu nó làm giảm ROI ngắn hạn.</li>
+        <li><b>③ Mất cơ hội tăng trưởng chiến lược:</b> né đầu tư mới vì sợ ảnh hưởng thành tích ngắn hạn.</li>
+        <li><b>④ So sánh không công bằng giữa các đơn vị khác quy mô:</b> đơn vị nhỏ có thể có ROI cao hơn dù <b>lợi nhuận tuyệt đối</b> thấp hơn.</li>
+      </ul>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 1 — Cắt chi phí R&amp;D để "làm đẹp" ROI</span>
+        <p>Bộ phận A: vốn đầu tư <b>90,000</b>; lợi nhuận hoạt động <b>20,000</b>; chi phí R&amp;D hằng năm <b>500</b> (mang lại lợi ích dài hạn qua tăng trưởng doanh thu tương lai); tỷ suất sinh lợi tối thiểu của công ty <b>15%</b>.</p>
+        <div class="step"><span class="n">1</span><div>ROI hiện tại:
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{20{,}000}{90{,}000}=22.2\%</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>Nếu cắt bỏ R&amp;D → chi phí giảm → lợi nhuận tăng đúng bằng 500:
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{20{,}000+500}{90{,}000}=22.8\%&gt;22.2\%</span>
+        </div></div>
+        <div class="step"><span class="n">3</span><div><b>Kết luận:</b> nếu đánh giá nhà quản lý bằng ROI (ví dụ KPI đặt mục tiêu ROI = 22.5%), người đó sẽ <b>cắt R&amp;D</b> vì thành tích — và lương thưởng — trông đẹp hơn ngay lập tức. Hậu quả: doanh nghiệp <b>không thể tăng trưởng trong tương lai</b>.</div></div>
+        <p class="wnote">Lý thuyết mô tả mâu thuẫn giữa <b>nhà quản lý</b> và <b>cổ đông</b> ở đây là <b>agency theory</b> (lý thuyết đại diện). Mức độ mâu thuẫn phụ thuộc công ty <b>tập quyền (centralisation)</b> hay <b>phân quyền (decentralisation)</b> — càng phân quyền, nhà quản lý càng tự quyết định được việc cắt R&amp;D, và người chịu thiệt là cổ đông.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 2 — Từ chối dự án có lời</span>
+        <p>Cơ hội đầu tư mới: vốn <b>15,000</b>, lợi nhuận hoạt động hằng năm <b>3,000</b> → ROI dự án <b>20%</b>. ROI hiện tại của Manager A: <b>22.2%</b>. Tỷ suất yêu cầu: <b>15%</b>.</p>
+        <div class="step"><span class="n">1</span><div>ROI sau khi nhận dự án:
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{20{,}000+3{,}000}{90{,}000+15{,}000}=\dfrac{23{,}000}{105{,}000}=21.9\%</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>ROI <b>giảm</b> từ 22.2% → 21.9% ⇒ nếu chấm điểm bằng ROI, Manager A sẽ <b>từ chối</b> dự án.</div></div>
+        <div class="step"><span class="n">3</span><div>Nhưng với công ty, dự án <b>có lời</b>: 20% &gt; 15% yêu cầu. Giá trị kinh tế tăng thêm bị bỏ lỡ:
+          <span class="ktx ktx-block">3{,}000-15{,}000\times15\%=750</span>
+        </div></div>
+        <p class="wnote">⇒ Quyết định chỉ dựa trên ROI có thể khiến công ty <b>bỏ lỡ cơ hội đầu tư sinh lời</b>, và biến nhà quản lý thành người <b>chỉ nhìn ngắn hạn</b>, hy sinh giá trị kinh tế dài hạn.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 3 — Thanh lý tài sản cố định để đẩy ROI</span>
+        <p>Bộ phận A có TSCĐ <b>20,000</b> đang tạo ROI <b>18%</b> (≈ <b>3,600</b> lợi nhuận hoạt động). ROI chung của bộ phận: 22.2%. Tỷ suất yêu cầu: 15%.</p>
+        <div class="step"><span class="n">1</span><div>Nếu thanh lý nhóm TSCĐ này (bỏ cả lợi nhuận lẫn tài sản):
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{20{,}000-3{,}600}{90{,}000-20{,}000}=\dfrac{16{,}400}{70{,}000}=23.4\%</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>ROI <b>tăng</b> 22.2% → 23.4% ⇒ thành tích nhà quản lý trông <b>tốt hơn</b>.</div></div>
+        <div class="step"><span class="n">3</span><div>Nhưng công ty <b>mất</b> lợi ích kinh tế, vì tài sản đó vẫn sinh lợi trên mức yêu cầu:
+          <span class="ktx ktx-block">3{,}600-20{,}000\times15\%=600</span>
+        </div></div>
+        <p class="wnote">Bản chất: chia lợi nhuận cho một mẫu số nhỏ hơn thì tỷ lệ đẹp hơn, nhưng <b>giá trị tuyệt đối</b> tạo ra lại giảm. Đây là hạn chế kinh điển của ROI.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 4 — So sánh hai nhà quản lý khác quy mô</span>
+        <table>
+          <tr><th></th><th class="num">Manager A</th><th class="num">Manager B</th></tr>
+          <tr><td>Tài sản hoạt động</td><td class="num">90,000</td><td class="num">50,000</td></tr>
+          <tr><td>Lợi nhuận hoạt động</td><td class="num">20,000</td><td class="num">12,500</td></tr>
+          <tr><td>ROI</td><td class="num">22.2%</td><td class="num res">25%</td></tr>
+          <tr class="total"><td>RI (yêu cầu 15%)</td><td class="num res">6,500</td><td class="num">5,000</td></tr>
+        </table>
+        <div class="step"><span class="n">RI</span><div>
+          <span class="ktx ktx-block">\text{RI}_A=20{,}000-90{,}000\times15\%=6{,}500</span>
+          <span class="ktx ktx-block">\text{RI}_B=12{,}500-50{,}000\times15\%=5{,}000</span>
+        </div></div>
+        <p class="wnote"><b>Kết luận:</b> theo ROI thì Manager B giỏi hơn (25% &gt; 22.2%), nhưng theo RI thì Manager A tạo ra <b>nhiều giá trị tuyệt đối hơn</b> ($6,500 &gt; $5,000). ROI một mình <b>bỏ qua quy mô vốn đầu tư</b>.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C7·5</span> RI — Residual Income (lợi nhuận còn lại)</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — RI sửa lỗi gì của ROI</span>
+        <p>RI trả lời câu: <span class="key">sau khi đã "trả tiền thuê vốn" cho công ty, bộ phận còn dư lại bao nhiêu?</span> Vì là con số <b>tuyệt đối</b> (đồng) chứ không phải tỷ lệ, RI khiến nhà quản lý <b>chấp nhận mọi dự án có suất sinh lợi cao hơn mức yêu cầu</b> — kể cả khi dự án đó kéo ROI trung bình xuống.</p>
+        <p><b>Mức sinh lợi tối thiểu yêu cầu (required rate of return) chính là chi phí sử dụng vốn</b> của công ty.</p>
+      </div>
+      <span class="ktx ktx-block">\text{RI}=\text{Operating income}-\bigl(\text{Average operating assets}\times\text{Minimum required rate of return}\bigr)</span>
+      <p><b>Ba cách tăng RI:</b> ① tăng lợi nhuận hoạt động ② giảm tài sản hoạt động mà không làm giảm lợi nhuận ③ giảm tỷ suất sinh lợi yêu cầu (khi hợp lý).</p>
+      <p><b>Chọn đầu vào:</b> đánh giá <b>hoạt động</b> → dùng lợi nhuận &amp; tài sản của bộ phận; đánh giá <b>quản lý</b> → dùng lợi nhuận &amp; tài sản <b>thuộc quyền và trách nhiệm</b> của nhà quản lý.</p>
+      <h3>Ba hạn chế của RI</h3>
+      <ul>
+        <li><b>Khó đo lường:</b> xác định tỷ suất yêu cầu, chi phí gián tiếp, phạm vi trách nhiệm của nhà quản lý đều phức tạp → RI dễ bị bóp méo.</li>
+        <li><b>Thiên vị đầu tư lớn:</b> dự án lớn cho RI tuyệt đối cao hơn <b>ngay cả khi tỷ suất sinh lợi thấp hơn</b>.</li>
+        <li><b>Khó so sánh:</b> là số tuyệt đối nên không phù hợp để so các bộ phận <b>khác quy mô và khác cơ cấu vốn</b>.</li>
+      </ul>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 1 — Các yếu tố tác động RI</span>
+        <p>Bộ phận A: vốn <b>90,000</b>; lợi nhuận hoạt động <b>20,000</b>; tỷ suất yêu cầu <b>15%</b>.</p>
+        <span class="ktx ktx-block">\text{RI}=20{,}000-90{,}000\times15\%=20{,}000-13{,}500=6{,}500</span>
+        <p>RI &gt; 0 ⇒ bộ phận A tạo ra lợi nhuận <b>vượt</b> mức sinh lợi tối thiểu yêu cầu.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 2 — RI và ROI trước cùng một dự án mới</span>
+        <p>Cơ hội đầu tư mới: vốn <b>25,000</b>; lợi nhuận hoạt động hằng năm <b>4,500</b>; tỷ suất yêu cầu <b>15%</b>. Hiện trạng: vốn 90,000 · lợi nhuận 20,000.</p>
+        <div class="step"><span class="n">1</span><div>RI hiện tại: <span class="ktx">20{,}000-90{,}000\times15\%=6{,}500</span></div></div>
+        <div class="step"><span class="n">2</span><div>RI riêng của dự án:
+          <span class="ktx ktx-block">4{,}500-25{,}000\times15\%=4{,}500-3{,}750=750</span>
+        </div></div>
+        <div class="step"><span class="n">3</span><div>RI sau khi nhận dự án: <b>6,500 → 7,250</b> ⇒ <b>nên nhận</b>.</div></div>
+        <div class="step"><span class="n">4</span><div>Trong khi đó ROI lại <b>giảm</b>:
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{24{,}500}{115{,}000}=21.3\%&lt;22.2\%</span>
+        </div></div>
+        <p class="wnote">ROI đẩy nhà quản lý <b>từ chối</b> cơ hội sinh lời; RI đẩy họ ra quyết định <b>làm tăng giá trị chung của công ty</b>.</p>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Tình huống 3 — Thanh lý TSCĐ ảnh hưởng RI ngược chiều ROI</span>
+        <p>Bộ phận A có TSCĐ <b>20,000</b> tạo ROI <b>19%</b> (≈ <b>3,800</b> lợi nhuận). Tỷ suất yêu cầu 15%. RI ban đầu <b>6,500</b>.</p>
+        <div class="step"><span class="n">1</span><div>RI sau khi thanh lý:
+          <span class="ktx ktx-block">(20{,}000-3{,}800)-(90{,}000-20{,}000)\times15\%=16{,}200-10{,}500=5{,}700</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>RI <b>giảm</b> 6,500 → 5,700 (mất 800), trong khi ROI lại <b>tăng</b>:
+          <span class="ktx ktx-block">\text{ROI}=\dfrac{16{,}200}{70{,}000}=23.1\%&gt;22.2\%</span>
+        </div></div>
+        <p class="wnote"><b>Kết luận:</b> ROI tăng nhưng RI và giá trị tài chính thực tạo ra <b>giảm</b>. Nhà quản lý bị chấm điểm chỉ bằng ROI sẽ có động cơ <b>bán đi tài sản đang sinh lời</b>. ⇒ Kế toán quản trị nên dùng <b>RI song song với ROI</b>.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="obj">C7·6</span> EVA — Economic Value Added</summary>
+    <div class="body">
+      <div class="giang">
+        <span class="glabel">🇻🇳 Giảng — EVA là RI "bản nâng cấp"</span>
+        <p>Từ thập niên 1950 xuất hiện các thước đo mới để khắc phục hạn chế của ROI: <b>RI</b> rồi đến <b>EVA</b>. EVA là <span class="key">dạng tinh chỉnh của RI</span>, được <b>Stern Stewart &amp; Co.</b> phổ biến và đăng ký thương hiệu, bắt nguồn từ khái niệm <b>lợi nhuận kinh tế</b> (economic profit).</p>
+        <p>Khác biệt cốt lõi: RI dùng <b>lợi nhuận hoạt động</b> và <b>tỷ suất yêu cầu</b> tự đặt; EVA dùng <b>lợi nhuận sau thuế NOPAT</b> và <b>WACC</b> — chi phí vốn thực tế của cả nợ lẫn vốn chủ. <b>EVA &gt; 0 → tạo ra giá trị; EVA &lt; 0 → phá huỷ giá trị.</b></p>
+      </div>
+      <table>
+        <tr><th>Tiêu chí</th><th>RI (Residual Income)</th><th>EVA (Economic Value Added)</th></tr>
+        <tr><td>Cơ sở lợi nhuận</td><td>Operating income</td><td><b>NOPAT</b> — lợi nhuận hoạt động sau thuế</td></tr>
+        <tr><td>Chi phí vốn</td><td>Tỷ suất sinh lợi tối thiểu yêu cầu</td><td><b>WACC</b> — chi phí vốn bình quân gia quyền</td></tr>
+        <tr><td>Mục đích chính</td><td>Đánh giá thành quả <b>nội bộ</b></td><td>Đánh giá <b>giá trị kinh tế</b> tạo ra</td></tr>
+        <tr><td>Diễn giải</td><td>RI &gt; 0: sinh lợi vượt mức yêu cầu</td><td>EVA &gt; 0: <b>tạo ra giá trị kinh tế</b></td></tr>
+      </table>
+      <h3>Công thức</h3>
+      <span class="ktx ktx-block">\text{EVA}=\text{NOPAT}-\bigl(\text{Capital Employed}\times\text{WACC}\bigr)</span>
+      <span class="ktx ktx-block">\text{NOPAT}=\text{Net profit after tax}+\text{Interest expense}\times(1-T)</span>
+      <span class="ktx ktx-block">\text{Capital Employed}=\text{Total assets}-\text{Non-interest-bearing current liabilities}</span>
+      <span class="ktx ktx-block">\text{WACC}=\dfrac{D}{D+E}\times K_d(1-T)+\dfrac{E}{D+E}\times K_e</span>
+      <p class="muted"><b>D</b> = giá trị thị trường của nợ vay có lãi · <b>E</b> = giá trị thị trường của vốn chủ · <b>K<sub>d</sub></b> = chi phí nợ trước thuế · <b>T</b> = thuế suất · <b>K<sub>d</sub>(1−T)</b> = chi phí nợ sau thuế · <b>K<sub>e</sub></b> = chi phí vốn chủ.</p>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Vì sao phải dùng NOPAT chứ không dùng lợi nhuận sau thuế</span>
+        <table>
+          <tr><th>$ nghìn</th><th class="num">Project A</th><th class="num">Project B</th></tr>
+          <tr><td>Nợ vay (lãi suất 10%)</td><td class="num">0</td><td class="num">400</td></tr>
+          <tr><td>EBIT</td><td class="num">100</td><td class="num">100</td></tr>
+          <tr><td>Chi phí lãi vay</td><td class="num">0</td><td class="num">40</td></tr>
+          <tr><td>Lợi nhuận trước thuế</td><td class="num">100</td><td class="num">60</td></tr>
+          <tr><td>Thuế TNDN (25%)</td><td class="num">25</td><td class="num">15</td></tr>
+          <tr><td>Lợi nhuận sau thuế</td><td class="num">75</td><td class="num">45</td></tr>
+          <tr class="total"><td>NOPAT</td><td class="num res">75</td><td class="num res">75<br><span class="muted">= 45 + 40×(1−0.25)</span></td></tr>
+        </table>
+        <p class="wnote">Hai dự án <b>hoạt động y hệt nhau</b>, chỉ khác cách tài trợ. Lợi nhuận sau thuế nói B kém hơn (45 &lt; 75) — sai. NOPAT <b>cộng lại lá chắn thuế của lãi vay</b> nên cả hai đều bằng 75: EVA đo <b>hiệu quả hoạt động</b>, tách khỏi <b>quyết định tài trợ</b>.</p>
+      </div>
+
+      <h3>Ước tính chi phí vốn chủ (K<sub>e</sub>)</h3>
+      <table>
+        <tr><th>Mô hình</th><th>Công thức</th><th>Khi nào dùng</th></tr>
+        <tr><td><b>HPR</b><br>Holding Period Return</td><td><span class="ktx">K_e=\dfrac{D_1+(P_1-P_0)}{P_0}</span></td><td>Tính suất sinh lợi thực tế nhà đầu tư nhận được trong kỳ nắm giữ</td></tr>
+        <tr><td><b>CDVM</b><br>Constant Dividend Valuation Model</td><td><span class="ktx">K_e=\dfrac{D_1}{P_0}</span></td><td>Cổ tức <b>không đổi</b> mãi mãi</td></tr>
+        <tr><td><b>CDGM</b><br>Constant Dividend Growth Model</td><td><span class="ktx">K_e=\dfrac{D_1}{P_0}+g</span></td><td>Cổ tức tăng <b>đều</b> với tốc độ g</td></tr>
+        <tr><td><b>PDGM</b><br>Ploughback Dividend Growth Model</td><td><span class="ktx">g=b\times\text{ROE}</span>, rồi <span class="ktx">K_e=\dfrac{D_1}{P_0}+g</span></td><td>Suy g từ <b>tỷ lệ lợi nhuận giữ lại</b> (b) và ROE — ít dùng hơn vì cần ước tính cả hai</td></tr>
+      </table>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Ví dụ — CDGM và PDGM</span>
+        <div class="step"><span class="n">CDGM</span><div>Công ty D sẽ trả cổ tức <b>0.30/cp</b> năm tới, cổ tức tăng đều <b>15%</b>/năm, giá cổ phiếu hiện tại <b>5</b>:
+          <span class="ktx ktx-block">K_e=\dfrac{0.30}{5}+15\%=6\%+15\%=21\%</span>
+        </div></div>
+        <div class="step"><span class="n">PDGM</span><div>Wuhan Company trả cổ tức <b>1.20/cp</b> năm tới, ROE dự báo <b>17%</b>, giữ lại <b>60%</b> lợi nhuận, giá cổ phiếu <b>15</b>:
+          <span class="ktx ktx-block">g=60\%\times17\%=10.2\%</span>
+          <span class="ktx ktx-block">K_e=\dfrac{1.20}{15}+10.2\%=8\%+10.2\%=18.2\%</span>
+        </div></div>
+      </div>
+
+      <div class="giang baitap">
+        <span class="glabel">📝 Bài tập — EVA của Công ty S (3 bộ phận)</span>
+        <p>Nợ dài hạn <b>45,000,000</b> lãi suất <b>10%</b> · giá trị thị trường vốn chủ <b>45,000,000</b> (giá trị sổ sách 10,000,000) · chi phí vốn chủ <b>14%</b> · thuế suất <b>28%</b> · nợ ngắn hạn 2,000,000 phân bổ: Store A 400,000 · Store B 600,000 · Nhà máy chế biến 1,000,000.</p>
+        <table>
+          <tr><th>Bộ phận</th><th class="num">EBIT</th><th class="num">Tài sản đầu tư</th></tr>
+          <tr><td>Store A</td><td class="num">3,000,000</td><td class="num">20,000,000</td></tr>
+          <tr><td>Store B</td><td class="num">6,750,000</td><td class="num">45,000,000</td></tr>
+          <tr><td>Nhà máy chế biến</td><td class="num">3,600,000</td><td class="num">18,000,000</td></tr>
+        </table>
+        <div class="step"><span class="n">1</span><div>Chi phí nợ <b>sau thuế</b> (lãi vay được khấu trừ thuế):
+          <span class="ktx ktx-block">K_d(1-T)=10\%\times(1-0.28)=7.2\%</span>
+        </div></div>
+        <div class="step"><span class="n">2</span><div>WACC — dùng <b>giá trị thị trường</b>, tỷ trọng nợ : vốn chủ = 45 : 45:
+          <span class="ktx ktx-block">\text{WACC}=\tfrac{45}{90}\times7.2\%+\tfrac{45}{90}\times14\%=3.6\%+7\%=10.6\%</span>
+        </div></div>
+        <div class="step"><span class="n">3</span><div>NOPAT từng bộ phận = EBIT × (1 − 28%); Capital employed = tài sản − nợ ngắn hạn không chịu lãi:</div></div>
+        <table>
+          <tr><th></th><th class="num">Store A</th><th class="num">Store B</th><th class="num">Nhà máy</th></tr>
+          <tr><td>NOPAT = EBIT × 0.72</td><td class="num">2,160,000</td><td class="num">4,860,000</td><td class="num">2,592,000</td></tr>
+          <tr><td>Capital employed</td><td class="num">19,600,000</td><td class="num">44,400,000</td><td class="num">17,000,000</td></tr>
+          <tr><td>Chi phí vốn = CE × 10.6%</td><td class="num">2,077,600</td><td class="num">4,706,400</td><td class="num">1,802,000</td></tr>
+          <tr class="total"><td>EVA</td><td class="num res">82,400</td><td class="num res">153,600</td><td class="num res">790,000</td></tr>
+        </table>
+        <p class="wnote">Cả ba đều <b>EVA &gt; 0</b> ⇒ đều tạo ra giá trị. Nhưng <b>nhà máy chế biến</b> tạo giá trị lớn nhất dù tài sản nhỏ nhất, còn <b>Store A</b> gần như hoà vốn kinh tế: 82,400 trên 19.6 triệu vốn — chỉ nhỉnh hơn chi phí vốn một chút. Nếu chỉ nhìn EBIT (Store B lớn nhất) sẽ kết luận sai.</p>
+      </div>
+    </div>
+  </details>
+
+  </div>
+
 </section>
 
 <!-- ================= FLASHCARDS ================= -->
@@ -1784,6 +2431,165 @@ const BANK = {
      o:["ABC provides more accurate product costs AND fully complies with GAAP","ABC provides more accurate product costs and CVP analysis, BUT its design and maintenance cost is enormous","ABC always produces higher product costs AND is cheap to implement","ABC eliminates the need for financial accounting AND for cost drivers"],a:1,
      e:"Multi-clause discipline: (a) dies on GAAP; (c) dies twice — ABC can LOWER a product's cost (product Y) and is expensive; (b) pairs a true advantage with a true limitation."},
   ]},
+  ch4a: { ch:"ch4", name:"Round 12 · Ch4 Supply Chain & Suppliers", qs:[
+    {q:"A supply chain is best described as…",
+     o:["The internal departments of one manufacturing plant","The interlinked organisations involved in creating, distributing and selling goods or services","The list of software a firm uses to plan production","The set of customers who buy directly from the factory"],a:1,
+     e:"Supply chain = interlinked ORGANISATIONS; it shows material movement from the original supplier to the ultimate customer. SCM is the management of the key business processes extending across that chain."},
+    {q:"Which is NOT one of the four cost buckets in total cost of ownership (TCO)?",
+     o:["Costs of purchasing","Costs of holding inventory","Costs of poor quality","Costs of advertising to end customers"],a:3,
+     e:"TCO = purchasing + holding (carrying) + poor quality + delivery failure. Advertising is a customer-driven (market-level) cost, not a supplier cost."},
+    {q:"Extra machine set-up, rework and scrap caused by a supplier's faulty delivery are…",
+     o:["Order-level activities → external failure costs","Unit-level activities → internal failure costs","Supplier-level activities → appraisal costs","Order-level activities → internal failure costs"],a:1,
+     e:"Unit-level supplier activities relate to faulty or late delivery. INTERNAL failure = found before the customer (set-up, rework, scrap). EXTERNAL failure = replacing a faulty product the customer already bought."},
+    {q:"Quality audits of a supplier's quality processes and R&D to understand its manufacturing processes are…",
+     o:["Unit-level activities","Order-level activities","Supplier-level activities","Market-level activities"],a:2,
+     e:"Supplier-level activities relate to the contract / the supplier as a whole, independent of how many orders or units are involved."},
+    {q:"The Supplier Performance Index (SPI) is calculated as…",
+     o:["Total purchase price ÷ total supplier activity costs","Total supplier activity costs ÷ total purchase price","(Purchase price + activity costs) ÷ units purchased","Total supplier activity costs ÷ number of orders"],a:1,
+     e:"SPI = total supplier activity costs ÷ total purchase price. Compare SPIs across suppliers — a lower SPI means fewer hidden activity costs per dollar of price."},
+    {q:"Minimising supplier-related and inventory-related costs supports which strategy; enhancing quality and lead time supports which?",
+     o:["Low-cost strategy; differentiation strategy","Differentiation strategy; low-cost strategy","Both support low-cost strategy","Both support differentiation strategy"],a:0,
+     e:"Cost goals → low-cost strategy. Quality and production lead time goals → differentiation strategy. All four lead to developing and strengthening supplier relationships."},
+    {q:"Why must supplier costs be surfaced before selecting a supplier?",
+     o:["Accounting standards require suppliers to be ranked by TCO","They are hidden in overhead under traditional costing, though significant and varying between suppliers","They are always larger than the purchase price","Auditors will not sign off the accounts otherwise"],a:1,
+     e:"Many TCO components hide inside overhead in a traditional costing system even though they are significant and vary between suppliers → they must be considered when selecting suppliers."},
+    {q:"'Number of disputes between suppliers and the organisation resolved within 7 days' measures which supplier criterion?",
+     o:["Delivery","Quality","Relationship","Workplace relations"],a:2,
+     e:"Relationship measures = supplier satisfaction surveys and disputes resolved within 7 days. Workplace relations = days of downtime due to industrial action."},
+  ]},
+  ch4b: { ch:"ch4", name:"Round 13 · Ch4 Inventory & JIT", qs:[
+    {q:"4,800 bags used per year, $60 to place an order, $2.50 annual carrying cost per bag. EOQ =",
+     o:["240 bags","480 bags","960 bags","1,200 bags"],a:1,
+     e:"Q = √(2cd/h) = √(2×60×4,800 ÷ 2.5) = √230,400 = 480 bags."},
+    {q:"At the EOQ of 480 bags, the total annual cost of ordering and holding is…",
+     o:["$600","$1,200","$2,400","$4,800"],a:1,
+     e:"(4,800÷480)×60 + (480÷2)×2.5 = 600 + 600 = 1,200. At the EOQ the ordering half and the holding half are always EQUAL — use it to check your answer."},
+    {q:"Lead time is 2 weeks and annual usage is 4,800 bags (52 weeks). The reorder point WITHOUT safety stock is about…",
+     o:["92 bags","185 bags","212 bags","480 bags"],a:1,
+     e:"ROP = average usage × average lead time = (4,800÷52) × 2 ≈ 92.3 × 2 ≈ 185 bags."},
+    {q:"If weekly usage fluctuates between 86 and 106 bags, the reorder point becomes…",
+     o:["185 bags","198 bags","212 bags","520 bags"],a:2,
+     e:"Safety stock = (106 − 92.3) × 2 ≈ 27 bags, so ROP = 185 + 27 = 212 — which is simply maximum usage × lead time = 106 × 2."},
+    {q:"Maximum inventory control level equals…",
+     o:["Reorder level + reorder quantity − (minimum usage × minimum lead time)","Reorder level − (average usage × average lead time)","Reorder quantity + safety inventory","Average usage × maximum lead time"],a:0,
+     e:"Max = ROP + reorder quantity − (min usage × min lead time) = 212 + 480 − 172 = 520 bags. The formula in option (b) is the MINIMUM control level."},
+    {q:"Which is NOT an assumption underlying the EOQ model?",
+     o:["Demand is known and constant","The entire order is delivered at one time","Carrying cost is known and constant per unit","Stockout costs are known and included in the model"],a:3,
+     e:"EOQ balances ORDERING and HOLDING costs only. Its assumptions: constant demand, constant ordering cost per order, constant acquisition cost, whole order delivered at once, constant carrying cost, and on average half the order quantity in stock."},
+    {q:"JIT is a 'pull system'. What does that mean?",
+     o:["Production is scheduled from a long-term forecast and pushed to the next stage","Production and purchasing are driven by the actual demand of the final customer","Suppliers pull inventory back when quality fails","Managers pull resources from bottleneck departments"],a:1,
+     e:"Demand at each stage signals the stage before it (Sales → Packaging → Assembly → Moulding → Purchasing), which significantly reduces inventory."},
+    {q:"The main COST (risk) of adopting JIT is…",
+     o:["Higher storage and insurance costs","Increased risk of inventory shortage → disrupted production, expediting costs, lost sales","More non-value-added activities in production","Longer manufacturing lead times"],a:1,
+     e:"JIT's benefits are lower storage/handling/insurance, less spoilage and obsolescence, better productivity and lead times. Its cost is the shortage risk from holding almost no buffer."},
+  ]},
+  ch4c: { ch:"ch4", name:"Round 14 · Ch4 Customers & Time", qs:[
+    {q:"Customer profitability analysis compares…",
+     o:["Selling price with manufacturing cost for each product","The costs of all activities used to support a customer group with the revenue that group generates","Actual customer costs with budgeted customer costs","Gross margin per channel with the industry average"],a:1,
+     e:"CPA uses ABC to accumulate the costs of all customer-supporting activities and compares them with the revenue from that customer (group). Customers may be grouped by size, industry, market or distribution channel."},
+    {q:"In the customer-driven activity hierarchy, 'sales calls' and 'handling customer complaints' are…",
+     o:["Order-level activities","Customer-level activities","Market-level activities","Unit-level activities"],a:1,
+     e:"Order level = processing an order, delivering the product. Customer level = sales calls, handling complaints. Market level = market research, advertising."},
+    {q:"Hardy Saucepans: direct customers produced a gross margin of $450,000 but customer costs of $792,900. Their contribution to company profits was…",
+     o:["+$450,000 (32%)","−$342,900 (−24%)","+$438,360 (31%)","−$792,900 (−56%)"],a:1,
+     e:"450,000 − 792,900 = (342,900), i.e. −24% of the company's total $1,414,960. Small retailers +438,360 (31%) and large retailers +1,318,500 (93%) carry the company."},
+    {q:"Why are Hardy's direct customers unprofitable despite a healthy gross margin?",
+     o:["They pay a lower selling price per set","They absorb 2,100 of the 2,292 sales orders and 2,200 of the 2,450 deliveries","They buy only the low-margin standard set","Market research is charged entirely to them"],a:1,
+     e:"Order-level activity costs sink them: order processing $514,500 + delivery $242,000. Gross margin looks fine — only customer-level activity costs reveal the loss. (Market research goes to the two RETAIL groups.)"},
+    {q:"'Sales to existing customers as a proportion of total sales' measures…",
+     o:["Market share","Customer acquisition","Customer retention","Customer satisfaction"],a:2,
+     e:"Retention = the rate at which the business maintains ongoing relationships. Acquisition uses the number of NEW customers and sales to NEW customers as a proportion of total sales."},
+    {q:"Break-even time (BET) is measured from…",
+     o:["The start of production until the first profitable month","The identification of the initial concept until the product has generated enough profit to repay the original investment","The release of the product for sale until cumulative sales exceed fixed costs","The identification of the initial concept until the product is released for sale"],a:1,
+     e:"Option (d) is TIME TO MARKET. BET goes further: concept → launch → enough profit to pay back the original investment."},
+    {q:"Super Grill: $800,000 invested in year 1 and $1,700,000 in year 2, with the cumulative $2,500,000 fully recovered by the end of June in year 3. BET =",
+     o:["2 years","2 years 6 months","3 years","3 years 6 months"],a:1,
+     e:"Investment yet to be recovered falls to zero at June of year 3 — 30 months from the start of year 1."},
+    {q:"Production lead (cycle) time consists of…",
+     o:["Order receipt time + delivery time","Waiting time + production time","Order receipt time + production time","Production time + delivery time"],a:1,
+     e:"Order placed → received (order receipt time) → set up & produced (production lead time = waiting + production time) → delivered (delivery time)."},
+  ]},
+  ch7a: { ch:"ch7", name:"Round 15 · Ch7 Responsibility Centres & Segment Reporting", qs:[
+    {q:"An investment centre differs from a profit centre because it is also responsible for…",
+     o:["Revenues as well as costs","Capital investment, and possibly financing","Meeting the group's tax obligations","Preparing the external financial statements"],a:1,
+     e:"Cost centre → costs. Revenue centre → revenues. Profit centre → both. Investment centre → profit centre PLUS responsibility for capital investment and possibly financing; it usually contains several profit centres."},
+    {q:"Which statement about controllable costs is correct?",
+     o:["A cost is either controllable or uncontrollable, regardless of who is being evaluated","A cost may be controllable at one management level but uncontrollable at another","Common costs are controllable by the segment manager who benefits most","All segment costs are uncontrollable by definition"],a:1,
+     e:"Controllability depends on the manager's authority and responsibility. Common costs are incurred outside individual segments to serve several at once, so generally no single manager controls them."},
+    {q:"Common fixed costs should generally NOT be allocated to responsibility centres because…",
+     o:["They are immaterial in most companies","Segment managers cannot control them and no allocation base is universally appropriate","Accounting standards prohibit the allocation","They are already included in variable costs"],a:1,
+     e:"Two reasons, both examinable: the manager has no control over them, and no single allocation base is right for every situation."},
+    {q:"Managerial performance should be evaluated using…",
+     o:["Contribution margin","Segment margin","Controllable segment margin","Operating profit after common fixed costs"],a:2,
+     e:"Segment margin after deducting NON-controllable direct fixed costs extends beyond the manager's sphere of influence → use CONTROLLABLE segment margin for the manager, segment margin for the operation."},
+    {q:"Which is NOT one of the three factors that distort segment margin?",
+     o:["Omission of costs incurred before or after the production process","Inappropriate cost assignment / allocation bases","Transfer pricing between responsibility centres","Using the contribution margin format instead of the absorption format"],a:3,
+     e:"The contribution margin format is the PRESCRIBED format for segment reports. The three distorting factors are omission of costs, inappropriate cost assignment, and transfer pricing."},
+    {q:"Company ABC: total contribution margin $4,100,000, traceable fixed costs $1,100,000, interest $550,000, tax $420,000, common fixed costs $1,050,000. Operating profit =",
+     o:["$980,000","$2,030,000","$3,000,000","$1,414,960"],a:0,
+     e:"Segment margin = 4,100,000 − 1,100,000 − 550,000 − 420,000 = 2,030,000; less common fixed costs 1,050,000 → operating profit 980,000 (12.25% of revenue)."},
+    {q:"Manager AB (products A and B) is responsible only for operating costs. Revenue $4,000,000, variable costs $2,100,000, traceable fixed costs $600,000. Controllable segment margin =",
+     o:["$1,900,000","$1,300,000","$1,150,000","$1,050,000"],a:1,
+     e:"4,000,000 − 2,100,000 = 1,900,000 CM; − 600,000 controllable traceable fixed = 1,300,000 (32.5%). Interest $250,000 and tax $170,000 on those products are pushed up to the company manager."},
+    {q:"A responsibility centre reports strong operational performance, but its manager uses resources inefficiently. The correct conclusion is…",
+     o:["Managerial performance is satisfactory because the centre performed well","Managerial performance may still be unsatisfactory — the two must be distinguished","Operational performance must be restated to match managerial performance","The centre should be reclassified as a cost centre"],a:1,
+     e:"Managerial performance = results and effectiveness of the MANAGER within the authority assigned. Operational performance = effectiveness of the centre's BUSINESS OPERATIONS. Always separate the two."},
+  ]},
+  ch7b: { ch:"ch7", name:"Round 16 · Ch7 ROI & its limitations", qs:[
+    {q:"ROI decomposes into…",
+     o:["Margin × Turnover","Turnover × Required rate of return","Margin × Capital employed","Operating income × Turnover"],a:0,
+     e:"ROI = (Operating income ÷ Sales) × (Sales ÷ Average operating assets) = Margin × Turnover. DuPont Powder popularised ROI in 1903 to allocate resources across different lines of business."},
+    {q:"Which is NOT one of the three levers for increasing ROI?",
+     o:["Increase sales","Reduce operating expenses","Reduce operating assets","Reduce the minimum required rate of return"],a:3,
+     e:"The required rate of return does not appear in the ROI formula at all — it is a lever for RI, not ROI."},
+    {q:"Division A: assets $90,000, operating income $20,000, annual R&D $500. If the manager eliminates the R&D spending, ROI moves…",
+     o:["From 22.2% to 22.8%","From 22.2% to 21.7%","From 22.8% to 22.2%","It stays at 22.2%"],a:0,
+     e:"(20,000 + 500) ÷ 90,000 = 22.8% > 22.2%. Short-term performance looks better while future revenue growth is destroyed — the classic short-termism limitation."},
+    {q:"The theory describing this conflict between a manager's interests and shareholders' interests is…",
+     o:["Contingency theory","Agency theory","Stakeholder theory","Transaction cost theory"],a:1,
+     e:"Agency theory. The more decentralised the company, the more freely the manager can cut R&D — and the shareholder bears the loss."},
+    {q:"Manager A (assets $90,000, income $20,000) is offered a project costing $15,000 that earns $3,000 a year; the required return is 15%. Evaluated on ROI, the manager will…",
+     o:["Accept, because 20% exceeds the 15% required return","Reject, because ROI falls from 22.2% to 21.9%","Accept, because ROI rises to 23.4%","Be indifferent — ROI is unchanged"],a:1,
+     e:"(20,000+3,000) ÷ (90,000+15,000) = 21.9% < 22.2%. The project IS profitable for the company (20% > 15%, adding $750 of residual income) — ROI makes the manager reject value."},
+    {q:"Division A disposes of fixed assets of $20,000 that were earning an 18% ROI (~$3,600). What happens?",
+     o:["ROI falls to 21.5% and the company gains $600","ROI rises to 23.4% but the company loses $600 of economic benefit","ROI rises to 23.4% and the company gains $600","Both ROI and economic benefit fall"],a:1,
+     e:"(20,000−3,600) ÷ (90,000−20,000) = 23.4%. But the assets earned 18% against a 15% requirement, so the company loses 3,600 − 20,000×15% = $600."},
+    {q:"Manager A: assets $90,000, income $20,000. Manager B: assets $50,000, income $12,500. Required return 15%. Which is true?",
+     o:["B is better on both ROI and RI","A is better on both ROI and RI","B has the higher ROI (25% > 22.2%) but A has the higher RI ($6,500 > $5,000)","A has the higher ROI but B has the higher RI"],a:2,
+     e:"RI(A) = 20,000 − 13,500 = 6,500; RI(B) = 12,500 − 7,500 = 5,000. ROI alone ignores the SCALE of investment."},
+    {q:"When ROI is used to evaluate MANAGERIAL performance, the inputs should be…",
+     o:["Total company profit and total company assets","The profit and assets within the manager's responsibility and authority","The profit generated by the activity and all assets it employs","Net profit after tax and capital employed"],a:1,
+     e:"For OPERATIONAL performance use the profit generated by the activity and the operating assets it employs; for MANAGERIAL performance narrow both to what the manager actually controls."},
+  ]},
+  ch7c: { ch:"ch7", name:"Round 17 · Ch7 RI & EVA", qs:[
+    {q:"Residual income is calculated as…",
+     o:["Operating income ÷ average operating assets","Operating income − (average operating assets × minimum required rate of return)","NOPAT − (capital employed × WACC)","(Operating income ÷ sales) × (sales ÷ assets)"],a:1,
+     e:"That third option is EVA — a refined form of RI using NOPAT and WACC instead of operating income and a required rate."},
+    {q:"Division A: assets $90,000, operating income $20,000, required return 15%. RI =",
+     o:["$3,000","$6,500","$13,500","$20,000"],a:1,
+     e:"20,000 − 90,000×15% = 20,000 − 13,500 = 6,500. RI > 0 means the division earns above the minimum required return."},
+    {q:"A new project costs $25,000 and earns $4,500 a year; required return 15%. Compared with the current position (assets $90,000, income $20,000)…",
+     o:["RI rises from $6,500 to $7,250 and ROI falls from 22.2% to 21.3% → accept","RI falls and ROI falls → reject","RI rises and ROI rises → accept","RI is unchanged; only ROI matters"],a:0,
+     e:"Project RI = 4,500 − 3,750 = 750, so RI goes to 7,250. ROI = 24,500 ÷ 115,000 = 21.3%. ROI pushes rejection; RI pushes the decision that increases company value."},
+    {q:"Division A disposes of fixed assets of $20,000 earning 19% (~$3,800); required return 15%; RI was $6,500. After the disposal…",
+     o:["RI rises to $7,300 and ROI falls","RI falls to $5,700 while ROI rises to 23.1%","Both RI and ROI fall","RI stays at $6,500; only ROI changes"],a:1,
+     e:"RI = (20,000−3,800) − (70,000×15%) = 16,200 − 10,500 = 5,700, while ROI = 16,200 ÷ 70,000 = 23.1%. A manager judged on ROI alone is tempted to sell profitable assets."},
+    {q:"Which is a limitation of RI?",
+     o:["It cannot be calculated when the required rate of return is known","Being an absolute figure, it is biased toward larger investments and hard to compare across differently sized divisions","It ignores the cost of capital entirely","It always leads managers to reject profitable projects"],a:1,
+     e:"RI's limitations: measurement difficulty (required rate, indirect costs, scope of responsibility), bias toward larger investments, and poor comparability across sizes and capital structures."},
+    {q:"NOPAT is calculated as…",
+     o:["Net profit after tax + interest expense × (1 − tax rate)","Net profit after tax − interest expense × (1 − tax rate)","EBIT − interest expense","Operating income × WACC"],a:0,
+     e:"NOPAT adds back the after-tax interest so the measure reflects OPERATING performance independent of the financing decision. Project A (no debt) and Project B (400 of debt) both show NOPAT of 75."},
+    {q:"Company S: debt $45m at 10%, equity market value $45m, cost of equity 14%, tax 28%. WACC =",
+     o:["12.0%","10.6%","11.6%","8.6%"],a:1,
+     e:"After-tax cost of debt = 10%×0.72 = 7.2%. WACC = ½×7.2% + ½×14% = 3.6% + 7% = 10.6%."},
+    {q:"Store A: EBIT $3,000,000, invested assets $20,000,000, current liabilities $400,000, tax 28%, WACC 10.6%. EVA =",
+     o:["$82,400","$153,600","$790,000","$922,400"],a:0,
+     e:"NOPAT = 3,000,000×0.72 = 2,160,000. Capital employed = 20,000,000 − 400,000 = 19,600,000. Charge = 2,077,600. EVA = 82,400 — positive but barely above the cost of capital."},
+    {q:"Company D will pay a dividend of $0.30 next year, growing at 15% a year; the share price is $5. Under the CDGM the cost of equity is…",
+     o:["6%","15%","21%","18.2%"],a:2,
+     e:"Ke = D₁/P₀ + g = 0.30/5 + 15% = 6% + 15% = 21%. (The PDGM answer of 18.2% belongs to the Wuhan example, where g = 60% × 17% = 10.2%.)"},
+  ]},
 };
 
 /* Rapid sort decks: each item {s, a} where a=0 → LEFT button, a=1 → RIGHT button */
@@ -1860,6 +2666,73 @@ const SORT_MODES = {
     {s:"Cost formula: (AQ − SQ) × SP", a:1},
     {s:"An activity with SQ = 0, e.g. handling broken molds", a:1},
   ]},
+  ch4o: { ch:"ch4", name:"Ch4 · Ordering or Holding cost?", L:"Ordering", R:"Holding", items:[
+    {s:"Clerical costs of preparing the purchase order", a:0},
+    {s:"Warehouse storage costs", a:1},
+    {s:"Transportation costs of getting the order in", a:0},
+    {s:"Insurance on inventory held", a:1},
+    {s:"Costs of receiving the order — unloading and inspecting", a:0},
+    {s:"Spoilage and obsolescence", a:1},
+    {s:"Cost of processing the supplier's invoice", a:0},
+    {s:"Theft of stock", a:1},
+    {s:"Cost of finding suitable suppliers", a:0},
+    {s:"Opportunity cost of committing resources to inventory", a:1},
+    {s:"Cost of expediting orders", a:0},
+    {s:"Handling costs inside the store", a:1},
+    {s:"Costs of setting up for production (made in-house)", a:0},
+    {s:"Wages of idle workers during setup", a:0},
+    {s:"Cost of test runs", a:0},
+    {s:"Rises when average inventory levels rise", a:1},
+    {s:"Rises when orders are placed more frequently", a:0},
+    {s:"Equals (Q ÷ 2) × cost per unit per year", a:1},
+  ]},
+  ch4j: { ch:"ch4", name:"Ch4 · Traditional inventory or JIT?", L:"Traditional", R:"JIT", items:[
+    {s:"Production is driven by the actual demand of the final customer (pull)", a:1},
+    {s:"Hold buffer stock to cope with uncertainty in demand and production", a:0},
+    {s:"Purchase materials and manufacture sub-assemblies in small lots", a:1},
+    {s:"Order large quantities to qualify for volume discounts", a:0},
+    {s:"Quick and inexpensive setups of production machinery", a:1},
+    {s:"Balance ordering, holding and stockout costs via EOQ", a:0},
+    {s:"Reduce the number of suppliers and sign long-term contracts", a:1},
+    {s:"Specify quality targets in the contract so not all deliveries need inspection", a:1},
+    {s:"Set reorder level, reorder quantity, minimum and maximum control levels", a:0},
+    {s:"Eliminate every non-value-added activity, not just excess inventory", a:1},
+    {s:"Increases the risk of inventory shortage and lost sales", a:1},
+    {s:"Assumes one-half of the order quantity is in stock on average", a:0},
+    {s:"Requires effective preventive maintenance and flexible work teams", a:1},
+    {s:"Requires a range of NON-FINANCIAL performance measures linked to strategy", a:1},
+  ]},
+  ch7p: { ch:"ch7", name:"Ch7 · Managerial or Operational performance?", L:"Managerial", R:"Operational", items:[
+    {s:"Focuses on the effectiveness of the manager exercising assigned authority", a:0},
+    {s:"Focuses on the effectiveness of the centre's business operations", a:1},
+    {s:"Includes ALL revenues, costs, profits and assets of the responsibility centre", a:1},
+    {s:"Includes only revenues, costs, profits and assets under the manager's control", a:0},
+    {s:"Report stops at controllable segment margin", a:0},
+    {s:"Report stops at segment margin", a:1},
+    {s:"Interest expense and income tax are charged to the segment", a:1},
+    {s:"Interest expense and income tax are pushed up to the company manager", a:0},
+    {s:"Non-controllable direct fixed costs are deducted", a:1},
+    {s:"Supports long-term evaluation of the person in charge", a:0},
+    {s:"ROI uses the profit generated by the activity and the assets it employs", a:1},
+    {s:"ROI uses only the profit and assets within the manager's authority", a:0},
+  ]},
+  ch7r: { ch:"ch7", name:"Ch7 · ROI or RI?", L:"ROI", R:"RI", items:[
+    {s:"Expressed as a percentage rate", a:0},
+    {s:"Expressed as an absolute amount of currency", a:1},
+    {s:"Decomposes into Margin × Turnover", a:0},
+    {s:"Subtracts a capital charge from operating income", a:1},
+    {s:"Popularised by DuPont Powder in 1903", a:0},
+    {s:"Makes the manager reject a project earning 20% when the division already earns 22.2%", a:0},
+    {s:"Encourages accepting any project earning above the required rate of return", a:1},
+    {s:"Rises when a profitable asset is disposed of, though value is destroyed", a:0},
+    {s:"Falls when a profitable asset is disposed of", a:1},
+    {s:"Biased toward larger investments because the absolute figure is bigger", a:1},
+    {s:"A smaller unit shows the better figure even though its absolute profit is lower", a:0},
+    {s:"Manager A gets 22.2% and Manager B gets 25%", a:0},
+    {s:"Manager A gets $6,500 and Manager B gets $5,000", a:1},
+    {s:"Improved by reducing the minimum required rate of return", a:1},
+    {s:"The formula contains no minimum required rate of return at all", a:0},
+  ]},
 };
 
 /* Flashcards */
@@ -1905,6 +2778,40 @@ const CARDS = [
   {ch:"ch3", f:"Ch3 · Supplier selection under ABC", b:"Total supplier cost = purchase price + activity costs (failures, late deliveries) per part. Anchor: Z1 at $10 (S1) vs $12 (S2) becomes 14.75 vs 12.20 → choose Supplier 2."},
   {ch:"ch3", f:"Ch3 · VA / NVA formulas + 4 solutions", b:"VA cost = SQ × SP. NVA cost = (AQ − SQ) × SP. SQ = standard qty for value-adding work. NVA classics: schedule, move, wait, check, redo, store. Solutions: eliminate, reduce, select, share."},
   {ch:"ch3", f:"Ch3 · Green / Yellow / Red zone costs", b:"Green: adjust automatically with activity (DM, packaging). Yellow: vary with some intervention (DL, indirect labor, utilities). Red: need heavy intervention (machinery depreciation, rent)."},
+  {ch:"ch4", f:"Ch4 · Supply chain vs supply chain management", b:"Supply chain = the interlinked ORGANISATIONS creating, distributing and selling goods; shows material movement from original supplier to ultimate customer. SCM = managing the key business PROCESSES that extend across that chain."},
+  {ch:"ch4", f:"Ch4 · Total cost of ownership — 4 buckets", b:"① Purchasing (materials, ordering, delivery, receiving, inspection) ② Holding/carrying (storage, insurance, obsolescence, opportunity cost) ③ Poor quality (rework, scrap, returns, downtime) ④ Delivery failure (expediting, extra labour, downtime, lost CM). Most hide inside overhead under traditional costing."},
+  {ch:"ch4", f:"Ch4 · 3 levels of supplier activities", b:"Unit level → faulty/late delivery → internal failure (extra set-up, rework, scrap) & external failure (replacing a product the customer bought). Order level → ordering, receiving, inspecting, processing, paying. Supplier level → quality audits, R&D into the supplier's processes."},
+  {ch:"ch4", f:"Ch4 · SPI formula", b:"SPI = Total supplier activity costs ÷ Total purchase price. Compare SPIs to select suppliers — the lower invoice price is not always the cheaper supplier."},
+  {ch:"ch4", f:"Ch4 · SRM goals → strategy", b:"Minimise supplier-related costs + minimise inventory-related costs → LOW-COST strategy. Enhance product quality + improve production lead time → DIFFERENTIATION strategy. All four → strengthen supplier relationships."},
+  {ch:"ch4", f:"Ch4 · EOQ formula + the pellet numbers", b:"Q = √(2cd/h). 4,800 bags/yr, c = $60, h = $2.50 → Q = √230,400 = 480 bags. Total annual cost = (d/Q)c + (Q/2)h = 600 + 600 = $1,200 — at the EOQ the two halves are always EQUAL."},
+  {ch:"ch4", f:"Ch4 · Reorder point & safety stock", b:"ROP = average usage × average lead time = (4,800/52) × 2 ≈ 185 bags. With usage swinging 86–106/week: safety stock = (106 − 92.3) × 2 ≈ 27 → ROP = 212 (= max usage × lead time)."},
+  {ch:"ch4", f:"Ch4 · Min & max control levels", b:"Min = Reorder level − (average usage × average lead time) = 212 − 185 = 27. Max = Reorder level + Reorder quantity − (min usage × min lead time) = 212 + 480 − 172 = 520 bags."},
+  {ch:"ch4", f:"Ch4 · EOQ assumptions (6)", b:"Demand known & constant · ordering cost constant per order · acquisition cost per unit constant · entire order delivered at one time · carrying cost constant per unit · on average half the order quantity in stock. Note: stockout costs are NOT in the model."},
+  {ch:"ch4", f:"Ch4 · JIT — pull system + costs/benefits", b:"Pull = production and purchasing driven by the FINAL customer's actual demand (Sales → Packaging → Assembly → Moulding → Purchasing). Cost: shortage risk → disrupted production, expediting, lost sales. Benefits: lower storage/handling/insurance/spoilage, eliminates all NVA activity, better productivity, lead time, quality."},
+  {ch:"ch4", f:"Ch4 · Customer-driven activity hierarchy", b:"ORDER level: processing an order, delivering the product. CUSTOMER level: sales calls, handling complaints. MARKET level: market research, advertising. CPA = compare those activity costs with the revenue from each customer group, using ABC."},
+  {ch:"ch4", f:"Ch4 · Hardy Saucepans — the punchline", b:"Direct customers: gross margin 450,000 − customer costs 792,900 = (342,900) = −24%. Small retailers +438,360 (31%); large retailers +1,318,500 (93%). Killer: 2,100 of 2,292 orders and 2,200 of 2,450 deliveries belong to direct customers."},
+  {ch:"ch4", f:"Ch4 · Core customer measures (5)", b:"Market share · customer acquisition (number of NEW customers) · customer retention (sales to EXISTING customers ÷ total sales) · customer satisfaction (surveys on reliability, support, features) · customer profitability (change per quarter, share of loss-making customers)."},
+  {ch:"ch4", f:"Ch4 · Time to market vs Break-even time", b:"Time to market = initial concept → release for sale. BET = initial concept → the product has generated enough profit to REPAY the original investment (Super Grill: 2 years 6 months). Limitation: BET favours incremental projects over major innovation."},
+  {ch:"ch4", f:"Ch4 · Order fulfilment timeline & time drivers", b:"Order receipt time + Production lead (cycle) time [= waiting + production] + Delivery time. Drivers & fixes: poor process → value analysis / BPR; bottlenecks → manage throughput; poor quality → TQM; poor inventory → SCM; poor R&D → target costing & value engineering."},
+  {ch:"ch7", f:"Ch7 · Four responsibility centres", b:"Cost centre → costs separately attributable. Revenue centre → revenues. Profit centre → both (contains several cost centres). Investment centre → profit centre PLUS capital investment and possibly financing; judged on profit relative to assets / capital employed."},
+  {ch:"ch7", f:"Ch7 · Capital employed — why not total assets", b:"Total A = Total L + OE → (Current A − Current L) + Non-current A = Non-current L + OE. So capital employed = WORKING CAPITAL + non-current assets. In EVA: Capital employed = Total assets − non-interest-bearing current liabilities."},
+  {ch:"ch7", f:"Ch7 · Managerial vs Operational performance", b:"Managerial = effectiveness of the MANAGER within the authority assigned → only what they control. Operational = effectiveness of the CENTRE's operations → everything attached to the operation. A centre can perform well operationally while its manager performs poorly."},
+  {ch:"ch7", f:"Ch7 · 3 principles of performance evaluation", b:"① Fairness — measure only what the manager controls. ② Reflect operations comprehensively — the centre answers for all its own revenues and costs. ③ Independence — treat each centre as a separate business entity."},
+  {ch:"ch7", f:"Ch7 · Segment / common / controllable costs", b:"Segment costs = incurred within and directly attributable to a centre. Common costs = incurred outside, serving several segments → nobody controls them → do NOT allocate. Controllable/uncontrollable depends on the manager's authority — the SAME cost can be controllable at one level and not at another."},
+  {ch:"ch7", f:"Ch7 · Which margin for which purpose", b:"Evaluating the OPERATION → segment margin (short-term decisions use contribution margin). Evaluating the MANAGER → CONTROLLABLE segment margin, because segment margin after non-controllable direct fixed costs is beyond their influence."},
+  {ch:"ch7", f:"Ch7 · 3 factors that distort segment margin", b:"① Omission of costs incurred before or after production ② inappropriate cost assignment / allocation bases ③ transfer pricing — the internal price directly moves revenue, cost and profit between centres."},
+  {ch:"ch7", f:"Ch7 · Company ABC segment report — key numbers", b:"CM 4,100,000 (51.25%) − traceable FC 1,100,000 − interest 550,000 − tax 420,000 = segment margin 2,030,000; − common FC 1,050,000 = operating profit 980,000 (12.25%). By manager: AB 1,300,000 (32.5%), C 1,700,000 (42.5%) — both stop at controllable segment margin."},
+  {ch:"ch7", f:"Ch7 · ROI formula & DuPont split", b:"ROI = Operating income ÷ Average operating assets = (OI/Sales) × (Sales/Avg operating assets) = Margin × Turnover. Popularised by DuPont Powder, 1903. Three levers: ↑sales, ↓operating expenses, ↓operating assets."},
+  {ch:"ch7", f:"Ch7 · ROI limitations (4)", b:"① Only financial, may be unfair ② encourages short-termism — reject profitable long-term projects ③ loss of strategic growth opportunities ④ unfair across different-sized units (small unit shows higher % on lower absolute profit)."},
+  {ch:"ch7", f:"Ch7 · The four ROI situations — the numbers", b:"Base: 20,000/90,000 = 22.2%, required 15%. ①Cut R&D 500 → 22.8% (agency theory). ②New project 15,000/3,000 → 21.9% → reject, losing $750 of RI. ③Dispose assets earning 18% → 23.4% but lose $600. ④A 22.2% vs B 25%, yet RI: A 6,500 > B 5,000."},
+  {ch:"ch7", f:"Ch7 · RI formula & levers", b:"RI = Operating income − (Average operating assets × Minimum required rate of return). ↑ by: raise operating income · cut operating assets without cutting income · lower the required rate where appropriate. The required rate = the company's cost of capital."},
+  {ch:"ch7", f:"Ch7 · RI limitations (3)", b:"① Measurement difficulty (required rate, indirect costs, scope of responsibility) ② bias toward LARGER investments — bigger absolute RI even at a lower rate ③ being absolute, poor for comparing divisions of different size and capital structure."},
+  {ch:"ch7", f:"Ch7 · The RI situations — the numbers", b:"RI base = 20,000 − 90,000×15% = 6,500. New project 25,000/4,500 → RI 750 → 7,250 (accept) while ROI drops 22.2% → 21.3%. Disposing assets earning 19% (3,800): RI 6,500 → 5,700 but ROI 22.2% → 23.1%."},
+  {ch:"ch7", f:"Ch7 · EVA formulas", b:"EVA = NOPAT − (Capital employed × WACC). NOPAT = net profit after tax + interest × (1 − T). Capital employed = total assets − non-interest-bearing current liabilities. WACC = D/(D+E)·Kd(1−T) + E/(D+E)·Ke. EVA > 0 → value created."},
+  {ch:"ch7", f:"Ch7 · RI vs EVA", b:"Profit basis: operating income vs NOPAT. Capital charge: minimum required rate vs WACC. Purpose: internal performance evaluation vs measuring economic value creation. EVA = a refined RI, popularised and trademarked by Stern Stewart & Co."},
+  {ch:"ch7", f:"Ch7 · Why NOPAT, not net profit after tax", b:"Projects A (no debt) and B ($400 debt at 10%) both have EBIT 100. NPAT: 75 vs 45 — looks different, but only the FINANCING differs. NOPAT: 75 vs 45 + 40×(1−0.25) = 75. Adding back after-tax interest strips out the financing decision."},
+  {ch:"ch7", f:"Ch7 · Cost of equity models", b:"HPR: Ke = [D₁ + (P₁ − P₀)] / P₀. CDVM: Ke = D₁/P₀ (constant dividend). CDGM: Ke = D₁/P₀ + g. PDGM: g = retention ratio × ROE, then Ke = D₁/P₀ + g — least used because it needs two extra estimates."},
+  {ch:"ch7", f:"Ch7 · Company S EVA — the numbers", b:"After-tax cost of debt 10%×0.72 = 7.2%; WACC = ½(7.2%) + ½(14%) = 10.6%. Store A: NOPAT 2,160,000 − 19,600,000×10.6% = 82,400. Store B: 4,860,000 − 44,400,000×10.6% = 153,600. Plant: 2,592,000 − 17,000,000×10.6% = 790,000."},
 ];
 
 /* ============ STATE ============ */
@@ -1927,6 +2834,8 @@ const SUBJECTS={
     ch1:{label:"Ch.1 · Future Issues of MA"},
     ch2:{label:"Ch.2 · Pricing & Profitability"},
     ch3:{label:"Ch.3 · Activity-Based Costing"},
+    ch4:{label:"Ch.4 · Suppliers & Customers"},
+    ch7:{label:"Ch.7 · Responsibility Centers"},
   }},
 };
 

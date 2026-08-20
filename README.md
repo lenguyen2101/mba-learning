@@ -4,7 +4,7 @@ Website ôn tập các môn học trong chương trình **Thạc sĩ MBA (UEH 20
 Ứng dụng dạng single-page, thiết kế theo phong cách "sổ cái kế toán", có phần học theo
 Môn → Chương, quiz, và tính năng **dịch nhanh Anh → Việt** khi bôi đen văn bản.
 
-Môn hiện có: **Strategic Management Accounting (Chương 1–3)**.
+Môn hiện có: **Strategic Management Accounting (Chương 1–4, 7)**.
 
 ---
 
